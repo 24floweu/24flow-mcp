@@ -1,0 +1,61 @@
+{
+  "namespace": "sfy24",
+  "sourceRoot": "/Users/dietermartens/Projects/FLW/PRODUCTS/24-sfy",
+  "apps": {
+    "factory": {
+      "paths": [
+        {
+          "path": "24factory/force-app",
+          "repo": "24factory",
+          "ref": "develop"
+        }
+      ],
+      "out": "ai/tools/out/factory",
+      "catalog": "ai/plugins/24flow-factory/skills/factory-context/references/object-catalog.md"
+    },
+    "planning": {
+      "paths": [
+        {
+          "path": "24planner/force-app",
+          "repo": "24planner",
+          "ref": "develop"
+        }
+      ],
+      "out": "ai/tools/out/planning",
+      "catalog": "ai/plugins/24flow-planning/skills/planning-context/references/object-catalog.md"
+    },
+    "checklist": {
+      "paths": [
+        {
+          "path": "checklist/force-app",
+          "repo": "checklist",
+          "ref": "master"
+        }
+      ],
+      "out": "ai/tools/out/checklist",
+      "catalog": "ai/plugins/24flow-checklist/skills/checklist-context/references/object-catalog.md"
+    },
+    "core": {
+      "paths": [
+        "24factory/24utils/force-app",
+        {
+          "path": "24planner/24utils/force-app",
+          "repo": "24planner/24utils",
+          "ref": "develop"
+        }
+      ],
+      "out": "ai/tools/out/core",
+      "catalog": "ai/plugins/24flow-core/skills/24flow-context/references/object-catalog.md"
+    }
+  },
+  "exclude": [
+    "DemoEvent__c",
+    "DemoEventResource__c",
+    "DemoEventDependency__c",
+    "ChecklistTest__c",
+    "MCT_Mapping__c",
+    "PlanningAllocationEmployee__c",
+    "TimeSheet__c",
+    "TimeSheetEntry__c"
+  ]
+}

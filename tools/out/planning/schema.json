@@ -1,0 +1,2132 @@
+{
+ "app": "planning",
+ "generatedFrom": {
+  "24planner": {
+   "commit": "3157317a5",
+   "ref": "develop"
+  }
+ },
+ "namespace": "sfy24",
+ "objects": {
+  "Account": {
+   "children": [
+    {
+     "field": "sfy24__Account__c",
+     "object": "sfy24__Equipment__c",
+     "relationship": "sfy24__Equipments__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Account__c",
+     "object": "sfy24__Incident__c",
+     "relationship": "sfy24__Incidents__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Account__c",
+     "object": "sfy24__Operation__c",
+     "relationship": "sfy24__Operations__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Account__c",
+     "object": "sfy24__ProductionOrder__c",
+     "relationship": "sfy24__ProductionOrderCustomer__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Account__c",
+     "object": "sfy24__ResourceAvailability__c",
+     "relationship": "sfy24__Demo_Resource_Availabilities__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Account__c",
+     "object": "sfy24__ResourceCapacity__c",
+     "relationship": "sfy24__Demo_Resource_Capacities__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Account__c",
+     "object": "sfy24__SapB1Address__c",
+     "relationship": "sfy24__Addresses__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__WorkSchedule__c": {
+     "childRelationshipName": "sfy24__Accounts__r",
+     "label": "Work Schedule",
+     "referenceTo": "sfy24__WorkSchedule__c",
+     "relationshipName": "sfy24__WorkSchedule__r",
+     "type": "Lookup"
+    }
+   },
+   "kind": "Standard Object extension",
+   "label": "Account"
+  },
+  "Contact": {
+   "children": [
+    {
+     "field": "sfy24__Contact_Person__c",
+     "object": "Account",
+     "relationship": "sfy24__AccountsContactPerson__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Contact__c",
+     "object": "sfy24__Employee__c",
+     "relationship": "sfy24__Employees__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Contact__c",
+     "object": "sfy24__Operation__c",
+     "relationship": "sfy24__Operations__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Contact__c",
+     "object": "sfy24__ProductionOrder__c",
+     "relationship": "sfy24__ProductionOrders__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__Work_Schedule__c": {
+     "childRelationshipName": "sfy24__Contacts__r",
+     "label": "Work Schedule",
+     "referenceTo": "sfy24__WorkSchedule__c",
+     "relationshipName": "sfy24__Work_Schedule__r",
+     "type": "Lookup"
+    }
+   },
+   "kind": "Standard Object extension",
+   "label": "Contact"
+  },
+  "sfy24__DataSetDataSource__c": {
+   "children": [],
+   "fields": {
+    "sfy24__DataSource__c": {
+     "childRelationshipName": "sfy24__Dataset_Data_Sources_del__r",
+     "label": "Data Source",
+     "referenceTo": "sfy24__DataSource__c",
+     "relationshipName": "sfy24__DataSource__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__Default_Selected__c": {
+     "label": "Default Selected",
+     "type": "Checkbox"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Planning_Dataset__c": {
+     "childRelationshipName": "sfy24__Dataset_Data_Sources__r",
+     "label": "Planning Dataset",
+     "referenceTo": "sfy24__DataSet__c",
+     "relationshipName": "sfy24__Planning_Dataset__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__RootNode__c": {
+     "label": "Root Node",
+     "type": "Checkbox"
+    },
+    "sfy24__ShowResourceCapacity__c": {
+     "label": "Show Resource Capacity",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Dataset Datasource"
+  },
+  "sfy24__DataSet__c": {
+   "children": [
+    {
+     "field": "sfy24__Planning_Dataset__c",
+     "object": "sfy24__DataSetDataSource__c",
+     "relationship": "sfy24__Dataset_Data_Sources__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__DataSet__c",
+     "object": "sfy24__PlannerFilter__c",
+     "relationship": "sfy24__PlannerFilters__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__DataSet__c",
+     "object": "sfy24__UserPlanningSettings__c",
+     "relationship": "sfy24__UserPlanningSetting__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__Available_View_Presets__c": {
+     "label": "Available View Presets",
+     "picklist": [
+      "X24Planner_day",
+      "X24Planner_week",
+      "X24Planner_2weeks",
+      "X24Planner_month",
+      "X24Planner_2months",
+      "X24Planner_3months",
+      "X24Planner_6months",
+      "X24Planner_year"
+     ],
+     "picklistLabels": {
+      "X24Planner_2months": "2 Months",
+      "X24Planner_2weeks": "2 Weeks",
+      "X24Planner_3months": "3 Months",
+      "X24Planner_6months": "6 Months",
+      "X24Planner_day": "Day",
+      "X24Planner_month": "Month",
+      "X24Planner_week": "Week",
+      "X24Planner_year": "Year"
+     },
+     "required": true,
+     "restricted": true,
+     "type": "MultiselectPicklist"
+    },
+    "sfy24__BarMargin__c": {
+     "label": "Bar Margin",
+     "type": "Number"
+    },
+    "sfy24__CapacityLocation__c": {
+     "label": "Capacity Location",
+     "picklist": [
+      "disabled",
+      "panel",
+      "band"
+     ],
+     "picklistLabels": {
+      "band": "Band",
+      "disabled": "Disabled",
+      "panel": "Panel"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__CapacitySource__c": {
+     "label": "Capacity Source",
+     "picklist": [
+      "internal",
+      "custom"
+     ],
+     "picklistLabels": {
+      "custom": "Custom / Related Object",
+      "internal": "Event Effort"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__CapacityVisualizationType__c": {
+     "label": "Capacity Visualisation Type",
+     "picklist": [
+      "histogram",
+      "utilization"
+     ],
+     "picklistLabels": {
+      "histogram": "Histogram",
+      "utilization": "Utilisation"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__EnableInfiniteScroll__c": {
+     "label": "Enable Infinite Scroll",
+     "type": "Checkbox"
+    },
+    "sfy24__EnableProgressiveSchedulerLoad__c": {
+     "label": "Enable Lazy Loading",
+     "type": "Checkbox"
+    },
+    "sfy24__EndDay__c": {
+     "globalValueSet": "Weekdays",
+     "label": "End Day",
+     "picklist": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "0"
+     ],
+     "picklistLabels": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+     },
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__EndHour__c": {
+     "globalValueSet": "Hours",
+     "label": "End Hour",
+     "picklist": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__External_Id__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__HideTime__c": {
+     "label": "Hide Time",
+     "type": "Checkbox"
+    },
+    "sfy24__LeftPaneDefaultWidth__c": {
+     "label": "Left Pane Default Width",
+     "type": "Number"
+    },
+    "sfy24__LoadChunkSize__c": {
+     "label": "Load Chunk Size",
+     "required": true,
+     "type": "Number"
+    },
+    "sfy24__MarkCurrentTime__c": {
+     "label": "Mark Current Time",
+     "type": "Checkbox"
+    },
+    "sfy24__OnlyShowOccupiedResources__c": {
+     "label": "Show Only Occupied Resources",
+     "type": "Checkbox"
+    },
+    "sfy24__ProgressiveMinimalResourceCount__c": {
+     "label": "Lazy Load Initial Resource Count",
+     "type": "Number"
+    },
+    "sfy24__Public_Groups__c": {
+     "label": "Public Groups",
+     "type": "Text"
+    },
+    "sfy24__RowHeight__c": {
+     "label": "Row Height",
+     "type": "Number"
+    },
+    "sfy24__Sort_Resources_by__c": {
+     "globalValueSet": "Sort_Values",
+     "label": "(DEPRECATED) Sort Resources by",
+     "picklist": [
+      "DataSourceAndAlfabet",
+      "Alfabet"
+     ],
+     "picklistLabels": {
+      "DataSourceAndAlfabet": "DataSource & Alfabet"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__StartDay__c": {
+     "globalValueSet": "Weekdays",
+     "label": "Start Day",
+     "picklist": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "0"
+     ],
+     "picklistLabels": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+     },
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__StartHour__c": {
+     "globalValueSet": "Hours",
+     "label": "Start Hour",
+     "picklist": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__TimeHighlightPreset__c": {
+     "childRelationshipName": "sfy24__DataSets__r",
+     "label": "Time Highlight Preset",
+     "referenceTo": "sfy24__TimeHighlightPreset__c",
+     "relationshipName": "sfy24__TimeHighlightPreset__r",
+     "type": "Lookup"
+    },
+    "sfy24__UnplannedWorkLocation__c": {
+     "label": "Unplanned Work Location",
+     "picklist": [
+      "right",
+      "bottom"
+     ],
+     "picklistLabels": {
+      "bottom": "Bottom",
+      "right": "Right"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__UnplannedWorkSidebarOpen__c": {
+     "label": "Unplanned Work Sidebar Open",
+     "type": "Checkbox"
+    },
+    "sfy24__View_Preset__c": {
+     "label": "Default View Preset",
+     "picklist": [
+      "X24Planner_day",
+      "X24Planner_week",
+      "X24Planner_2weeks",
+      "X24Planner_month",
+      "X24Planner_2months",
+      "X24Planner_3months",
+      "X24Planner_6months",
+      "X24Planner_year"
+     ],
+     "picklistLabels": {
+      "X24Planner_2months": "2 Months",
+      "X24Planner_2weeks": "2 Weeks",
+      "X24Planner_3months": "3 Months",
+      "X24Planner_6months": "6 Months",
+      "X24Planner_day": "Day",
+      "X24Planner_month": "Month",
+      "X24Planner_week": "Week",
+      "X24Planner_year": "Year"
+     },
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Weight__c": {
+     "label": "Weight",
+     "type": "Number"
+    },
+    "sfy24__Zoom_Level__c": {
+     "label": "Zoom Level",
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "DataSet"
+  },
+  "sfy24__DataSourceDisplaySegment__c": {
+   "children": [],
+   "fields": {
+    "sfy24__DataSource__c": {
+     "childRelationshipName": "sfy24__DataSourceDisplaySegments__r",
+     "label": "Data Source",
+     "referenceTo": "sfy24__DataSource__c",
+     "relationshipName": "sfy24__DataSource__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__DeveloperName__c": {
+     "externalId": true,
+     "label": "Developer Name",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__DisplayType__c": {
+     "label": "Display Type",
+     "picklist": [
+      "EVENT_RENDER",
+      "EVENT_TOOLTIP"
+     ],
+     "picklistLabels": {
+      "EVENT_RENDER": "Event Render",
+      "EVENT_TOOLTIP": "Event Tooltip"
+     },
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__DynamicField__c": {
+     "childRelationshipName": "sfy24__DisplaySegments__r",
+     "label": "Dynamic Field",
+     "referenceTo": "sfy24__DynamicField__c",
+     "relationshipName": "sfy24__DynamicField__r",
+     "required": true,
+     "type": "Lookup"
+    },
+    "sfy24__EventRenderLine__c": {
+     "label": "Event Render Line",
+     "picklist": [
+      "TITLE",
+      "SUBTITLE"
+     ],
+     "picklistLabels": {
+      "SUBTITLE": "Subtitle",
+      "TITLE": "Title"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__External_Id__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__HideLabel__c": {
+     "label": "Hide Label",
+     "type": "Checkbox"
+    },
+    "sfy24__LabelOverride__c": {
+     "label": "Label Override",
+     "type": "Text"
+    },
+    "sfy24__Order__c": {
+     "label": "Order",
+     "required": true,
+     "type": "Number"
+    },
+    "sfy24__Separator__c": {
+     "label": "Separator",
+     "type": "Text"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Data Source Display Segment"
+  },
+  "sfy24__DataSourceRule__c": {
+   "children": [],
+   "description": "junction table",
+   "fields": {
+    "sfy24__DataSource__c": {
+     "childRelationshipName": "sfy24__Events__r",
+     "label": "Datasource",
+     "referenceTo": "sfy24__DataSource__c",
+     "relationshipName": "sfy24__DataSource__r",
+     "type": "Lookup"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__FlowName__c": {
+     "formulaReturns": "Text",
+     "label": "FlowName",
+     "type": "Formula"
+    },
+    "sfy24__Flow_Namespace__c": {
+     "formulaReturns": "Text",
+     "label": "Flow Namespace",
+     "type": "Formula"
+    },
+    "sfy24__Rule__c": {
+     "childRelationshipName": "sfy24__Rules__r",
+     "label": "Rule",
+     "referenceTo": "sfy24__Rule__c",
+     "relationshipName": "sfy24__Rule__r",
+     "type": "Lookup"
+    },
+    "sfy24__isExplicit__c": {
+     "label": "Is Explicit",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Datasource rule"
+  },
+  "sfy24__DataSource__c": {
+   "children": [
+    {
+     "field": "sfy24__DataSource__c",
+     "object": "sfy24__DataSetDataSource__c",
+     "relationship": "sfy24__Dataset_Data_Sources_del__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Datasource__c",
+     "object": "sfy24__DatasourceAssignmentRule__c",
+     "relationship": "sfy24__DatasourceAssignmentRules__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__DataSource__c",
+     "object": "sfy24__DataSourceDisplaySegment__c",
+     "relationship": "sfy24__DataSourceDisplaySegments__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Datasource__c",
+     "object": "sfy24__DatasourceRelation__c",
+     "relationship": "sfy24__DatasourceRelation__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__PredecessorDatasource__c",
+     "object": "sfy24__DatasourceRelation__c",
+     "relationship": "sfy24__PredecessorDatasourceRelation__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__DataSource__c",
+     "object": "sfy24__DataSourceRule__c",
+     "relationship": "sfy24__Events__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Datasource__c",
+     "object": "sfy24__DynamicField__c",
+     "relationship": "sfy24__DynamicFields__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Datasource__c",
+     "object": "sfy24__X24PlanningFlowIntegrationLink__c",
+     "relationship": "sfy24__FlowIntegrationLinks__r",
+     "type": "MasterDetail"
+    }
+   ],
+   "fields": {
+    "sfy24__AutoReschAllowPushOutView__c": {
+     "label": "Auto Resch Allow Push Out View",
+     "type": "Checkbox"
+    },
+    "sfy24__AutoRescheduleParallelTasksMode__c": {
+     "label": "Auto Reschedule Mode",
+     "picklist": [
+      "FORWARD_BACKWARD",
+      "FORWARD",
+      "BACKWARD"
+     ],
+     "picklistLabels": {
+      "BACKWARD": "Backward",
+      "FORWARD": "Forward",
+      "FORWARD_BACKWARD": "Forward & Backward"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__AutoRescheduleParallelTasks__c": {
+     "label": "Auto Reschedule Parallel Tasks",
+     "type": "Checkbox"
+    },
+    "sfy24__BatchRunOnLoad__c": {
+     "label": "BatchRunOnLoad",
+     "type": "Checkbox"
+    },
+    "sfy24__BatchSafetyGroupSize__c": {
+     "label": "BatchSafetyGroupSize",
+     "type": "Number"
+    },
+    "sfy24__Batch_class__c": {
+     "label": "Run Batch class",
+     "type": "Text"
+    },
+    "sfy24__Batch_class_name__c": {
+     "label": "Batch Class Name",
+     "type": "Text"
+    },
+    "sfy24__Color_Reference__c": {
+     "label": "Color Reference",
+     "type": "Text"
+    },
+    "sfy24__Color__c": {
+     "label": "Color",
+     "type": "Text"
+    },
+    "sfy24__CustomDataFactory__c": {
+     "label": "Custom Data Factory",
+     "type": "Text"
+    },
+    "sfy24__DefaultWorkSchedule__c": {
+     "childRelationshipName": "sfy24__DefaultForDataSources__r",
+     "label": "Default Work Schedule",
+     "referenceTo": "sfy24__WorkSchedule__c",
+     "relationshipName": "sfy24__DefaultWorkSchedule__r",
+     "type": "Lookup"
+    },
+    "sfy24__DeveloperName__c": {
+     "externalId": true,
+     "label": "Developer Name",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__DisableDeleteAction__c": {
+     "label": "Hide Delete Action",
+     "type": "Checkbox"
+    },
+    "sfy24__DisableEditAction__c": {
+     "label": "Hide Edit Action",
+     "type": "Checkbox"
+    },
+    "sfy24__DisableScheduleValidation__c": {
+     "label": "Disable Schedule Validation",
+     "type": "Checkbox"
+    },
+    "sfy24__DisableViewAction__c": {
+     "label": "Hide View Action",
+     "type": "Checkbox"
+    },
+    "sfy24__DurationReference__c": {
+     "label": "Duration Reference",
+     "type": "Text"
+    },
+    "sfy24__Dynamic_Fields__c": {
+     "label": "Dynamic Fields",
+     "type": "LongTextArea"
+    },
+    "sfy24__EnforceBatchSafety__c": {
+     "label": "EnforceBatchSafety",
+     "type": "Checkbox"
+    },
+    "sfy24__EventDisplayNameReference__c": {
+     "label": "EventDisplayNameReference",
+     "type": "Text"
+    },
+    "sfy24__EventDraggableReference__c": {
+     "label": "Event Draggable Reference",
+     "type": "Text"
+    },
+    "sfy24__EventDraggable__c": {
+     "label": "Event Draggable",
+     "type": "Checkbox"
+    },
+    "sfy24__EventEffortReference__c": {
+     "label": "EventEffortReference",
+     "type": "Text"
+    },
+    "sfy24__EventManuallyScheduledReference__c": {
+     "label": "Event Manually Scheduled Reference",
+     "type": "Text"
+    },
+    "sfy24__EventManuallyScheduled__c": {
+     "label": "Event Manually Scheduled",
+     "type": "Checkbox"
+    },
+    "sfy24__EventReadOnlyReference__c": {
+     "label": "Event Read Only Reference",
+     "type": "Text"
+    },
+    "sfy24__EventReadOnly__c": {
+     "label": "Event Read Only",
+     "type": "Checkbox"
+    },
+    "sfy24__EventResizableReference__c": {
+     "label": "Event Resizable Reference",
+     "type": "Text"
+    },
+    "sfy24__EventResizable__c": {
+     "label": "Event Resizable",
+     "type": "Checkbox"
+    },
+    "sfy24__Event_Scheduling_Type__c": {
+     "label": "Event Scheduling Type",
+     "picklist": [
+      "END_DATE",
+      "DURATION"
+     ],
+     "picklistLabels": {
+      "DURATION": "Duration",
+      "END_DATE": "End Date"
+     },
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__External_Id__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Filter_JSON__c": {
+     "label": "Filter JSON",
+     "type": "LongTextArea"
+    },
+    "sfy24__Filter__c": {
+     "label": "Filter",
+     "type": "Text"
+    },
+    "sfy24__HasMultipleResources__c": {
+     "label": "Has Multiple Resource",
+     "type": "Checkbox"
+    },
+    "sfy24__Live_Event_Type__c": {
+     "label": "Live Event Type",
+     "picklist": [
+      "platform_event",
+      "push_topic"
+     ],
+     "picklistLabels": {
+      "platform_event": "Platform Event",
+      "push_topic": "Object Update Event"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__LoadByDefaultFilter__c": {
+     "label": "Load By Default Filter",
+     "type": "LongTextArea"
+    },
+    "sfy24__ObjectToSelect__c": {
+     "label": "Event Object Name",
+     "type": "Text"
+    },
+    "sfy24__PercentageCompletionReference__c": {
+     "label": "Percentage Completion Reference",
+     "type": "Text"
+    },
+    "sfy24__PredecessorReference__c": {
+     "label": "PredecessorReference",
+     "type": "Text"
+    },
+    "sfy24__ResourceAssignmentPercentageReference__c": {
+     "label": "Resource Assignment Percentage Reference",
+     "type": "Text"
+    },
+    "sfy24__ResourceCapacityDateReference__c": {
+     "label": "Resource Capacity Date Reference",
+     "type": "Text"
+    },
+    "sfy24__ResourceCapacityFilter__c": {
+     "label": "Resource Capacity Filter",
+     "type": "LongTextArea"
+    },
+    "sfy24__ResourceCapacityMaxReference__c": {
+     "label": "Resource Capacity Max Reference",
+     "type": "Text"
+    },
+    "sfy24__ResourceCapacityObjectReference__c": {
+     "label": "Resource Capacity Object Reference",
+     "type": "Text"
+    },
+    "sfy24__ResourceCapacityResourceReference__c": {
+     "label": "Resource Capacity Resource Reference",
+     "type": "Text"
+    },
+    "sfy24__ResourceCapacityUsedReference__c": {
+     "label": "Resource Capacity Used Reference",
+     "type": "Text"
+    },
+    "sfy24__ResourceDisplayNameReference__c": {
+     "label": "ResourceDisplayNameReference",
+     "type": "Text"
+    },
+    "sfy24__ResourceFilter__c": {
+     "label": "Resource Filter",
+     "type": "LongTextArea"
+    },
+    "sfy24__ResourceJunctionFromField__c": {
+     "label": "ResourceJunctionFromField",
+     "type": "Text"
+    },
+    "sfy24__ResourceJunctionName__c": {
+     "label": "ResourceJunctionName",
+     "type": "Text"
+    },
+    "sfy24__ResourceJunctionRelation__c": {
+     "label": "Resource Junction Relation",
+     "type": "Text"
+    },
+    "sfy24__ResourceJunctionToRelation__c": {
+     "label": "ResourceJunctionToRelation",
+     "type": "Text"
+    },
+    "sfy24__ResourceObjectName__c": {
+     "label": "Resource Object Name",
+     "type": "Text"
+    },
+    "sfy24__ResourcePlanningAvailableReference__c": {
+     "label": "Resource Planning Available Reference",
+     "type": "Text"
+    },
+    "sfy24__ResourcePlanningDefaultWorkingTime__c": {
+     "label": "Resource Planning Default Working Time",
+     "type": "Checkbox"
+    },
+    "sfy24__ResourcePlanningEndReference__c": {
+     "label": "Resource Planning End Reference",
+     "type": "Text"
+    },
+    "sfy24__ResourcePlanningFilter__c": {
+     "label": "Resource Planning Filter",
+     "type": "LongTextArea"
+    },
+    "sfy24__ResourcePlanningObjectReference__c": {
+     "label": "Resource Planning Object Reference",
+     "type": "Text"
+    },
+    "sfy24__ResourcePlanningResourceReference__c": {
+     "label": "Resource Planning Resource Reference",
+     "type": "Text"
+    },
+    "sfy24__ResourcePlanningStartReference__c": {
+     "label": "Resource Planning Start Reference",
+     "type": "Text"
+    },
+    "sfy24__ResourceWorkScheduleReference__c": {
+     "label": "ResourceWorkScheduleReference",
+     "type": "TextArea"
+    },
+    "sfy24__Resource_Filter_JSON__c": {
+     "label": "Resource Filter JSON",
+     "type": "LongTextArea"
+    },
+    "sfy24__Resource__c": {
+     "label": "Resource",
+     "type": "Text"
+    },
+    "sfy24__RuleLogic__c": {
+     "label": "RuleLogic",
+     "type": "Text"
+    },
+    "sfy24__RunBatchWithoutData__c": {
+     "label": "Run batch without data",
+     "type": "Checkbox"
+    },
+    "sfy24__SequenceReference__c": {
+     "label": "Sequence Reference",
+     "type": "Text"
+    },
+    "sfy24__StartReference__c": {
+     "label": "StartReference",
+     "type": "Text"
+    },
+    "sfy24__StopReference__c": {
+     "label": "StopReference",
+     "type": "Text"
+    },
+    "sfy24__SuccessorReference__c": {
+     "label": "SuccessorReference",
+     "type": "Text"
+    },
+    "sfy24__TextColor_Reference__c": {
+     "label": "Text Color Reference",
+     "type": "Text"
+    },
+    "sfy24__TotalDurationReference__c": {
+     "label": "Total Duration Reference",
+     "type": "Text"
+    },
+    "sfy24__UnplannedWorkFilter__c": {
+     "label": "Unplanned Work Filter",
+     "type": "LongTextArea"
+    },
+    "sfy24__UnplannedWorkLimit__c": {
+     "label": "Unplanned Work Limit",
+     "required": true,
+     "type": "Number"
+    },
+    "sfy24__UnplannedWorkType__c": {
+     "label": "Unplanned Work Type",
+     "picklist": [
+      "RESOURCE",
+      "TIME",
+      "RESOURCE_TIME"
+     ],
+     "picklistLabels": {
+      "RESOURCE": "Resource",
+      "RESOURCE_TIME": "Resource & Time",
+      "TIME": "Time"
+     },
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__UnplannedWork__c": {
+     "label": "Unplanned Work",
+     "type": "Checkbox"
+    },
+    "sfy24__Weight__c": {
+     "label": "Weight",
+     "required": true,
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Datasource"
+  },
+  "sfy24__DatasourceAssignmentRule__c": {
+   "children": [],
+   "fields": {
+    "sfy24__Datasource__c": {
+     "childRelationshipName": "sfy24__DatasourceAssignmentRules__r",
+     "label": "Datasource",
+     "referenceTo": "sfy24__DataSource__c",
+     "relationshipName": "sfy24__Datasource__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__EventField__c": {
+     "childRelationshipName": "sfy24__DatasourceAssignmentEventField__r",
+     "label": "Event Field",
+     "referenceTo": "sfy24__DynamicField__c",
+     "relationshipName": "sfy24__EventField__r",
+     "type": "Lookup"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Operator__c": {
+     "label": "Operator",
+     "picklist": [
+      "CONTAINS_ALL",
+      "CONTAINS_ANY",
+      "CONTAINS_NONE",
+      "EQUALS",
+      "DOES_NOT_EQUAL",
+      "GREATER_THAN",
+      "LESS_THAN",
+      "GREATER_THAN_OR_EQUALS",
+      "LESS_THAN_OR_EQUALS",
+      "IS_NULL",
+      "IS_NOT_NULL",
+      "IS_TRUE",
+      "IS_FALSE"
+     ],
+     "picklistLabels": {
+      "CONTAINS_ALL": "Contains All",
+      "CONTAINS_ANY": "Contains Any",
+      "CONTAINS_NONE": "Contains None",
+      "DOES_NOT_EQUAL": "Does Not Equal",
+      "EQUALS": "Equals",
+      "GREATER_THAN": "Greater Than",
+      "GREATER_THAN_OR_EQUALS": "Greater Than or Equals",
+      "IS_FALSE": "Is False",
+      "IS_NOT_NULL": "Is Not Null",
+      "IS_NULL": "Is Null",
+      "IS_TRUE": "Is True",
+      "LESS_THAN": "Less Than",
+      "LESS_THAN_OR_EQUALS": "Less Than or Equals"
+     },
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__ResourceField__c": {
+     "childRelationshipName": "sfy24__DatasourceAssignmentResourceField__r",
+     "label": "Resource Field",
+     "referenceTo": "sfy24__DynamicField__c",
+     "relationshipName": "sfy24__ResourceField__r",
+     "type": "Lookup"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Datasource Assignment Rule"
+  },
+  "sfy24__DatasourceRelation__c": {
+   "children": [],
+   "fields": {
+    "sfy24__Datasource__c": {
+     "childRelationshipName": "sfy24__DatasourceRelation__r",
+     "label": "Datasource",
+     "referenceTo": "sfy24__DataSource__c",
+     "relationshipName": "sfy24__Datasource__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__DeveloperName__c": {
+     "externalId": true,
+     "label": "Developer Name",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__JunctionObjectRelation__c": {
+     "label": "Junction Object Relation Name",
+     "type": "Text"
+    },
+    "sfy24__JunctionObjectType__c": {
+     "label": "Junction Object Type",
+     "type": "Text"
+    },
+    "sfy24__JunctionRelationField__c": {
+     "label": "Junction Relation Fieldname",
+     "type": "Text"
+    },
+    "sfy24__JunctionRelationName__c": {
+     "label": "Junction Relation Name",
+     "type": "Text"
+    },
+    "sfy24__PredecessorDatasource__c": {
+     "childRelationshipName": "sfy24__PredecessorDatasourceRelation__r",
+     "label": "Predecessor Datasource",
+     "referenceTo": "sfy24__DataSource__c",
+     "relationshipName": "sfy24__PredecessorDatasource__r",
+     "required": true,
+     "type": "Lookup"
+    },
+    "sfy24__PredecessorLagReference__c": {
+     "label": "Predecessor Lag Reference Field",
+     "type": "Text"
+    },
+    "sfy24__PredecessorLagTypeReference__c": {
+     "label": "Predecessor Lag Type Reference",
+     "type": "Text"
+    },
+    "sfy24__ReferenceField__c": {
+     "label": "Reference Field",
+     "type": "Text"
+    },
+    "sfy24__StrictConstraintReference__c": {
+     "label": "Strict Constraint Reference",
+     "type": "Text"
+    },
+    "sfy24__StrictConstraint__c": {
+     "label": "Strict Constraint",
+     "type": "Checkbox"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "Hierarchy",
+      "Dependency"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Datasource Relation"
+  },
+  "sfy24__Deviation24Planner__e": {
+   "children": [],
+   "description": "Launched when a user ignores violated rules from 24planner",
+   "fields": {
+    "sfy24__EventId__c": {
+     "label": "EventId",
+     "type": "Text"
+    },
+    "sfy24__EventName__c": {
+     "label": "EventName",
+     "type": "Text"
+    },
+    "sfy24__FlowName__c": {
+     "label": "FlowName",
+     "type": "Text"
+    },
+    "sfy24__RuleId__c": {
+     "label": "RuleId",
+     "type": "Text"
+    },
+    "sfy24__RuleName__c": {
+     "label": "RuleName",
+     "type": "Text"
+    }
+   },
+   "kind": "Platform Event",
+   "label": "Deviation24Planner"
+  },
+  "sfy24__DynamicField__c": {
+   "children": [
+    {
+     "field": "sfy24__EventField__c",
+     "object": "sfy24__DatasourceAssignmentRule__c",
+     "relationship": "sfy24__DatasourceAssignmentEventField__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ResourceField__c",
+     "object": "sfy24__DatasourceAssignmentRule__c",
+     "relationship": "sfy24__DatasourceAssignmentResourceField__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__DynamicField__c",
+     "object": "sfy24__DataSourceDisplaySegment__c",
+     "relationship": "sfy24__DisplaySegments__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__Datasource__c": {
+     "childRelationshipName": "sfy24__DynamicFields__r",
+     "label": "Datasource",
+     "referenceTo": "sfy24__DataSource__c",
+     "relationshipName": "sfy24__Datasource__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__DefaultField__c": {
+     "label": "Default",
+     "type": "Checkbox"
+    },
+    "sfy24__DefaultValue__c": {
+     "label": "Default Value",
+     "type": "Text"
+    },
+    "sfy24__DeveloperName__c": {
+     "externalId": true,
+     "label": "Developer Name",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__External_Id__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__FieldLabel__c": {
+     "label": "Field Label",
+     "type": "Text"
+    },
+    "sfy24__FieldObjectType__c": {
+     "label": "Field Object Type",
+     "type": "Text"
+    },
+    "sfy24__FieldRefRelationNameField__c": {
+     "label": "Field Ref Relation Name Field",
+     "type": "Text"
+    },
+    "sfy24__FieldReferenceRelationshipName__c": {
+     "label": "Field Reference Relationship Name",
+     "type": "Text"
+    },
+    "sfy24__FieldReference__c": {
+     "label": "Field Reference",
+     "required": true,
+     "type": "Text"
+    },
+    "sfy24__FieldType__c": {
+     "label": "Field Type",
+     "type": "Text"
+    },
+    "sfy24__Filter__c": {
+     "label": "Filter",
+     "type": "LongTextArea"
+    },
+    "sfy24__GeneralType__c": {
+     "label": "General Type",
+     "type": "Text"
+    },
+    "sfy24__GroupSortDirection__c": {
+     "label": "Group Sort Direction",
+     "picklist": [
+      "ASC",
+      "DESC"
+     ],
+     "picklistLabels": {
+      "ASC": "Ascending",
+      "DESC": "Descending"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Group__c": {
+     "label": "Group",
+     "type": "Checkbox"
+    },
+    "sfy24__GroupingOrder__c": {
+     "label": "Grouping",
+     "type": "Number"
+    },
+    "sfy24__Hidden__c": {
+     "label": "Hidden",
+     "type": "Checkbox"
+    },
+    "sfy24__InternalFieldName__c": {
+     "label": "InternalFieldName",
+     "type": "Text"
+    },
+    "sfy24__IsValidField__c": {
+     "label": "Valid Field",
+     "type": "Checkbox"
+    },
+    "sfy24__JunctionFieldReference__c": {
+     "label": "Junction Field Reference",
+     "type": "Text"
+    },
+    "sfy24__JunctionRelatedNameField__c": {
+     "label": "Junction Related Name Field",
+     "type": "Text"
+    },
+    "sfy24__JunctionRelatedObject__c": {
+     "label": "Junction Related Object",
+     "type": "Text"
+    },
+    "sfy24__Order__c": {
+     "label": "Order",
+     "required": true,
+     "type": "Number"
+    },
+    "sfy24__ReadOnly__c": {
+     "label": "Read Only",
+     "type": "Checkbox"
+    },
+    "sfy24__RelatedObject__c": {
+     "label": "Related Object",
+     "type": "Text"
+    },
+    "sfy24__SearchName__c": {
+     "formulaReturns": "Text",
+     "label": "Search Name",
+     "type": "Formula"
+    },
+    "sfy24__SortDirection__c": {
+     "label": "Sort Direction",
+     "picklist": [
+      "ASC",
+      "DESC"
+     ],
+     "picklistLabels": {
+      "ASC": "Ascending",
+      "DESC": "Descending"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Sorting__c": {
+     "label": "Sorting",
+     "type": "Number"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "EVENT",
+      "UNPLANNED-EVENT",
+      "RESOURCE",
+      "GANTT-LEFT-PANE",
+      "EVENT_TOOLTIP"
+     ],
+     "picklistLabels": {
+      "EVENT": "Event",
+      "EVENT_TOOLTIP": "Event Tooltip",
+      "GANTT-LEFT-PANE": "Gantt Left Pane",
+      "RESOURCE": "Resource",
+      "UNPLANNED-EVENT": "Unplanned Event"
+     },
+     "required": true,
+     "restricted": true,
+     "type": "MultiselectPicklist"
+    },
+    "sfy24__VirtualField__c": {
+     "label": "Virtual",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Dynamic Field"
+  },
+  "sfy24__Event__c": {
+   "children": [],
+   "fields": {},
+   "kind": "Custom Object",
+   "label": "Planning Event"
+  },
+  "sfy24__PlannerFilter__c": {
+   "children": [],
+   "description": "A saved filter of the planner: filters, sorting, grouping and panel sizes of a dataset in one mode (Timeline or Gantt), kept under a name. Public Read/Write: a planner lists it for others when it is shared. Only its owner changes, unshares or deletes it from the planner.",
+   "fields": {
+    "sfy24__CapacityPanelSize__c": {
+     "label": "Capacity Panel Size",
+     "type": "Number"
+    },
+    "sfy24__DataSet__c": {
+     "childRelationshipName": "sfy24__PlannerFilters__r",
+     "label": "Dataset",
+     "referenceTo": "sfy24__DataSet__c",
+     "relationshipName": "sfy24__DataSet__r",
+     "type": "Lookup"
+    },
+    "sfy24__EventFilters__c": {
+     "label": "Event Filters",
+     "type": "LongTextArea"
+    },
+    "sfy24__EventSorters__c": {
+     "label": "Event Sorters",
+     "type": "LongTextArea"
+    },
+    "sfy24__LeftPaneWidth__c": {
+     "label": "Left Pane Width",
+     "type": "Number"
+    },
+    "sfy24__ResourceFilters__c": {
+     "label": "Resource Filters",
+     "type": "LongTextArea"
+    },
+    "sfy24__ResourceGroupAscending__c": {
+     "label": "Resource Group Ascending",
+     "type": "Checkbox"
+    },
+    "sfy24__ResourceGroupField__c": {
+     "label": "Resource Group Field",
+     "type": "Text"
+    },
+    "sfy24__ResourceSorters__c": {
+     "label": "Resource Sorters",
+     "type": "LongTextArea"
+    },
+    "sfy24__Shared__c": {
+     "label": "Shared",
+     "type": "Checkbox"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "TIMELINE",
+      "GANTT"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__UnplannedFilters__c": {
+     "label": "Unplanned Filters",
+     "type": "LongTextArea"
+    },
+    "sfy24__UnplannedGroupAscending__c": {
+     "label": "Unplanned Group Ascending",
+     "type": "Checkbox"
+    },
+    "sfy24__UnplannedGroupField__c": {
+     "label": "Unplanned Group Field",
+     "type": "Text"
+    },
+    "sfy24__UnplannedPanelHeight__c": {
+     "label": "Unplanned Panel Height",
+     "type": "Number"
+    },
+    "sfy24__UnplannedPanelWidth__c": {
+     "label": "Unplanned Panel Width",
+     "type": "Number"
+    },
+    "sfy24__UnplannedSorters__c": {
+     "label": "Unplanned Sorters",
+     "type": "LongTextArea"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Planner Filter"
+  },
+  "sfy24__ResourceAvailability__c": {
+   "children": [],
+   "fields": {
+    "sfy24__Account__c": {
+     "childRelationshipName": "sfy24__Demo_Resource_Availabilities__r",
+     "label": "Account",
+     "referenceTo": "Account",
+     "relationshipName": "sfy24__Account__r",
+     "required": true,
+     "type": "Lookup"
+    },
+    "sfy24__EndDate__c": {
+     "label": "End Date",
+     "required": true,
+     "type": "DateTime"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__IsWorking__c": {
+     "label": "Is Working",
+     "type": "Checkbox"
+    },
+    "sfy24__StartDate__c": {
+     "label": "Start Date",
+     "required": true,
+     "type": "DateTime"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Demo Resource Availability"
+  },
+  "sfy24__ResourceCapacity__c": {
+   "children": [],
+   "fields": {
+    "sfy24__Account__c": {
+     "childRelationshipName": "sfy24__Demo_Resource_Capacities__r",
+     "label": "Account",
+     "referenceTo": "Account",
+     "relationshipName": "sfy24__Account__r",
+     "required": true,
+     "type": "Lookup"
+    },
+    "sfy24__Date__c": {
+     "label": "Date",
+     "required": true,
+     "type": "Date"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__MaxCapacity__c": {
+     "label": "Max Capacity (s)",
+     "type": "Number"
+    },
+    "sfy24__UsedCapacity__c": {
+     "label": "Used Capacity (s)",
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Demo Resource Capacity"
+  },
+  "sfy24__Rule__c": {
+   "children": [
+    {
+     "field": "sfy24__Rule__c",
+     "object": "sfy24__DataSourceRule__c",
+     "relationship": "sfy24__Rules__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Flow_Namespace__c": {
+     "label": "Flow Namespace",
+     "type": "Text"
+    },
+    "sfy24__Flow__c": {
+     "label": "Flow",
+     "required": true,
+     "type": "Text"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Rule"
+  },
+  "sfy24__TimeHighlightPreset__c": {
+   "children": [
+    {
+     "field": "sfy24__TimeHighlightPreset__c",
+     "object": "sfy24__DataSet__c",
+     "relationship": "sfy24__DataSets__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__TimeHighlightPreset__c",
+     "object": "sfy24__TimeHighlight__c",
+     "relationship": "sfy24__TimeHighlights__r",
+     "type": "MasterDetail"
+    }
+   ],
+   "fields": {},
+   "kind": "Custom Object",
+   "label": "Time Highlight Preset"
+  },
+  "sfy24__TimeHighlight__c": {
+   "children": [],
+   "fields": {
+    "sfy24__End__c": {
+     "label": "End",
+     "required": true,
+     "type": "DateTime"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Start__c": {
+     "label": "Start",
+     "required": true,
+     "type": "DateTime"
+    },
+    "sfy24__TimeHighlightPreset__c": {
+     "childRelationshipName": "sfy24__TimeHighlights__r",
+     "label": "Time Highlight Preset",
+     "referenceTo": "sfy24__TimeHighlightPreset__c",
+     "relationshipName": "sfy24__TimeHighlightPreset__r",
+     "type": "MasterDetail"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Time Highlight"
+  },
+  "sfy24__UserPlanningSettings__c": {
+   "children": [],
+   "fields": {
+    "sfy24__DataSet__c": {
+     "childRelationshipName": "sfy24__UserPlanningSetting__r",
+     "label": "Dataset",
+     "referenceTo": "sfy24__DataSet__c",
+     "relationshipName": "sfy24__DataSet__r",
+     "type": "Lookup"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__PinnedProjectsGantt__c": {
+     "label": "Pinned Projects Gantt",
+     "type": "LongTextArea"
+    },
+    "sfy24__SelectedDataSources__c": {
+     "label": "Selected Data Sources",
+     "type": "LongTextArea"
+    },
+    "sfy24__SubscribeToLive__c": {
+     "label": "SubscribeToLive",
+     "type": "Checkbox"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "GANTT",
+      "TIMELINE",
+      "CALENDAR"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__UserId__c": {
+     "childRelationshipName": "sfy24__UserPlanningSettings__r",
+     "label": "UserId",
+     "referenceTo": "User",
+     "relationshipName": "sfy24__UserId__r",
+     "type": "Lookup"
+    },
+    "sfy24__User__c": {
+     "externalId": true,
+     "label": "User",
+     "type": "Text",
+     "unique": true
+    }
+   },
+   "kind": "Custom Object",
+   "label": "UserPlanningSetting"
+  },
+  "sfy24__WorkScheduleLine__c": {
+   "children": [],
+   "fields": {
+    "sfy24__EndDate__c": {
+     "label": "End Date",
+     "type": "Date"
+    },
+    "sfy24__EndHour__c": {
+     "label": "End Hour",
+     "type": "Time"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__IsRecurrent__c": {
+     "label": "Is Recurrent",
+     "type": "Checkbox"
+    },
+    "sfy24__IsWorking__c": {
+     "label": "Is Working",
+     "type": "Checkbox"
+    },
+    "sfy24__RecurrentEndDay__c": {
+     "label": "Recurrent End Day",
+     "picklist": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+      "weekday",
+      "weekend"
+     ],
+     "picklistLabels": {
+      "weekday": "Weekday",
+      "weekend": "Weekend day"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__RecurrentStartDay__c": {
+     "label": "Recurrent Start Day",
+     "picklist": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+      "weekday",
+      "weekend"
+     ],
+     "picklistLabels": {
+      "weekday": "Weekday",
+      "weekend": "Weekend day"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__StartDate__c": {
+     "label": "Start Date",
+     "type": "Date"
+    },
+    "sfy24__StartHour__c": {
+     "label": "Start Hour",
+     "type": "Time"
+    },
+    "sfy24__WorkSchedule__c": {
+     "childRelationshipName": "sfy24__WorkScheduleLines__r",
+     "label": "Work Schedule",
+     "referenceTo": "sfy24__WorkSchedule__c",
+     "relationshipName": "sfy24__WorkSchedule__r",
+     "type": "MasterDetail"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Work Schedule Line"
+  },
+  "sfy24__WorkSchedule__c": {
+   "children": [
+    {
+     "field": "sfy24__WorkSchedule__c",
+     "object": "Account",
+     "relationship": "sfy24__Accounts__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Work_Schedule__c",
+     "object": "Contact",
+     "relationship": "sfy24__Contacts__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__DefaultWorkSchedule__c",
+     "object": "sfy24__DataSource__c",
+     "relationship": "sfy24__DefaultForDataSources__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__WorkSchedule__c",
+     "object": "sfy24__WorkScheduleLine__c",
+     "relationship": "sfy24__WorkScheduleLines__r",
+     "type": "MasterDetail"
+    }
+   ],
+   "fields": {
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__MarkUnspecifiedAsWorking__c": {
+     "label": "Mark unspecified as working",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Work Schedule"
+  },
+  "sfy24__X24PlannerUpdate__e": {
+   "children": [],
+   "description": "This Platform Event ensures real-time synchronization of data within your 24Planning session. Any changes made to the records will instantly update your 24Planning board. You can also trigger it through APEX or Flow.",
+   "fields": {
+    "sfy24__Action__c": {
+     "label": "Action",
+     "required": true,
+     "type": "Text"
+    },
+    "sfy24__ChangedIds__c": {
+     "label": "ChangedIds",
+     "type": "LongTextArea"
+    }
+   },
+   "kind": "Platform Event",
+   "label": "24PlannerUpdate"
+  },
+  "sfy24__X24PlanningColors__mdt": {
+   "children": [],
+   "fields": {
+    "sfy24__Color__c": {
+     "label": "HSL Color",
+     "required": true,
+     "type": "Text"
+    },
+    "sfy24__Pattern__c": {
+     "label": "Pattern",
+     "picklist": [
+      "NONE",
+      "diagonal-stripes-45deg",
+      "vertical-stripes",
+      "horizontal-stripes",
+      "thin-diagonal-stripes",
+      "thick-vertical-stripes",
+      "diagonal-plaid",
+      "grid-large-cells",
+      "thin-grid",
+      "cross-hatch-diagonal",
+      "dashed-horizontal",
+      "dashed-vertical",
+      "wide-diagonal-plaid",
+      "thin-slanted-stripes",
+      "alternating-grid",
+      "diagonal-thin-lines",
+      "thick-thin-vertical-stripes",
+      "large-grid",
+      "diagonal-different-thickness",
+      "polka-dots",
+      "tighter-polka-dots",
+      "checkerboard",
+      "small-checkerboard",
+      "concentric-circles",
+      "donut",
+      "crosses",
+      "small-circular-dots",
+      "quarter-circle",
+      "large-polka-dots",
+      "checkerboard-thin-border",
+      "conical-swirl",
+      "overlapping-dots",
+      "concentric-circles-cells",
+      "asymmetric-dots",
+      "grid-circles",
+      "simple-small-checks",
+      "wavy-lines",
+      "argyle",
+      "simple-fish-scales",
+      "woven",
+      "diamond",
+      "circular-weave",
+      "asymmetric-crosses"
+     ],
+     "picklistLabels": {
+      "NONE": "None",
+      "alternating-grid": "Alternating Grid",
+      "argyle": "Argyle pattern",
+      "asymmetric-crosses": "Asymmetric Crosses",
+      "asymmetric-dots": "Asymmetric dots",
+      "checkerboard": "Checkerboard",
+      "checkerboard-thin-border": "Checkerboard with thin border",
+      "circular-weave": "Circular Weave",
+      "concentric-circles": "Concentric circles",
+      "concentric-circles-cells": "Concentric Circles in Cells",
+      "conical-swirl": "Conical Swirl",
+      "cross-hatch-diagonal": "Cross-hatch diagonal",
+      "crosses": "Crosses pattern",
+      "dashed-horizontal": "Dashed Horizontal",
+      "dashed-vertical": "Dashed Vertical",
+      "diagonal-different-thickness": "Diagonal with different thickness",
+      "diagonal-plaid": "Diagonal Plaid",
+      "diagonal-stripes-45deg": "Diagonal Stripes (45deg)",
+      "diagonal-thin-lines": "Diagonal thin lines",
+      "diamond": "Diamond pattern",
+      "donut": "Donut pattern",
+      "grid-circles": "Grid with circles",
+      "grid-large-cells": "Grid with large cells",
+      "horizontal-stripes": "Horizontal Stripes",
+      "large-grid": "Large Grid",
+      "large-polka-dots": "Large Polka Dots",
+      "overlapping-dots": "Overlapping dots",
+      "polka-dots": "Polka Dots",
+      "quarter-circle": "Quarter circle pattern",
+      "simple-fish-scales": "Simple fish scales",
+      "simple-small-checks": "Simple small checks",
+      "small-checkerboard": "Small Checkerboard",
+      "small-circular-dots": "Small circular dots",
+      "thick-thin-vertical-stripes": "Thick & Thin Vertical Stripes",
+      "thick-vertical-stripes": "Thick Vertical Stripes",
+      "thin-diagonal-stripes": "Thin Diagonal Stripes",
+      "thin-grid": "Thin Grid",
+      "thin-slanted-stripes": "Thin Slanted Stripes",
+      "tighter-polka-dots": "Tighter Polka Dots",
+      "vertical-stripes": "Vertical Stripes",
+      "wavy-lines": "Wavy lines",
+      "wide-diagonal-plaid": "Wide Diagonal Plaid",
+      "woven": "Woven pattern"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    }
+   },
+   "kind": "Custom Metadata Type",
+   "label": "24Planning Color"
+  },
+  "sfy24__X24PlanningFlowIntegrationLink__c": {
+   "children": [],
+   "fields": {
+    "sfy24__Datasource__c": {
+     "childRelationshipName": "sfy24__FlowIntegrationLinks__r",
+     "label": "Datasource",
+     "referenceTo": "sfy24__DataSource__c",
+     "relationshipName": "sfy24__Datasource__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__FlowIntegration__c": {
+     "childRelationshipName": "sfy24__FlowIntegrationLinks__r",
+     "label": "Flow Integration",
+     "referenceTo": "sfy24__X24PlanningFlowIntegration__c",
+     "relationshipName": "sfy24__FlowIntegration__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__IsExplicit__c": {
+     "label": "Is Explicit",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Flow Integration Link"
+  },
+  "sfy24__X24PlanningFlowIntegration__c": {
+   "children": [
+    {
+     "field": "sfy24__FlowIntegration__c",
+     "object": "sfy24__X24PlanningFlowIntegrationLink__c",
+     "relationship": "sfy24__FlowIntegrationLinks__r",
+     "type": "MasterDetail"
+    }
+   ],
+   "fields": {
+    "sfy24__ButtonIcon__c": {
+     "label": "Button Icon",
+     "type": "Text"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__FlowName__c": {
+     "label": "Flow API Name",
+     "required": true,
+     "type": "Text"
+    },
+    "sfy24__Namespace__c": {
+     "label": "Namespace",
+     "type": "Text"
+    },
+    "sfy24__Order__c": {
+     "label": "Order",
+     "required": true,
+     "type": "Number"
+    },
+    "sfy24__Triggers__c": {
+     "label": "Triggers",
+     "picklist": [
+      "EVENT",
+      "EVENT_MENU",
+      "UNPLANNED_EVENT_MENU",
+      "UNPLANNED_TOOLBAR",
+      "TOP_TOOLBAR",
+      "BOTTOM_TOOLBAR",
+      "GANTT_LEFT_PANE"
+     ],
+     "picklistLabels": {
+      "BOTTOM_TOOLBAR": "Bottom Toolbar",
+      "EVENT": "Event/ Unplanned Modal",
+      "EVENT_MENU": "Event (Right click)",
+      "GANTT_LEFT_PANE": "Gantt Left Pane",
+      "TOP_TOOLBAR": "Top Toolbar",
+      "UNPLANNED_EVENT_MENU": "Unplanned Event (Right click)",
+      "UNPLANNED_TOOLBAR": "Unplanned Toolbar"
+     },
+     "restricted": true,
+     "type": "MultiselectPicklist"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "ACTION",
+      "RULE",
+      "POST-PROCESS",
+      "TRANSFORM"
+     ],
+     "picklistLabels": {
+      "ACTION": "Action",
+      "POST-PROCESS": "Post-Process (after save)",
+      "RULE": "Rule (Before Save)",
+      "TRANSFORM": "Transform"
+     },
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__UpdateOnComplete__c": {
+     "label": "Refresh Events On Complete",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Flow Integration"
+  },
+  "sfy24__X24PlanningSettings__mdt": {
+   "children": [],
+   "fields": {},
+   "kind": "Custom Metadata Type",
+   "label": "24Planning Settings"
+  },
+  "sfy24__X24PlanningViewPreset__mdt": {
+   "children": [],
+   "fields": {
+    "sfy24__AlwaysStartFirstWeekday__c": {
+     "label": "Always Start First Weekday",
+     "type": "Checkbox"
+    },
+    "sfy24__Base__c": {
+     "label": "Base",
+     "required": true,
+     "type": "Text"
+    },
+    "sfy24__CriticalPath__c": {
+     "label": "Critical Path (Gantt)",
+     "type": "Checkbox"
+    },
+    "sfy24__Default_Span__c": {
+     "label": "Default Span",
+     "type": "Number"
+    },
+    "sfy24__EnableColorPatterns__c": {
+     "label": "Enable Color Patterns",
+     "type": "Checkbox"
+    },
+    "sfy24__EventTree__c": {
+     "label": "Event Tree (Scheduler)",
+     "type": "Checkbox"
+    },
+    "sfy24__HeaderFormat__c": {
+     "label": "Header Format",
+     "type": "Text"
+    },
+    "sfy24__MainUnit__c": {
+     "label": "Main Unit",
+     "required": true,
+     "type": "Text"
+    },
+    "sfy24__RowHeight__c": {
+     "label": "Row Height",
+     "type": "Number"
+    },
+    "sfy24__ShiftIncrement__c": {
+     "label": "Shift Increment",
+     "required": true,
+     "type": "Number"
+    },
+    "sfy24__ShiftUnit__c": {
+     "label": "Shift Unit",
+     "required": true,
+     "type": "Text"
+    },
+    "sfy24__ShowAllDependenciesOnEmptySelection__c": {
+     "label": "Show All Dependencies On Empty Selection",
+     "type": "Checkbox"
+    },
+    "sfy24__ShowDependenciesForSelectedEventsOnly__c": {
+     "label": "Dependencies For Selected Events Only",
+     "type": "Checkbox"
+    },
+    "sfy24__StateManager__c": {
+     "label": "State Manager (Scheduler)",
+     "type": "Checkbox"
+    },
+    "sfy24__SubHeaderFormat__c": {
+     "label": "Sub Header Format",
+     "type": "Text"
+    },
+    "sfy24__TickHeight__c": {
+     "label": "Tick Height",
+     "required": true,
+     "type": "Number"
+    },
+    "sfy24__TickWidth__c": {
+     "label": "Tick Width",
+     "required": true,
+     "type": "Number"
+    },
+    "sfy24__TimeResolutionIncrement__c": {
+     "label": "Time Resolution Increment",
+     "required": true,
+     "type": "Number"
+    },
+    "sfy24__TimeResolutionUnit__c": {
+     "label": "Time Resolution Unit",
+     "required": true,
+     "type": "Text"
+    }
+   },
+   "kind": "Custom Metadata Type",
+   "label": "24Planning View Preset"
+  }
+ }
+}

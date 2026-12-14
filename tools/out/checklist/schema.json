@@ -1,0 +1,1095 @@
+{
+ "app": "checklist",
+ "generatedFrom": {
+  "checklist": {
+   "commit": "54db200",
+   "ref": "master"
+  }
+ },
+ "namespace": "sfy24",
+ "objects": {
+  "sfy24__CheckResult__c": {
+   "children": [
+    {
+     "field": "sfy24__Check_Result__c",
+     "object": "sfy24__Checklist_Data__c",
+     "relationship": "sfy24__Checklists_Data__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__Check_Order__c": {
+     "label": "Check Order",
+     "type": "Number"
+    },
+    "sfy24__Check__c": {
+     "childRelationshipName": "sfy24__CheckResults__r",
+     "label": "Check",
+     "referenceTo": "sfy24__Check__c",
+     "relationshipName": "sfy24__Check__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__ChecklistResult__c": {
+     "childRelationshipName": "sfy24__CheckResults__r",
+     "label": "Checklist Result",
+     "referenceTo": "sfy24__ChecklistResult__c",
+     "relationshipName": "sfy24__ChecklistResult__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__Checklist_Check__c": {
+     "childRelationshipName": "sfy24__Check_Results__r",
+     "label": "Checklist Check",
+     "referenceTo": "sfy24__ChecklistCheck__c",
+     "relationshipName": "sfy24__Checklist_Check__r",
+     "type": "Lookup"
+    },
+    "sfy24__Comment__c": {
+     "label": "Comment",
+     "type": "LongTextArea"
+    },
+    "sfy24__Confirmed_By__c": {
+     "childRelationshipName": "sfy24__Check_Confirmed_By__r",
+     "label": "Confirmed By",
+     "referenceTo": "User",
+     "relationshipName": "sfy24__Confirmed_By__r",
+     "type": "Lookup"
+    },
+    "sfy24__Confirmed_On__c": {
+     "label": "Confirmed On",
+     "type": "DateTime"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__TimerEnd__c": {
+     "label": "Timer End",
+     "type": "DateTime"
+    },
+    "sfy24__TimerFinished__c": {
+     "label": "Timer Finished",
+     "type": "Checkbox"
+    },
+    "sfy24__TimerStart__c": {
+     "label": "Timer Start",
+     "type": "DateTime"
+    },
+    "sfy24__Value_Long__c": {
+     "label": "Value (Long)",
+     "type": "Html"
+    },
+    "sfy24__Value__c": {
+     "label": "Value",
+     "type": "Text"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Check Result"
+  },
+  "sfy24__Check_Escalation_Value__c": {
+   "children": [],
+   "fields": {
+    "sfy24__Check__c": {
+     "childRelationshipName": "sfy24__Check_Escalation_Values__r",
+     "label": "Check",
+     "referenceTo": "sfy24__Check__c",
+     "relationshipName": "sfy24__Check__r",
+     "required": true,
+     "type": "Lookup"
+    },
+    "sfy24__Condition__c": {
+     "label": "Condition",
+     "picklist": [
+      "Greater than",
+      "Less than",
+      "Equal",
+      "Outside an interval",
+      "Inside an interval",
+      "Greater or equal than",
+      "Less or equal than"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Error_Instructions__c": {
+     "label": "Error Instructions",
+     "type": "LongTextArea"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Locked_Value__c": {
+     "label": "Locked Value",
+     "type": "Checkbox"
+    },
+    "sfy24__Locked__c": {
+     "formulaReturns": "Text",
+     "label": "Locked",
+     "type": "Formula"
+    },
+    "sfy24__Range_From__c": {
+     "label": "From",
+     "type": "Number"
+    },
+    "sfy24__Range_To__c": {
+     "label": "To",
+     "type": "Number"
+    },
+    "sfy24__Single_Value__c": {
+     "label": "Single Value",
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Check Escalation Value"
+  },
+  "sfy24__Check_Event__e": {
+   "children": [],
+   "fields": {
+    "sfy24__Check_Id__c": {
+     "label": "Check Id",
+     "type": "Text"
+    },
+    "sfy24__Checklist_Id__c": {
+     "label": "Checklist Id",
+     "type": "Text"
+    },
+    "sfy24__Related_Record_Id__c": {
+     "label": "Related Record Id",
+     "required": true,
+     "type": "Text"
+    },
+    "sfy24__isConfirmed__c": {
+     "label": "isConfirmed",
+     "type": "Checkbox"
+    },
+    "sfy24__isGenerated__c": {
+     "label": "isGenerated",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Platform Event",
+   "label": "Check Event"
+  },
+  "sfy24__Check_Settings__c": {
+   "children": [],
+   "fields": {
+    "sfy24__Frequency__c": {
+     "label": "Frequency",
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Setting",
+   "label": "Check Settings"
+  },
+  "sfy24__Check__c": {
+   "children": [
+    {
+     "field": "sfy24__Check__c",
+     "object": "sfy24__Check_Escalation_Value__c",
+     "relationship": "sfy24__Check_Escalation_Values__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Check__c",
+     "object": "sfy24__Checklist_Data__c",
+     "relationship": "sfy24__Checklists_Data__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Check2__c",
+     "object": "sfy24__ChecklistCheck__c",
+     "relationship": "sfy24__Checklist_Checks2__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Check__c",
+     "object": "sfy24__CheckResult__c",
+     "relationship": "sfy24__CheckResults__r",
+     "type": "MasterDetail"
+    }
+   ],
+   "fields": {
+    "sfy24__Additional_Documentation__c": {
+     "label": "Additional Documentation",
+     "type": "Html"
+    },
+    "sfy24__AllowComment__c": {
+     "label": "Allow Comment",
+     "type": "Checkbox"
+    },
+    "sfy24__Applicable_Field__c": {
+     "label": "Applicable Field",
+     "type": "TextArea"
+    },
+    "sfy24__Applicable_Object__c": {
+     "label": "Applicable Object",
+     "type": "TextArea"
+    },
+    "sfy24__BehaviorTresholdTimer__c": {
+     "label": "Threshold Timer Input Behavior",
+     "picklist": [
+      "DisableInputExceeded",
+      "EnableInputExceeded"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__CheckboxDefaultValue__c": {
+     "label": "Checkbox Default Value",
+     "type": "Checkbox"
+    },
+    "sfy24__Checkbox_Input_Display_Size__c": {
+     "label": "Checkbox input display size",
+     "picklist": [
+      "Small",
+      "Medium",
+      "Large"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Confirmed_By_Display__c": {
+     "globalValueSet": "Confirmation_Metadata_Display",
+     "label": "Show Confirmed By",
+     "picklist": [
+      "Inherit",
+      "Show",
+      "Hide"
+     ],
+     "picklistLabels": {
+      "Inherit": "Inherit from checklist"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Confirmed_On_Display__c": {
+     "globalValueSet": "Confirmation_Metadata_Display",
+     "label": "Show Confirmed On",
+     "picklist": [
+      "Inherit",
+      "Show",
+      "Hide"
+     ],
+     "picklistLabels": {
+      "Inherit": "Inherit from checklist"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Default_Value_Checkbox__c": {
+     "label": "Default Value Checkbox",
+     "picklist": [
+      "NONE",
+      "Not Ok",
+      "Ok"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Description__c": {
+     "label": "Description",
+     "type": "Html"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Free_Input_Template__c": {
+     "label": "Input Placeholder",
+     "type": "LongTextArea"
+    },
+    "sfy24__Free_Input_Type__c": {
+     "label": "Input Type",
+     "picklist": [
+      "Boolean",
+      "Input Field",
+      "Rich Text",
+      "Select List",
+      "Numeric",
+      "Date",
+      "Date/Time"
+     ],
+     "picklistLabels": {
+      "Boolean": "Checkbox",
+      "Input Field": "Text",
+      "Select List": "Picklist"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Generate_x_times__c": {
+     "label": "Generate x times",
+     "type": "Number"
+    },
+    "sfy24__HelpText__c": {
+     "label": "Help Text",
+     "type": "TextArea"
+    },
+    "sfy24__InputRequired__c": {
+     "label": "Input Required",
+     "type": "Checkbox"
+    },
+    "sfy24__LaunchTimer__c": {
+     "label": "Launch Timer",
+     "picklist": [
+      "Immediately",
+      "PredecessorConfirmation"
+     ],
+     "picklistLabels": {
+      "PredecessorConfirmation": "After Predecessor confirmation"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Launch_Event_When__c": {
+     "label": "Launch Event When",
+     "picklist": [
+      "Check Generated",
+      "Check Confirmed"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__NumericInputDecimals__c": {
+     "label": "Decimals",
+     "type": "Number"
+    },
+    "sfy24__PicklistValues__c": {
+     "label": "Picklist Values",
+     "type": "TextArea"
+    },
+    "sfy24__Published_Status__c": {
+     "label": "Published Status",
+     "picklist": [
+      "Published",
+      "Draft"
+     ],
+     "type": "Picklist"
+    },
+    "sfy24__Published_Value__c": {
+     "formulaReturns": "Text",
+     "label": "Published Value",
+     "type": "Formula"
+    },
+    "sfy24__Published__c": {
+     "formulaReturns": "Checkbox",
+     "label": "Published",
+     "type": "Formula"
+    },
+    "sfy24__Range_From__c": {
+     "label": "From",
+     "type": "Number"
+    },
+    "sfy24__Range_To__c": {
+     "label": "To",
+     "type": "Number"
+    },
+    "sfy24__RequireComment__c": {
+     "label": "Require Comment",
+     "type": "Checkbox"
+    },
+    "sfy24__Show_Timer__c": {
+     "label": "Show Timer",
+     "type": "Checkbox"
+    },
+    "sfy24__TimebreachEvent__c": {
+     "label": "Launch Threshold Breach Event",
+     "type": "Checkbox"
+    },
+    "sfy24__TimerCompleteMessage__c": {
+     "label": "Timer Complete Message",
+     "type": "Text"
+    },
+    "sfy24__Timer_Type__c": {
+     "label": "Timer Type",
+     "picklist": [
+      "Countdown",
+      "Count Up"
+     ],
+     "picklistLabels": {
+      "Countdown": "Count Down"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Treshold_Timer__c": {
+     "label": "Threshold Timer",
+     "type": "Number"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "Free Input",
+      "Update Field",
+      "Update Related List Records"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Upload_File__c": {
+     "label": "Upload File",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Check"
+  },
+  "sfy24__ChecklistCheck__c": {
+   "children": [
+    {
+     "field": "sfy24__ChecklistCheck__c",
+     "object": "sfy24__Checklist_Data__c",
+     "relationship": "sfy24__ChecklistsCheck_Data__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Predecessor__c",
+     "object": "sfy24__ChecklistCheck__c",
+     "relationship": "sfy24__Checklist_Checks_Children__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Checklist_Check__c",
+     "object": "sfy24__CheckResult__c",
+     "relationship": "sfy24__Check_Results__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__Check2__c": {
+     "childRelationshipName": "sfy24__Checklist_Checks2__r",
+     "label": "Check",
+     "referenceTo": "sfy24__Check__c",
+     "relationshipName": "sfy24__Check2__r",
+     "type": "Lookup"
+    },
+    "sfy24__Checklist2__c": {
+     "childRelationshipName": "sfy24__Checklist_Checks2__r",
+     "label": "Checklist",
+     "referenceTo": "sfy24__Checklist__c",
+     "relationshipName": "sfy24__Checklist2__r",
+     "type": "Lookup"
+    },
+    "sfy24__Confirmed_By_Display__c": {
+     "globalValueSet": "Confirmation_Metadata_Display",
+     "label": "Confirmed By Display",
+     "picklist": [
+      "Inherit",
+      "Show",
+      "Hide"
+     ],
+     "picklistLabels": {
+      "Inherit": "Inherit from checklist"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Confirmed_On_Display__c": {
+     "globalValueSet": "Confirmation_Metadata_Display",
+     "label": "Confirmed On Display",
+     "picklist": [
+      "Inherit",
+      "Show",
+      "Hide"
+     ],
+     "picklistLabels": {
+      "Inherit": "Inherit from checklist"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Extra_Comment__c": {
+     "label": "Extra Comment",
+     "type": "Checkbox"
+    },
+    "sfy24__Locked__c": {
+     "formulaReturns": "Text",
+     "label": "Locked",
+     "type": "Formula"
+    },
+    "sfy24__Predecessor_Range_Value__c": {
+     "label": "Predecessor Range Value",
+     "picklist": [
+      "In range",
+      "Out of range"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Predecessor_Value__c": {
+     "label": "Predecessor Value",
+     "type": "TextArea"
+    },
+    "sfy24__Predecessor__c": {
+     "childRelationshipName": "sfy24__Checklist_Checks_Children__r",
+     "label": "Predecessor",
+     "referenceTo": "sfy24__ChecklistCheck__c",
+     "relationshipName": "sfy24__Predecessor__r",
+     "type": "Lookup"
+    },
+    "sfy24__Sort_Order__c": {
+     "label": "Sort Order",
+     "required": true,
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Checklist Check"
+  },
+  "sfy24__ChecklistResult__c": {
+   "children": [
+    {
+     "field": "sfy24__Checklist_Result__c",
+     "object": "sfy24__Checklist_Data__c",
+     "relationship": "sfy24__Checklists_Data__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ChecklistResult__c",
+     "object": "sfy24__CheckResult__c",
+     "relationship": "sfy24__CheckResults__r",
+     "type": "MasterDetail"
+    }
+   ],
+   "fields": {
+    "sfy24__Checklist_Version__c": {
+     "formulaReturns": "Number",
+     "label": "Checklist Version",
+     "type": "Formula"
+    },
+    "sfy24__Checklist__c": {
+     "childRelationshipName": "sfy24__ChecklistResults__r",
+     "label": "Checklist",
+     "referenceTo": "sfy24__Checklist__c",
+     "relationshipName": "sfy24__Checklist__r",
+     "type": "Lookup"
+    },
+    "sfy24__Comment__c": {
+     "label": "Comment",
+     "type": "LongTextArea"
+    },
+    "sfy24__Completed_By__c": {
+     "childRelationshipName": "sfy24__Checklist_Completed_By__r",
+     "label": "Completed By",
+     "referenceTo": "User",
+     "relationshipName": "sfy24__Completed_By__r",
+     "type": "Lookup"
+    },
+    "sfy24__Completed_On__c": {
+     "label": "Completed On",
+     "type": "DateTime"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Finished__c": {
+     "label": "Deprecated: Finished",
+     "type": "DateTime"
+    },
+    "sfy24__RelatedRecord__c": {
+     "label": "Related Record",
+     "required": true,
+     "type": "Text"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Checklist Result"
+  },
+  "sfy24__Checklist_Completed__e": {
+   "children": [],
+   "fields": {
+    "sfy24__CheckListId__c": {
+     "label": "CheckListId",
+     "required": true,
+     "type": "Text"
+    },
+    "sfy24__Related_Record__c": {
+     "label": "Related Record",
+     "required": true,
+     "type": "Text"
+    }
+   },
+   "kind": "Platform Event",
+   "label": "Checklist Completed"
+  },
+  "sfy24__Checklist_Data__c": {
+   "children": [],
+   "fields": {
+    "sfy24__Check_Order__c": {
+     "label": "Check Order",
+     "type": "Number"
+    },
+    "sfy24__Check_Result__c": {
+     "childRelationshipName": "sfy24__Checklists_Data__r",
+     "label": "Check Result",
+     "referenceTo": "sfy24__CheckResult__c",
+     "relationshipName": "sfy24__Check_Result__r",
+     "type": "Lookup"
+    },
+    "sfy24__Check__c": {
+     "childRelationshipName": "sfy24__Checklists_Data__r",
+     "label": "Check",
+     "referenceTo": "sfy24__Check__c",
+     "relationshipName": "sfy24__Check__r",
+     "type": "Lookup"
+    },
+    "sfy24__Check_type__c": {
+     "formulaReturns": "Text",
+     "label": "Check type",
+     "type": "Formula"
+    },
+    "sfy24__ChecklistCheck__c": {
+     "childRelationshipName": "sfy24__ChecklistsCheck_Data__r",
+     "label": "ChecklistCheck",
+     "referenceTo": "sfy24__ChecklistCheck__c",
+     "relationshipName": "sfy24__ChecklistCheck__r",
+     "type": "Lookup"
+    },
+    "sfy24__Checklist_Result__c": {
+     "childRelationshipName": "sfy24__Checklists_Data__r",
+     "label": "Checklist Result",
+     "referenceTo": "sfy24__ChecklistResult__c",
+     "relationshipName": "sfy24__Checklist_Result__r",
+     "type": "Lookup"
+    },
+    "sfy24__Checklist__c": {
+     "childRelationshipName": "sfy24__Checklists_Data__r",
+     "label": "Checklist",
+     "referenceTo": "sfy24__Checklist__c",
+     "relationshipName": "sfy24__Checklist__r",
+     "type": "Lookup"
+    },
+    "sfy24__Comment__c": {
+     "label": "Comment",
+     "type": "LongTextArea"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Finished__c": {
+     "label": "Finished",
+     "type": "DateTime"
+    },
+    "sfy24__Input_Amount__c": {
+     "label": "Input Amount",
+     "type": "Number"
+    },
+    "sfy24__Input_Boolean__c": {
+     "label": "Input Boolean",
+     "type": "Checkbox"
+    },
+    "sfy24__Input_Value__c": {
+     "label": "Input Value",
+     "type": "Text"
+    },
+    "sfy24__Input__c": {
+     "label": "Input",
+     "type": "LongTextArea"
+    },
+    "sfy24__Range_From_Value__c": {
+     "label": "Range From Value",
+     "type": "Number"
+    },
+    "sfy24__Range_To_Value__c": {
+     "label": "Range To Value",
+     "type": "Number"
+    },
+    "sfy24__Related_Record__c": {
+     "label": "Related Record",
+     "type": "Text"
+    },
+    "sfy24__Timer_End__c": {
+     "label": "Timer End",
+     "type": "DateTime"
+    },
+    "sfy24__Timer_Finished__c": {
+     "label": "Finish before",
+     "type": "Checkbox"
+    },
+    "sfy24__Timer_Start__c": {
+     "label": "Timer Start",
+     "type": "DateTime"
+    },
+    "sfy24__Timer__c": {
+     "label": "Timer",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Checklist Data"
+  },
+  "sfy24__Checklist_Filter_Rule__c": {
+   "children": [],
+   "fields": {
+    "sfy24__Checklist__c": {
+     "childRelationshipName": "sfy24__Checklist_Filter_Rules__r",
+     "label": "Checklist",
+     "referenceTo": "sfy24__Checklist__c",
+     "relationshipName": "sfy24__Checklist__r",
+     "type": "Lookup"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Field__c": {
+     "label": "Tested Field",
+     "type": "TextArea"
+    },
+    "sfy24__Input__c": {
+     "label": "Filter Value",
+     "type": "TextArea"
+    },
+    "sfy24__Lookup_field__c": {
+     "label": "Lookup field",
+     "type": "Text"
+    },
+    "sfy24__Operator__c": {
+     "label": "Operator",
+     "picklist": [
+      "Equal To",
+      "Not Equal To",
+      "Contains",
+      "Does not Contain",
+      "In",
+      "Not In",
+      "Is Null",
+      "Is not Null",
+      "Starts With",
+      "Greater Than",
+      "Less or Equal",
+      "Greater or Equal"
+     ],
+     "picklistLabels": {
+      "Equal To": "Equals",
+      "Not Equal To": "Does not Equal"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Rule_Row__c": {
+     "label": "Rule Row",
+     "type": "Number"
+    },
+    "sfy24__Value_Field__c": {
+     "label": "Filter Type",
+     "picklist": [
+      "Value",
+      "Field"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Checklist Filter Rule"
+  },
+  "sfy24__Checklist_Range_Breach__e": {
+   "children": [],
+   "fields": {
+    "sfy24__CheckResultId__c": {
+     "label": "CheckResultId",
+     "required": true,
+     "type": "Text"
+    },
+    "sfy24__EscalationValueIds__c": {
+     "label": "Escalation Value Ids",
+     "type": "LongTextArea"
+    },
+    "sfy24__checklistDataId__c": {
+     "label": "checklistDataId",
+     "required": true,
+     "type": "Text"
+    }
+   },
+   "kind": "Platform Event",
+   "label": "Checklist Range Breach"
+  },
+  "sfy24__Checklist_Timer_Breach__e": {
+   "children": [],
+   "fields": {
+    "sfy24__CheckResultId__c": {
+     "label": "CheckResultId",
+     "required": true,
+     "type": "Text"
+    },
+    "sfy24__ChecklistName__c": {
+     "label": "ChecklistName",
+     "type": "Text"
+    },
+    "sfy24__checklistDataId__c": {
+     "label": "checklistDataId",
+     "required": true,
+     "type": "Text"
+    }
+   },
+   "kind": "Platform Event",
+   "label": "Checklist Timer Breach"
+  },
+  "sfy24__Checklist_Update__e": {
+   "children": [],
+   "fields": {
+    "sfy24__ChecklistCheck__c": {
+     "label": "Checklist Check Id",
+     "type": "Text"
+    },
+    "sfy24__Related_Record__c": {
+     "label": "Related record",
+     "type": "Text"
+    }
+   },
+   "kind": "Platform Event",
+   "label": "Checklist Update"
+  },
+  "sfy24__Checklist__c": {
+   "children": [
+    {
+     "field": "sfy24__Version_Source__c",
+     "object": "sfy24__Checklist__c",
+     "relationship": "sfy24__Checklist_Versions__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Version_Source_Alpha__c",
+     "object": "sfy24__Checklist__c",
+     "relationship": "sfy24__Checklist_Version_Alpha__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Checklist__c",
+     "object": "sfy24__Checklist_Data__c",
+     "relationship": "sfy24__Checklists_Data__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Checklist__c",
+     "object": "sfy24__Checklist_Filter_Rule__c",
+     "relationship": "sfy24__Checklist_Filter_Rules__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Checklist2__c",
+     "object": "sfy24__ChecklistCheck__c",
+     "relationship": "sfy24__Checklist_Checks2__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Checklist__c",
+     "object": "sfy24__ChecklistResult__c",
+     "relationship": "sfy24__ChecklistResults__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__Active__c": {
+     "label": "Active",
+     "type": "Checkbox"
+    },
+    "sfy24__Allow_Comment__c": {
+     "label": "Allow Comment",
+     "type": "Checkbox"
+    },
+    "sfy24__Allow_Edit_Instance_Display_Name__c": {
+     "label": "Allow Edit Instance Display Name",
+     "type": "Checkbox"
+    },
+    "sfy24__Allow_Undo_Confirm__c": {
+     "label": "Allow Undo Confirm",
+     "type": "Checkbox"
+    },
+    "sfy24__Applicable_Object__c": {
+     "label": "Applicable Object",
+     "required": true,
+     "type": "TextArea"
+    },
+    "sfy24__ChecklistRef__c": {
+     "label": "Checklist Ref",
+     "required": true,
+     "type": "Text"
+    },
+    "sfy24__Confirmation_Mode__c": {
+     "label": "Confirmation Mode",
+     "picklist": [
+      "Individual check",
+      "Complete checklist"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Create_New_Instances__c": {
+     "label": "Create New Instances",
+     "type": "Checkbox"
+    },
+    "sfy24__Disable_Checklist_Update_Event__c": {
+     "label": "Disable Checklist Update Event",
+     "type": "Checkbox"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Filter_Apply__c": {
+     "label": "Apply Filter",
+     "picklist": [
+      "All",
+      "Any",
+      "Custom"
+     ],
+     "picklistLabels": {
+      "All": "All Conditions Are Met (AND)",
+      "Any": "Any Condition Is Met (OR)",
+      "Custom": "Custom Condition Logic Is Met"
+     },
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Filter_Logic__c": {
+     "label": "Custom Filter Logic",
+     "type": "TextArea"
+    },
+    "sfy24__Generate__c": {
+     "label": "Generate",
+     "picklist": [
+      "On Load",
+      "When Triggered"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Instance_Display_Name_Field__c": {
+     "label": "Instance Display Name Field",
+     "type": "Text"
+    },
+    "sfy24__Launch_Event_When__c": {
+     "label": "Launch Event When",
+     "picklist": [
+      "Checklist Completed"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Published__c": {
+     "label": "Published",
+     "type": "Checkbox"
+    },
+    "sfy24__Require_Comment__c": {
+     "label": "Require Comment",
+     "type": "Checkbox"
+    },
+    "sfy24__Run_Filter_Config__c": {
+     "label": "Checklist Instance Filter Config",
+     "type": "LongTextArea"
+    },
+    "sfy24__Run_Sort_Config__c": {
+     "label": "Checklist Instance Sort Config",
+     "type": "LongTextArea"
+    },
+    "sfy24__Show_All_Instances__c": {
+     "label": "Show All Instances",
+     "type": "Checkbox"
+    },
+    "sfy24__Show_Confirmed_By__c": {
+     "label": "Show Confirmed By",
+     "type": "Checkbox"
+    },
+    "sfy24__Show_Confirmed_On__c": {
+     "label": "Show Confirmed On",
+     "type": "Checkbox"
+    },
+    "sfy24__Show_Progress_Indicator__c": {
+     "label": "Show Progress Indicator",
+     "type": "Checkbox"
+    },
+    "sfy24__Sort_Order__c": {
+     "label": "Sort Order",
+     "required": true,
+     "type": "Number"
+    },
+    "sfy24__Version_Source_Alpha__c": {
+     "childRelationshipName": "sfy24__Checklist_Version_Alpha__r",
+     "label": "Version Source Alpha",
+     "referenceTo": "sfy24__Checklist__c",
+     "relationshipName": "sfy24__Version_Source_Alpha__r",
+     "type": "Lookup"
+    },
+    "sfy24__Version_Source__c": {
+     "childRelationshipName": "sfy24__Checklist_Versions__r",
+     "label": "Version Source",
+     "referenceTo": "sfy24__Checklist__c",
+     "relationshipName": "sfy24__Version_Source__r",
+     "type": "Lookup"
+    },
+    "sfy24__Version__c": {
+     "label": "Version",
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Checklist"
+  },
+  "sfy24__Checklists_Settings__c": {
+   "children": [],
+   "fields": {
+    "sfy24__Version_Management__c": {
+     "label": "Deprecated Version Management",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Setting",
+   "label": "Checklists Settings"
+  },
+  "sfy24__X24Flow_Checklist_Setting__mdt": {
+   "children": [],
+   "description": "Checklist settings, including checklist view mode and version management.",
+   "fields": {
+    "sfy24__Checklist_View_Mode__c": {
+     "label": "Checklist View Mode",
+     "picklist": [
+      "Single_Checklist",
+      "All_Checklists"
+     ],
+     "picklistLabels": {
+      "All_Checklists": "All Checklists",
+      "Single_Checklist": "Single Checklist"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Version_Management__c": {
+     "label": "Version Management",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Metadata Type",
+   "label": "24Flow - Checklist Setting"
+  }
+ }
+}

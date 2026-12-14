@@ -1,0 +1,7 @@
+{
+  "name": "24flow-core",
+  "version": "1.35.0",
+  "description": "Shared 24Flow context: sfy24 namespace, Salesforce connector usage, identity resolution (me / user / team), glossary. Required by all 24Flow app plugins.",
+  "author": { "name": "24Flow bv" },
+  "keywords": ["salesforce", "24flow", "core"]
+}
