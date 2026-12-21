@@ -62,7 +62,7 @@ See `adapters/` and `docs/salesforce-mcp-setup.md`.
 
 ## Versioning
 
-The plugin has its own version (currently 0.1.0), separate from the 24Flow package version. Bump it on every plugin release (skills, shared rules, product notes, manifest), set with `tools/stamp_version.py --version X.Y.Z`. The 24Flow package versions the plugin was written against are recorded in two places: the headline versions in `plugins/24flow/README.md`, and a "Verified against" line at the top of each `plugins/24flow/shared/products/<product>/overview.md`. Update both whenever the product notes are checked against a new package release, and bump the plugin version too.
+The plugin has its own version (currently 0.1.0), separate from the 24Flow package version. Bump it on every plugin release (skills, shared rules, product notes, manifest), set with `tools/stamp_version.py --version X.Y.Z`. The 24Flow package versions the plugin was written against are recorded in two places: the headline versions in `plugins/24flow/README.md`, and a `> Version:` line at the top of each `plugins/24flow/shared/products/<product>/overview.md`. Update both whenever the product notes are checked against a new package release, and bump the plugin version too.
 
 ## Release
 
