@@ -45,7 +45,7 @@ Scans `plugins/**/*.md` for `sfy24__*__c|r|mdt|e` tokens and `<Object>.<Field>` 
 python3 tools/stamp_version.py [--check] [--version X.Y.Z] [--sfdx PATH]
 ```
 
-Writes `version` to every `plugins/*/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. Prefer `--version`. `--sfdx` reads the default package directory's `versionNumber` (`1.35.0.NEXT` -> `1.35.0`). This repo has no `sfdx-project.json`; without `--version` or `--sfdx`, `--check` only verifies that the manifests already agree.
+Writes `version` to every `plugins/*/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. The plugin version is its own (currently 0.1.0), so use `--version X.Y.Z`. `--sfdx` is only for a package checkout (it would stamp the package number, which the plugin does not use). This repo has no `sfdx-project.json`; without `--version` or `--sfdx`, `--check` only verifies that the manifests already agree.
 
 ## Build
 

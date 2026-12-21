@@ -1,5 +1,7 @@
 # 24Factory data model
 
+> Version: 24Flow core 5.27.0, 24Utils 2.8.0
+
 Production orders, operations, teams, people, time, equipment and incidents of 24Factory. Follow the [shared rules](../../README.md). People and teams are resolved with [identity.md](../../identity.md).
 
 All API names carry the `sfy24__` prefix, e.g. `sfy24__Operation__c`, `sfy24__Status__c`. "Timesheets", "hours" and "time registrations" are `sfy24__Time_Entry__c`. A team, cell, cluster, resource or work center is `sfy24__Team__c`. A production order is also called a work order, job or project.

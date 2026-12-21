@@ -1,5 +1,7 @@
 # Schedule4MTO
 
+> Version: 24Flow | Scheduling for MTO Manufacturers 3.55.0
+
 Schedule4MTO (Scheduling for MTO) is the 24Flow package that plans people, teams and machines for make-to-order production. It adds planning and capacity objects on top of 24Factory and work schedule fields on the employee. Follow the [shared rules](../../README.md). People and teams are resolved with [identity.md](../../identity.md).
 
 All API names carry the `sfy24__` prefix. The package is not installed in every org: if its objects do not exist, say so ([org-capability.md](../../org-capability.md)).

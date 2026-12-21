@@ -1,5 +1,7 @@
 # 24Checklist data model
 
+> Version: 24Checklist 4.2.0
+
 Follow the [shared rules](../../README.md). Resolve "me", user X or team X with [identity.md](../../identity.md).
 
 Concepts, gotchas and key fields per object: [fields.md](fields.md). For any field not in the domain model, describe the object in the org with the Salesforce connector's schema tool (e.g. `getObjectSchema`); never use a field you have not seen there.

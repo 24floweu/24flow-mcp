@@ -2,38 +2,14 @@
  "app": "planning",
  "generatedFrom": {
   "24planner": {
-   "commit": "3157317a5",
-   "ref": "develop"
+   "commit": "5edfc2deb",
+   "ref": "release-7.6.0.1"
   }
  },
  "namespace": "sfy24",
  "objects": {
   "Account": {
    "children": [
-    {
-     "field": "sfy24__Account__c",
-     "object": "sfy24__Equipment__c",
-     "relationship": "sfy24__Equipments__r",
-     "type": "Lookup"
-    },
-    {
-     "field": "sfy24__Account__c",
-     "object": "sfy24__Incident__c",
-     "relationship": "sfy24__Incidents__r",
-     "type": "Lookup"
-    },
-    {
-     "field": "sfy24__Account__c",
-     "object": "sfy24__Operation__c",
-     "relationship": "sfy24__Operations__r",
-     "type": "Lookup"
-    },
-    {
-     "field": "sfy24__Account__c",
-     "object": "sfy24__ProductionOrder__c",
-     "relationship": "sfy24__ProductionOrderCustomer__r",
-     "type": "Lookup"
-    },
     {
      "field": "sfy24__Account__c",
      "object": "sfy24__ResourceAvailability__c",
@@ -44,12 +20,6 @@
      "field": "sfy24__Account__c",
      "object": "sfy24__ResourceCapacity__c",
      "relationship": "sfy24__Demo_Resource_Capacities__r",
-     "type": "Lookup"
-    },
-    {
-     "field": "sfy24__Account__c",
-     "object": "sfy24__SapB1Address__c",
-     "relationship": "sfy24__Addresses__r",
      "type": "Lookup"
     }
    ],
@@ -66,32 +36,7 @@
    "label": "Account"
   },
   "Contact": {
-   "children": [
-    {
-     "field": "sfy24__Contact_Person__c",
-     "object": "Account",
-     "relationship": "sfy24__AccountsContactPerson__r",
-     "type": "Lookup"
-    },
-    {
-     "field": "sfy24__Contact__c",
-     "object": "sfy24__Employee__c",
-     "relationship": "sfy24__Employees__r",
-     "type": "Lookup"
-    },
-    {
-     "field": "sfy24__Contact__c",
-     "object": "sfy24__Operation__c",
-     "relationship": "sfy24__Operations__r",
-     "type": "Lookup"
-    },
-    {
-     "field": "sfy24__Contact__c",
-     "object": "sfy24__ProductionOrder__c",
-     "relationship": "sfy24__ProductionOrders__r",
-     "type": "Lookup"
-    }
-   ],
+   "children": [],
    "fields": {
     "sfy24__Work_Schedule__c": {
      "childRelationshipName": "sfy24__Contacts__r",
@@ -1464,6 +1409,18 @@
    "kind": "Custom Object",
    "label": "Planner Filter"
   },
+  "sfy24__PlannerSettings__c": {
+   "children": [],
+   "description": "Settings of the 24Planner that an admin can set for the org, a profile or a user.",
+   "fields": {
+    "sfy24__DisableFastDate__c": {
+     "label": "Disable Date override",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Setting",
+   "label": "24Planner Settings"
+  },
   "sfy24__ResourceAvailability__c": {
    "children": [],
    "fields": {
@@ -2030,12 +1987,6 @@
    },
    "kind": "Custom Object",
    "label": "Flow Integration"
-  },
-  "sfy24__X24PlanningSettings__mdt": {
-   "children": [],
-   "fields": {},
-   "kind": "Custom Metadata Type",
-   "label": "24Planning Settings"
   },
   "sfy24__X24PlanningViewPreset__mdt": {
    "children": [],

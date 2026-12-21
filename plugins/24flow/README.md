@@ -1,5 +1,7 @@
 # 24Flow
 
+Plugin version 0.1.0 · Written for 24Flow 5.27, Scheduling for MTO 3.55, 24Planning 7.6, 24Checklist 4.2 and 24Utils 2.8
+
 Answers questions about production, planning and checklists in [24Flow](https://24flow.eu) — the Salesforce-native MES for make-to-order manufacturers.
 
 One install covers the whole suite. Claude only returns data for apps that exist in your Salesforce org and that your user is allowed to see.

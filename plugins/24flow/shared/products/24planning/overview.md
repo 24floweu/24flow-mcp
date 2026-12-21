@@ -1,5 +1,7 @@
 # 24Planning data model
 
+> Version: 24Planning 7.6.0
+
 24Planning (LWC `planner24`) is a generic planner (timeline / Gantt). It owns **no business data**. Admins describe, in `sfy24__DataSource__c` records, which object holds the events and which holds the resources. The object and field names are stored **as text**, not as lookups. A planner view is a `sfy24__DataSet__c`. To read what is planned, read the configuration first, then query the mapped objects (see `planned-work`). Planned rows live in the source objects, not in `sfy24__Event__c`.
 
 Follow the [shared rules](../../README.md). Resolving "me", "user X" or "team X" to Ids is [identity.md](../../identity.md).

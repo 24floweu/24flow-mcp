@@ -35,7 +35,7 @@ The same format in every answer, every skill and every language:
 | Percentage | whole number and `%`, with its parts | 85 % (27.20 h of 32.00 h) |
 
 - No weekday names, no month names, no locale formats such as 12/5/2026.
-- **Time zone:** show date-times in the signed-in user's Salesforce time zone (`User.TimeZoneSidKey`, see [identity-queries.md](identity-queries.md)); that is how Salesforce itself shows them to this user. If it cannot be read, use the org's default time zone (`Organization.TimeZoneSidKey`). Never show UTC or the computer's time zone. Name the time zone once in the assumption line. "Today", "this week" and shift times are in that time zone.
+- **Time zone:** show date-times in the signed-in user's Salesforce time zone (`User.TimeZoneSidKey`, see [identity-queries.md](identity-queries.md)); that is how Salesforce itself shows them to this user. If it cannot be read, use the org's default time zone (`Organization.TimeZoneSidKey`). Never show UTC or the computer's time zone. Name the time zone once in the assumption line. This also applies when the answer shows only dates: "today", "late" and "this week" depend on the time zone, so name it then too. "Today", "this week" and shift times are in that time zone.
 - Date-only fields (delivery date, planned dates of an order) have no time zone: show them as stored.
 - Minutes / 60 = hours.
 

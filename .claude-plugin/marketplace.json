@@ -3,14 +3,14 @@
   "owner": { "name": "24Flow" },
   "metadata": {
     "description": "Skills and Salesforce context for the 24Flow product suite",
-    "version": "1.35.0"
+    "version": "0.1.0"
   },
   "plugins": [
     {
       "name": "24flow",
       "source": "./plugins/24flow",
       "description": "Ask questions about 24Flow on Salesforce: production, planning and checklists. Read-only for now, via SObject Reads. One install for the suite.",
-      "version": "1.35.0"
+      "version": "0.1.0"
     }
   ]
 }
