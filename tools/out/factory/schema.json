@@ -2,8 +2,8 @@
  "app": "factory",
  "generatedFrom": {
   "24factory": {
-   "commit": "b5b8908b",
-   "ref": "develop"
+   "commit": "8100afdb",
+   "ref": "HEAD"
   }
  },
  "namespace": "sfy24",
@@ -14,6 +14,12 @@
      "field": "sfy24__Account__c",
      "object": "sfy24__Equipment__c",
      "relationship": "sfy24__Equipments__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Supplier__c",
+     "object": "sfy24__InboundDelivery__c",
+     "relationship": "sfy24__InboundDeliveries__r",
      "type": "Lookup"
     },
     {
@@ -32,18 +38,6 @@
      "field": "sfy24__Account__c",
      "object": "sfy24__ProductionOrder__c",
      "relationship": "sfy24__ProductionOrderCustomer__r",
-     "type": "Lookup"
-    },
-    {
-     "field": "sfy24__Account__c",
-     "object": "sfy24__ResourceAvailability__c",
-     "relationship": "sfy24__Demo_Resource_Availabilities__r",
-     "type": "Lookup"
-    },
-    {
-     "field": "sfy24__Account__c",
-     "object": "sfy24__ResourceCapacity__c",
-     "relationship": "sfy24__Demo_Resource_Capacities__r",
      "type": "Lookup"
     },
     {
@@ -113,6 +107,12 @@
    "children": [
     {
      "field": "sfy24__Product__c",
+     "object": "sfy24__Batch__c",
+     "relationship": "sfy24__Batches__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Product__c",
      "object": "sfy24__ClassificationRecordValues__c",
      "relationship": "sfy24__ClassificationRecordValues__r",
      "type": "Lookup"
@@ -121,6 +121,12 @@
      "field": "sfy24__Product__c",
      "object": "sfy24__Equipment__c",
      "relationship": "sfy24__Equipments__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Product__c",
+     "object": "sfy24__InboundDeliveryLine__c",
+     "relationship": "sfy24__InboundDeliveryLines__r",
      "type": "Lookup"
     },
     {
@@ -137,6 +143,12 @@
     },
     {
      "field": "sfy24__Product__c",
+     "object": "sfy24__OperationInputTrace__c",
+     "relationship": "sfy24__OperationInputTraces__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Product__c",
      "object": "sfy24__ProductionOperationTypeAssignPrdct__c",
      "relationship": "sfy24__ProductionOrderOperationTypeAssign__r",
      "type": "Lookup"
@@ -145,6 +157,12 @@
      "field": "sfy24__Product__c",
      "object": "sfy24__ProductionOrder__c",
      "relationship": "sfy24__ProductionOrders__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Product__c",
+     "object": "sfy24__SchedMtoProductionMatrix__c",
+     "relationship": "sfy24__ProductionMatrix__r",
      "type": "Lookup"
     },
     {
@@ -266,13 +284,33 @@
    "label": "AsyncHandler"
   },
   "sfy24__Batch__c": {
-   "children": [],
+   "children": [
+    {
+     "field": "sfy24__Batch__c",
+     "object": "sfy24__InboundDeliveryLine__c",
+     "relationship": "sfy24__InboundDeliveryLines__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Batch__c",
+     "object": "sfy24__SerialNumber__c",
+     "relationship": "sfy24__SerialNumbers__r",
+     "type": "Lookup"
+    }
+   ],
    "fields": {
     "sfy24__Operation__c": {
      "childRelationshipName": "sfy24__Batches__r",
      "label": "Operation",
      "referenceTo": "sfy24__Operation__c",
      "relationshipName": "sfy24__Operation__r",
+     "type": "Lookup"
+    },
+    "sfy24__Product__c": {
+     "childRelationshipName": "sfy24__Batches__r",
+     "label": "Product",
+     "referenceTo": "Product2",
+     "relationshipName": "sfy24__Product__r",
      "type": "Lookup"
     },
     "sfy24__ProductionOrder__c": {
@@ -300,6 +338,17 @@
    },
    "kind": "Platform Event",
    "label": "Bulk POProcessing Complete"
+  },
+  "sfy24__BulkPORoutingGenerationComplete__e": {
+   "children": [],
+   "fields": {
+    "sfy24__ProductionOrderIds__c": {
+     "label": "Production Order Ids",
+     "type": "LongTextArea"
+    }
+   },
+   "kind": "Platform Event",
+   "label": "Bulk PO Routing Generation Complete"
   },
   "sfy24__ClassificationCharacteristic__c": {
    "children": [
@@ -534,17 +583,21 @@
   "sfy24__Competence_Matrix_Setting__mdt": {
    "children": [],
    "fields": {
-    "sfy24__Active__c": {
-     "label": "Active",
+    "sfy24__ActiveV2__c": {
+     "label": "Enabled",
      "type": "Checkbox"
     },
-    "sfy24__Level__c": {
-     "label": "Level",
+    "sfy24__LevelDescription__c": {
+     "label": "Level Description",
+     "type": "LongTextArea"
+    },
+    "sfy24__LevelName__c": {
+     "label": "Level name",
      "type": "Text"
     },
-    "sfy24__Skill_Level_Description__c": {
-     "label": "Skill Level Description",
-     "type": "LongTextArea"
+    "sfy24__SkillLevel__c": {
+     "label": "Skill level",
+     "type": "Number"
     }
    },
    "kind": "Custom Metadata Type",
@@ -949,6 +1002,12 @@
     },
     {
      "field": "sfy24__Employee__c",
+     "object": "sfy24__OperationInputTrace__c",
+     "relationship": "sfy24__OperationInputTraces__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Employee__c",
      "object": "sfy24__PlanningAllocationOperationEmployee__c",
      "relationship": "sfy24__Planning_Allocations_Operation_Employee__r",
      "type": "Lookup"
@@ -970,12 +1029,6 @@
      "object": "sfy24__Time_Entry__c",
      "relationship": "sfy24__Time_Entries__r",
      "type": "Lookup"
-    },
-    {
-     "field": "sfy24__Employee__c",
-     "object": "sfy24__Time_Off__c",
-     "relationship": "sfy24__Time_Off__r",
-     "type": "MasterDetail"
     }
    ],
    "fields": {
@@ -1083,9 +1136,9 @@
    "children": [
     {
      "field": "sfy24__EquipmentAssignment__c",
-     "object": "sfy24__OEE__c",
-     "relationship": "sfy24__OEE__r",
-     "type": "MasterDetail"
+     "object": "sfy24__OverallEquipmentEfficiency__c",
+     "relationship": "sfy24__OEE_Overall_Equipment_Effectiveness__r",
+     "type": "Lookup"
     }
    ],
    "fields": {
@@ -1139,9 +1192,39 @@
     },
     {
      "field": "sfy24__Equipment__c",
+     "object": "sfy24__EquipmentPlanning__c",
+     "relationship": "sfy24__Equipment_Planning__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Equipment__c",
      "object": "sfy24__Incident__c",
      "relationship": "sfy24__Incidents__r",
      "type": "Lookup"
+    },
+    {
+     "field": "sfy24__SchedMtoEquipment__c",
+     "object": "sfy24__Operation__c",
+     "relationship": "sfy24__SchedMtoOperations__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Equipment__c",
+     "object": "sfy24__OverallEquipmentEfficiency__c",
+     "relationship": "sfy24__OEE_Overall_Equipment_Effectiveness__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Equipment__c",
+     "object": "sfy24__PlanningAllocationOperation__c",
+     "relationship": "sfy24__PlanningAllocationsOperationEquipment__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Equipment__c",
+     "object": "sfy24__SchedMtoEquipmentCapacity__c",
+     "relationship": "sfy24__Equipment_Capacities__r",
+     "type": "MasterDetail"
     },
     {
      "field": "sfy24__Equipment__c",
@@ -1206,6 +1289,91 @@
    "kind": "Custom Object",
    "label": "Equipment"
   },
+  "sfy24__FlowIntegrationLink__c": {
+   "children": [],
+   "fields": {
+    "sfy24__SerialNumberHierarchySetting__c": {
+     "childRelationshipName": "sfy24__SNHSettingFlowIntegrationLinks__r",
+     "label": "Serial Number Hierarchy Setting",
+     "referenceTo": "sfy24__SerialNumberHierarchySetting__c",
+     "relationshipName": "sfy24__SerialNumberHierarchySetting__r",
+     "type": "Lookup"
+    },
+    "sfy24__TeamviewerSetting__c": {
+     "childRelationshipName": "sfy24__TeamviewerSettingFlowIntegrationLinks__r",
+     "label": "Team Cockpit Setting",
+     "referenceTo": "sfy24__TeamviewerSetting__c",
+     "relationshipName": "sfy24__TeamviewerSetting__r",
+     "type": "Lookup"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "FlowIntegrationLink__c"
+  },
+  "sfy24__GenerationRun__c": {
+   "children": [
+    {
+     "field": "sfy24__GenerationRun__c",
+     "object": "sfy24__ProductionOrderGenerationRun__c",
+     "relationship": "sfy24__ProductionOrderGeneration_Runs__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__GenerationRun__c",
+     "object": "sfy24__X24Log__c",
+     "relationship": "sfy24__X24Logs__r",
+     "type": "Lookup"
+    }
+   ],
+   "description": "Represents one logical production-order generation run (async chain or linked sync scope). Links initiating user, timing, outcome, and correlation id so concurrent runs stay isolated, flags can be cleared safely for this scope only, and logs can be traced back to a single action.",
+   "fields": {
+    "sfy24__AsyncJobId__c": {
+     "label": "Async Job Id",
+     "type": "Text"
+    },
+    "sfy24__CompletedDateTime__c": {
+     "label": "Completed",
+     "type": "DateTime"
+    },
+    "sfy24__CorrelationId__c": {
+     "label": "Correlation Id",
+     "type": "Text"
+    },
+    "sfy24__ErrorSummary__c": {
+     "label": "Error Summary",
+     "type": "LongTextArea"
+    },
+    "sfy24__InitiatedBy__c": {
+     "childRelationshipName": "sfy24__GenerationRuns__r",
+     "label": "Initiated By",
+     "referenceTo": "User",
+     "relationshipName": "sfy24__InitiatedBy__r",
+     "type": "Lookup"
+    },
+    "sfy24__RootContext__c": {
+     "label": "Root Context",
+     "type": "LongTextArea"
+    },
+    "sfy24__StartedDateTime__c": {
+     "label": "Started",
+     "type": "DateTime"
+    },
+    "sfy24__Status__c": {
+     "label": "Status",
+     "picklist": [
+      "queued",
+      "in progress",
+      "finished successfully",
+      "failed",
+      "finished with some row-level errors"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Generation Run"
+  },
   "sfy24__Generic_Field_Mapper__mdt": {
    "children": [],
    "description": "A generic field mapper for interfaces. Assign a data source (e.g production order) and field (e.g quantity) to a corresponding 24Flow object and field.",
@@ -1243,6 +1411,160 @@
    "kind": "Custom Metadata Type",
    "label": "Generic Field Mapper"
   },
+  "sfy24__InboundDeliveryLine__c": {
+   "children": [
+    {
+     "field": "sfy24__InboundDeliveryLine__c",
+     "object": "sfy24__SerialNumberAssignment__c",
+     "relationship": "sfy24__SerialNumberAssignments__r",
+     "type": "Lookup"
+    }
+   ],
+   "description": "An Inbound Delivery Line Item is the granular level of the inbound delivery document that specifies exactly what and how much is being received. While the header handles \"where and when,\" the line item handles the physical material data.",
+   "fields": {
+    "sfy24__Batch__c": {
+     "childRelationshipName": "sfy24__InboundDeliveryLines__r",
+     "label": "Batch",
+     "referenceTo": "sfy24__Batch__c",
+     "relationshipName": "sfy24__Batch__r",
+     "type": "Lookup"
+    },
+    "sfy24__DeliveryQuantity__c": {
+     "label": "Delivery Qty.",
+     "type": "Number"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__InboundDeliveryLineStatus__c": {
+     "label": "Status",
+     "picklist": [
+      "New",
+      "Released",
+      "InProgress",
+      "Done"
+     ],
+     "picklistLabels": {
+      "InProgress": "In Progress"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__InboundDelivery__c": {
+     "childRelationshipName": "sfy24__InboundDeliveryLines__r",
+     "label": "Inbound Delivery",
+     "referenceTo": "sfy24__InboundDelivery__c",
+     "relationshipName": "sfy24__InboundDelivery__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__Product__c": {
+     "childRelationshipName": "sfy24__InboundDeliveryLines__r",
+     "label": "Product",
+     "referenceTo": "Product2",
+     "relationshipName": "sfy24__Product__r",
+     "type": "Lookup"
+    },
+    "sfy24__PurchaseOrderQuantity__c": {
+     "label": "Purchase Order Qty.",
+     "type": "Number"
+    },
+    "sfy24__PutawayQuantity__c": {
+     "label": "Putaway Qty.",
+     "type": "Number"
+    },
+    "sfy24__ReceivedQuantity__c": {
+     "label": "Received Qty.",
+     "type": "Number"
+    },
+    "sfy24__ReferenceDocumentItem__c": {
+     "label": "Reference Item",
+     "type": "Text"
+    },
+    "sfy24__ReferenceDocument__c": {
+     "label": "Reference Document",
+     "type": "Text"
+    },
+    "sfy24__UoMExternal__c": {
+     "label": "Unit Of Measurement (ext.)",
+     "type": "Text"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Inbound Delivery Line"
+  },
+  "sfy24__InboundDelivery__c": {
+   "children": [
+    {
+     "field": "sfy24__InboundDelivery__c",
+     "object": "sfy24__InboundDeliveryLine__c",
+     "relationship": "sfy24__InboundDeliveryLines__r",
+     "type": "MasterDetail"
+    }
+   ],
+   "description": "An Inbound Delivery is a document that represents a notification from a vendor about an impending arrival of goods. It serves as the central object for managing and tracking the \"putaway\" process within a site.",
+   "fields": {
+    "sfy24__ActualGoodsReceiptDate__c": {
+     "label": "Actual GR Date",
+     "type": "DateTime"
+    },
+    "sfy24__DeliveryDate__c": {
+     "label": "Delivery Date",
+     "type": "DateTime"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__InboundDeliveryStatus__c": {
+     "label": "Status",
+     "picklist": [
+      "New",
+      "Released",
+      "In_Progress",
+      "Done"
+     ],
+     "picklistLabels": {
+      "In_Progress": "In Progress"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__NetWeightUoMExt__c": {
+     "label": "Net Weight UoM (ext.)",
+     "type": "Text"
+    },
+    "sfy24__NetWeight__c": {
+     "label": "Net Weight",
+     "type": "Number"
+    },
+    "sfy24__SupplierReference__c": {
+     "label": "Supplier Reference",
+     "type": "Text"
+    },
+    "sfy24__Supplier__c": {
+     "childRelationshipName": "sfy24__InboundDeliveries__r",
+     "label": "Supplier",
+     "referenceTo": "Account",
+     "relationshipName": "sfy24__Supplier__r",
+     "type": "Lookup"
+    },
+    "sfy24__TotalWeightUoMExt__c": {
+     "label": "Total Weight UoM (ext.)",
+     "type": "Text"
+    },
+    "sfy24__TotalWeight__c": {
+     "label": "Total Weight",
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Inbound Delivery"
+  },
   "sfy24__Incident__c": {
    "children": [],
    "fields": {
@@ -1260,12 +1582,34 @@
      "relationshipName": "sfy24__Equipment__r",
      "type": "Lookup"
     },
+    "sfy24__FromTeamName__c": {
+     "formulaReturns": "Text",
+     "label": "From Team Name",
+     "type": "Formula"
+    },
+    "sfy24__FromTeam__c": {
+     "childRelationshipName": "sfy24__IncidentsCreatedByTeam__r",
+     "label": "From Team",
+     "referenceTo": "sfy24__Team__c",
+     "relationshipName": "sfy24__FromTeam__r",
+     "type": "Lookup"
+    },
+    "sfy24__OperationSubject__c": {
+     "formulaReturns": "Text",
+     "label": "Operation Subject",
+     "type": "Formula"
+    },
     "sfy24__Operation__c": {
      "childRelationshipName": "sfy24__OperationIncidents__r",
      "label": "Operation",
      "referenceTo": "sfy24__Operation__c",
      "relationshipName": "sfy24__Operation__r",
      "type": "Lookup"
+    },
+    "sfy24__ProductionOrderName__c": {
+     "formulaReturns": "Text",
+     "label": "Production Order Name",
+     "type": "Formula"
     },
     "sfy24__ProductionOrder__c": {
      "childRelationshipName": "sfy24__Incidents__r",
@@ -1293,6 +1637,18 @@
     "sfy24__Subject__c": {
      "label": "Subject",
      "type": "Text"
+    },
+    "sfy24__ToTeamName__c": {
+     "formulaReturns": "Text",
+     "label": "To Team Name",
+     "type": "Formula"
+    },
+    "sfy24__ToTeam__c": {
+     "childRelationshipName": "sfy24__IncidentsEscalatedToTeam__r",
+     "label": "To Team",
+     "referenceTo": "sfy24__Team__c",
+     "relationshipName": "sfy24__ToTeam__r",
+     "type": "Lookup"
     }
    },
    "kind": "Custom Object",
@@ -1423,6 +1779,107 @@
    },
    "kind": "Custom Setting",
    "label": "Manual.to Settings"
+  },
+  "sfy24__MctCalculation__c": {
+   "children": [
+    {
+     "field": "sfy24__QrmNumberBaseline__c",
+     "object": "sfy24__MctCalculation__c",
+     "relationship": "sfy24__QrmNumberBaseLines__r",
+     "type": "Lookup"
+    }
+   ],
+   "description": "Set an interval on the MCT Map (FTMS) which stores the MCT metrics (touch - and waiting time, and QRM Number) in this object on the calculation date.",
+   "fields": {
+    "sfy24__CalculationDate__c": {
+     "label": "Calculation Date",
+     "type": "DateTime"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__MapDirectWaitingTime__c": {
+     "label": "Total Map Direct Waiting Time (sec.)",
+     "type": "Number"
+    },
+    "sfy24__MapTouchTime__c": {
+     "label": "Total Map Touch Time (sec.)",
+     "type": "Number"
+    },
+    "sfy24__MapWaitingTimeBetweenSteps__c": {
+     "label": "Total Map Waiting Time Between Steps",
+     "type": "Number"
+    },
+    "sfy24__MapWaitingTimeInStep__c": {
+     "label": "Total Waiting Time In Step",
+     "type": "Number"
+    },
+    "sfy24__MapWaitingTime__c": {
+     "label": "Total Map Waiting Time (sec.)",
+     "type": "Number"
+    },
+    "sfy24__MctMap__c": {
+     "childRelationshipName": "sfy24__MctCalculations__r",
+     "label": "MCT Map (FTMS)",
+     "referenceTo": "sfy24__MctMap__c",
+     "relationshipName": "sfy24__MctMap__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__MctThroughputTimeDays__c": {
+     "formulaReturns": "Number",
+     "label": "MCT Throughput Time (days)",
+     "type": "Formula"
+    },
+    "sfy24__MctThroughputTime__c": {
+     "label": "MCT Throughput Time (sec.)",
+     "type": "Number"
+    },
+    "sfy24__MctTouchTimeDays__c": {
+     "formulaReturns": "Number",
+     "label": "MCT Touch Time (days)",
+     "type": "Formula"
+    },
+    "sfy24__MctTouchTimePerc__c": {
+     "formulaReturns": "Percent",
+     "label": "MCT Touch Time (%)",
+     "type": "Formula"
+    },
+    "sfy24__MctTouchTime__c": {
+     "label": "MCT Touch Time (sec.)",
+     "type": "Number"
+    },
+    "sfy24__MctWaitingTimeDays__c": {
+     "formulaReturns": "Number",
+     "label": "MCT Waiting Time (days)",
+     "type": "Formula"
+    },
+    "sfy24__MctWaitingTimePerc__c": {
+     "formulaReturns": "Percent",
+     "label": "MCT Waiting Time (%)",
+     "type": "Formula"
+    },
+    "sfy24__MctWaitingTime__c": {
+     "label": "MCT Waiting Time (sec.)",
+     "type": "Number"
+    },
+    "sfy24__QrmNumberBaseline__c": {
+     "childRelationshipName": "sfy24__QrmNumberBaseLines__r",
+     "label": "QRM Number Baseline",
+     "referenceTo": "sfy24__MctCalculation__c",
+     "relationshipName": "sfy24__QrmNumberBaseline__r",
+     "type": "Lookup"
+    },
+    "sfy24__QrmNumber__c": {
+     "formulaReturns": "Number",
+     "label": "QRM Number",
+     "type": "Formula"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "MCT Calculation"
   },
   "sfy24__MctMapSequence__c": {
    "children": [
@@ -1589,6 +2046,12 @@
    "children": [
     {
      "field": "sfy24__MctMap__c",
+     "object": "sfy24__MctCalculation__c",
+     "relationship": "sfy24__MctCalculations__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__MctMap__c",
      "object": "sfy24__MctMapSequence__c",
      "relationship": "sfy24__MctMapSequences__r",
      "type": "MasterDetail"
@@ -1604,6 +2067,10 @@
      "label": "Object Name",
      "type": "Text"
     },
+    "sfy24__QrmNumberBaselineDate__c": {
+     "label": "QRM Number Baseline Date",
+     "type": "Date"
+    },
     "sfy24__TechnicalName__c": {
      "externalId": true,
      "label": "Technical Name",
@@ -1615,87 +2082,6 @@
    "kind": "Custom Object",
    "label": "MCT Map (FTMS)"
   },
-  "sfy24__OEE__c": {
-   "children": [],
-   "fields": {
-    "sfy24__ActualRunTime__c": {
-     "formulaReturns": "Number",
-     "label": "Actual Run Time",
-     "type": "Formula"
-    },
-    "sfy24__Availability__c": {
-     "formulaReturns": "Percent",
-     "label": "Availability",
-     "type": "Formula"
-    },
-    "sfy24__AvailableTime__c": {
-     "label": "Available Time",
-     "type": "Number"
-    },
-    "sfy24__Color__c": {
-     "label": "Color",
-     "type": "Text"
-    },
-    "sfy24__EndDate__c": {
-     "label": "End Date",
-     "type": "Date"
-    },
-    "sfy24__EquipmentAssignment__c": {
-     "childRelationshipName": "sfy24__OEE__r",
-     "label": "Equipment Assignment",
-     "referenceTo": "sfy24__Equipment_Assignment__c",
-     "relationshipName": "sfy24__EquipmentAssignment__r",
-     "type": "MasterDetail"
-    },
-    "sfy24__GoodPartsCount__c": {
-     "label": "Good Parts Count",
-     "type": "Number"
-    },
-    "sfy24__IdealCycleTime__c": {
-     "formulaReturns": "Number",
-     "label": "Ideal Cycle Time",
-     "type": "Formula"
-    },
-    "sfy24__OEE__c": {
-     "formulaReturns": "Percent",
-     "label": "OEE",
-     "type": "Formula"
-    },
-    "sfy24__Performance__c": {
-     "formulaReturns": "Percent",
-     "label": "Performance",
-     "type": "Formula"
-    },
-    "sfy24__PlannedRunTime__c": {
-     "formulaReturns": "Number",
-     "label": "Planned Run Time",
-     "type": "Formula"
-    },
-    "sfy24__PlannedStops__c": {
-     "label": "Planned Stops",
-     "type": "Number"
-    },
-    "sfy24__Quality__c": {
-     "formulaReturns": "Percent",
-     "label": "Quality",
-     "type": "Formula"
-    },
-    "sfy24__StartDate__c": {
-     "label": "Start Date",
-     "type": "DateTime"
-    },
-    "sfy24__TotalUnitsProduced__c": {
-     "label": "Total Units Produced",
-     "type": "Number"
-    },
-    "sfy24__UnplannedStops__c": {
-     "label": "Unplanned Stops",
-     "type": "Number"
-    }
-   },
-   "kind": "Custom Object",
-   "label": "OEE"
-  },
   "sfy24__OperationDependency__c": {
    "children": [],
    "description": "An operation dependency defines the logical relationship between two operations. It determines when and in what order operations can be started or completed based on each other.",
@@ -1705,6 +2091,21 @@
      "label": "External Id",
      "type": "Text",
      "unique": true
+    },
+    "sfy24__FromOperationSequence__c": {
+     "formulaReturns": "Number",
+     "label": "From Sequence",
+     "type": "Formula"
+    },
+    "sfy24__FromOperationSubject__c": {
+     "formulaReturns": "Text",
+     "label": "From Subject",
+     "type": "Formula"
+    },
+    "sfy24__FromOperationTeamName__c": {
+     "formulaReturns": "Text",
+     "label": "From Team Name",
+     "type": "Formula"
     },
     "sfy24__FromOperation__c": {
      "childRelationshipName": "sfy24__FromOperation_Dependencies__r",
@@ -1724,6 +2125,21 @@
      "referenceTo": "sfy24__ProductionOrder__c",
      "relationshipName": "sfy24__ProductionOrder__r",
      "type": "Lookup"
+    },
+    "sfy24__ToOperationSequence__c": {
+     "formulaReturns": "Number",
+     "label": "To Sequence",
+     "type": "Formula"
+    },
+    "sfy24__ToOperationSubject__c": {
+     "formulaReturns": "Text",
+     "label": "To Subject",
+     "type": "Formula"
+    },
+    "sfy24__ToOperationTeamName__c": {
+     "formulaReturns": "Text",
+     "label": "To Team Name",
+     "type": "Formula"
     },
     "sfy24__ToOperation__c": {
      "childRelationshipName": "sfy24__ToOperation_Dependencies__r",
@@ -1756,8 +2172,146 @@
    "kind": "Custom Object",
    "label": "Operation Dependency"
   },
-  "sfy24__OperationRun__c": {
+  "sfy24__OperationInputTrace__c": {
    "children": [],
+   "description": "This object stores the operation products consumed during a operation.",
+   "fields": {
+    "sfy24__Employee__c": {
+     "childRelationshipName": "sfy24__OperationInputTraces__r",
+     "label": "Employee",
+     "referenceTo": "sfy24__Employee__c",
+     "relationshipName": "sfy24__Employee__r",
+     "type": "Lookup"
+    },
+    "sfy24__OperationProduct__c": {
+     "childRelationshipName": "sfy24__OperationInputTraces__r",
+     "label": "Operation Product",
+     "referenceTo": "sfy24__Operation_Product__c",
+     "relationshipName": "sfy24__OperationProduct__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__Operation__c": {
+     "childRelationshipName": "sfy24__OperationInputTraces__r",
+     "label": "Operation",
+     "referenceTo": "sfy24__Operation__c",
+     "relationshipName": "sfy24__Operation__r",
+     "type": "Lookup"
+    },
+    "sfy24__Product__c": {
+     "childRelationshipName": "sfy24__OperationInputTraces__r",
+     "label": "Product",
+     "referenceTo": "Product2",
+     "relationshipName": "sfy24__Product__r",
+     "type": "Lookup"
+    },
+    "sfy24__ProductionOrder__c": {
+     "childRelationshipName": "sfy24__OperationInputTraces__r",
+     "label": "Production Order",
+     "referenceTo": "sfy24__ProductionOrder__c",
+     "relationshipName": "sfy24__ProductionOrder__r",
+     "type": "Lookup"
+    },
+    "sfy24__Quantity__c": {
+     "label": "Quantity",
+     "type": "Number"
+    },
+    "sfy24__Start__c": {
+     "label": "Start",
+     "type": "DateTime"
+    },
+    "sfy24__Stop__c": {
+     "label": "Stop",
+     "type": "DateTime"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "Input",
+      "Scrap"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Operation Input Trace"
+  },
+  "sfy24__OperationRoutingDependency__c": {
+   "children": [],
+   "description": "An operation dependency defines the logical relationship between two operation routings. It determines when and in what order operation routings can be started or completed based on each other.",
+   "fields": {
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__FromOpRoutingFromTeamName__c": {
+     "formulaReturns": "Text",
+     "label": "From Routing From Team",
+     "type": "Formula"
+    },
+    "sfy24__FromOpRoutingLevel__c": {
+     "formulaReturns": "Number",
+     "label": "From Routing Level",
+     "type": "Formula"
+    },
+    "sfy24__FromOpRoutingSequence__c": {
+     "formulaReturns": "Number",
+     "label": "From Routing Sequence",
+     "type": "Formula"
+    },
+    "sfy24__FromOperationRouting__c": {
+     "childRelationshipName": "sfy24__FromOperation_Routing_Dependencies__r",
+     "label": "From Operation Routing",
+     "referenceTo": "sfy24__Operation_Routing__c",
+     "relationshipName": "sfy24__FromOperationRouting__r",
+     "required": true,
+     "type": "Lookup"
+    },
+    "sfy24__ProductionOrder__c": {
+     "childRelationshipName": "sfy24__OperationRoutingDependencies__r",
+     "label": "Production Order",
+     "referenceTo": "sfy24__ProductionOrder__c",
+     "relationshipName": "sfy24__ProductionOrder__r",
+     "type": "Lookup"
+    },
+    "sfy24__ToOpRoutingFromTeamName__c": {
+     "formulaReturns": "Text",
+     "label": "To Routing From Team",
+     "type": "Formula"
+    },
+    "sfy24__ToOpRoutingLevel__c": {
+     "formulaReturns": "Number",
+     "label": "To Routing Level",
+     "type": "Formula"
+    },
+    "sfy24__ToOpRoutingSequence__c": {
+     "formulaReturns": "Number",
+     "label": "To Routing Sequence",
+     "type": "Formula"
+    },
+    "sfy24__ToOperationRouting__c": {
+     "childRelationshipName": "sfy24__ToOperation_Routing_Dependencies__r",
+     "label": "To Operation Routing",
+     "referenceTo": "sfy24__Operation_Routing__c",
+     "relationshipName": "sfy24__ToOperationRouting__r",
+     "required": true,
+     "type": "Lookup"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Operation Routing Dependency"
+  },
+  "sfy24__OperationRun__c": {
+   "children": [
+    {
+     "field": "sfy24__OperationRun__c",
+     "object": "sfy24__SchedMtoOperationCapa__c",
+     "relationship": "sfy24__OperationCapacityCalculations__r",
+     "type": "Lookup"
+    }
+   ],
    "description": "The Operation Run object is designed to manage and track the execution segments of a larger Production Order Operation.",
    "fields": {
     "sfy24__End_Date__c": {
@@ -1788,6 +2342,16 @@
   "sfy24__OperationScrap__c": {
    "children": [],
    "fields": {
+    "sfy24__ActualDate__c": {
+     "label": "Actual Date",
+     "type": "DateTime"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
     "sfy24__Operation__c": {
      "childRelationshipName": "sfy24__OperationScraps__r",
      "label": "Operation",
@@ -1948,7 +2512,14 @@
    "label": "Operation Employee"
   },
   "sfy24__Operation_Output_Trace__c": {
-   "children": [],
+   "children": [
+    {
+     "field": "sfy24__OperationOutputTrace__c",
+     "object": "sfy24__SerialNumberAssignment__c",
+     "relationship": "sfy24__SerialNumberAssignments__r",
+     "type": "Lookup"
+    }
+   ],
    "description": "Centralizes and organizes data related to operation outputs. Enabling easier reporting, roll-up on operation level and future integrations.",
    "fields": {
     "sfy24__Employee__c": {
@@ -2016,17 +2587,44 @@
    "children": [
     {
      "field": "sfy24__OperationProduct__c",
+     "object": "sfy24__OperationInputTrace__c",
+     "relationship": "sfy24__OperationInputTraces__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__OperationProduct__c",
+     "object": "sfy24__SerialNumberAssignment__c",
+     "relationship": "sfy24__SerialNumberAssignments__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__OperationProduct__c",
      "object": "sfy24__WmsProductMovement__c",
      "relationship": "sfy24__Product_Movements__r",
      "type": "Lookup"
     }
    ],
    "fields": {
+    "sfy24__ConsumptionProgress__c": {
+     "formulaReturns": "Text",
+     "label": "Consumption Progress",
+     "type": "Formula"
+    },
+    "sfy24__DisplayURL__c": {
+     "formulaReturns": "Text",
+     "label": "Display URL",
+     "type": "Formula"
+    },
     "sfy24__External_Id__c": {
      "externalId": true,
      "label": "External Id",
      "type": "Text",
      "unique": true
+    },
+    "sfy24__LabelColor__c": {
+     "formulaReturns": "Text",
+     "label": "Label Color",
+     "type": "Formula"
     },
     "sfy24__Location__c": {
      "formulaReturns": "Text",
@@ -2058,6 +2656,11 @@
      "label": "Product Available",
      "type": "DateTime"
     },
+    "sfy24__ProductName__c": {
+     "formulaReturns": "Text",
+     "label": "Product Name",
+     "type": "Formula"
+    },
     "sfy24__Product_Description__c": {
      "formulaReturns": "Text",
      "label": "Product Description",
@@ -2077,6 +2680,20 @@
      "relationshipName": "sfy24__Production_Order__r",
      "type": "MasterDetail"
     },
+    "sfy24__ProgressColor__c": {
+     "formulaReturns": "Text",
+     "label": "Progress Color",
+     "type": "Formula"
+    },
+    "sfy24__QuantityConsumed__c": {
+     "label": "Quantity Consumed",
+     "rollup": {
+      "foreignKey": "sfy24__OperationInputTrace__c.sfy24__OperationProduct__c",
+      "operation": "sum",
+      "summarizedField": "sfy24__OperationInputTrace__c.sfy24__Quantity__c"
+     },
+     "type": "Rollup Summary"
+    },
     "sfy24__Quantity__c": {
      "label": "Quantity",
      "type": "Number"
@@ -2084,6 +2701,13 @@
     "sfy24__Remarks__c": {
      "label": "Remarks",
      "type": "TextArea"
+    },
+    "sfy24__SerialNumberProfile__c": {
+     "childRelationshipName": "sfy24__OperationProducts__r",
+     "label": "Serial Number Profile",
+     "referenceTo": "sfy24__SerialNumberProfile__c",
+     "relationshipName": "sfy24__SerialNumberProfile__r",
+     "type": "Lookup"
     },
     "sfy24__Status__c": {
      "label": "Status",
@@ -2203,6 +2827,18 @@
      "object": "sfy24__Operation_Routing__c",
      "relationship": "sfy24__Operation_Routing_Predecessor__r",
      "type": "Lookup"
+    },
+    {
+     "field": "sfy24__FromOperationRouting__c",
+     "object": "sfy24__OperationRoutingDependency__c",
+     "relationship": "sfy24__FromOperation_Routing_Dependencies__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ToOperationRouting__c",
+     "object": "sfy24__OperationRoutingDependency__c",
+     "relationship": "sfy24__ToOperation_Routing_Dependencies__r",
+     "type": "Lookup"
     }
    ],
    "fields": {
@@ -2214,6 +2850,12 @@
      "label": "Disable Release Button",
      "type": "Checkbox"
     },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
     "sfy24__From__c": {
      "childRelationshipName": "sfy24__Operation_Routing_From__r",
      "label": "From",
@@ -2222,9 +2864,13 @@
      "required": true,
      "type": "Lookup"
     },
+    "sfy24__Level__c": {
+     "label": "Level",
+     "type": "Number"
+    },
     "sfy24__POLCA_Paired_Cell__c": {
      "childRelationshipName": "sfy24__Operation_Routing__r",
-     "label": "POLCA Paired Cell",
+     "label": "Paired Team",
      "referenceTo": "sfy24__POLCA_Paired_Cell__c",
      "relationshipName": "sfy24__POLCA_Paired_Cell__r",
      "type": "Lookup"
@@ -2430,16 +3076,44 @@
      "label": "External Id",
      "type": "Text"
     },
-    "sfy24__NonTouchTimeDurationType__c": {
+    "sfy24__NonTouchTimeBeforeDurationType__c": {
      "globalValueSet": "Duration_Type",
-     "label": "Non-Touch Time Duration Type",
+     "label": "Non-Touch Before Duration Type",
      "picklist": [
+      "Months",
+      "Days",
       "Hours",
       "Minutes",
       "Seconds",
       "Hours/Item",
       "Minutes/Item",
-      "Seconds/Item"
+      "Seconds/Item",
+      "Items/Hour",
+      "Items/Minute",
+      "Items/Second"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__NonTouchTimeBeforeQRM__c": {
+     "label": "Non-Touch Time (Before Touch)",
+     "type": "Number"
+    },
+    "sfy24__NonTouchTimeDurationType__c": {
+     "globalValueSet": "Duration_Type",
+     "label": "Non-Touch Time Duration Type",
+     "picklist": [
+      "Months",
+      "Days",
+      "Hours",
+      "Minutes",
+      "Seconds",
+      "Hours/Item",
+      "Minutes/Item",
+      "Seconds/Item",
+      "Items/Hour",
+      "Items/Minute",
+      "Items/Second"
      ],
      "restricted": true,
      "type": "Picklist"
@@ -2463,12 +3137,17 @@
      "globalValueSet": "Duration_Type",
      "label": "Touch Time Duration Type",
      "picklist": [
+      "Months",
+      "Days",
       "Hours",
       "Minutes",
       "Seconds",
       "Hours/Item",
       "Minutes/Item",
-      "Seconds/Item"
+      "Seconds/Item",
+      "Items/Hour",
+      "Items/Minute",
+      "Items/Second"
      ],
      "restricted": true,
      "type": "Picklist"
@@ -2548,6 +3227,12 @@
     },
     {
      "field": "sfy24__Operation__c",
+     "object": "sfy24__OperationInputTrace__c",
+     "relationship": "sfy24__OperationInputTraces__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Operation__c",
      "object": "sfy24__OperationRun__c",
      "relationship": "sfy24__OperationRuns__r",
      "type": "MasterDetail"
@@ -2578,6 +3263,24 @@
     },
     {
      "field": "sfy24__Operation__c",
+     "object": "sfy24__PlanningAllocationOperationRun__c",
+     "relationship": "sfy24__PlanningAllocationOperationRuns__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Schedule_From_Operation__c",
+     "object": "sfy24__ProductionOrder__c",
+     "relationship": "sfy24__Production_Orders__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__SchedMtoOperationCapa__c",
+     "relationship": "sfy24__OperationCapacityCalculations__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Operation__c",
      "object": "sfy24__SerialNumberAssignment__c",
      "relationship": "sfy24__SerialNumberAssignments__r",
      "type": "Lookup"
@@ -2602,6 +3305,14 @@
      "referenceTo": "Account",
      "relationshipName": "sfy24__Account__r",
      "type": "Lookup"
+    },
+    "sfy24__ActualEndDateTime__c": {
+     "label": "Actual End DT",
+     "type": "DateTime"
+    },
+    "sfy24__ActualStartDateTime__c": {
+     "label": "Actual Start DT",
+     "type": "DateTime"
     },
     "sfy24__Contact__c": {
      "childRelationshipName": "sfy24__Operations__r",
@@ -2676,6 +3387,11 @@
      "label": "Is Released",
      "type": "Checkbox"
     },
+    "sfy24__LabelColor__c": {
+     "formulaReturns": "Text",
+     "label": "Label Color",
+     "type": "Formula"
+    },
     "sfy24__LeadTimeQRM_Formula__c": {
      "formulaReturns": "Number",
      "label": "Lead Time QRM",
@@ -2685,16 +3401,49 @@
      "label": "Lead Time",
      "type": "Number"
     },
-    "sfy24__NonTouchTimeDurationType__c": {
+    "sfy24__NonTouchTimeBeforeDurationType__c": {
      "globalValueSet": "Duration_Type",
-     "label": "Non-Touch Time Duration Type",
+     "label": "Non-Touch (Before Touch) Duration Type",
      "picklist": [
+      "Months",
+      "Days",
       "Hours",
       "Minutes",
       "Seconds",
       "Hours/Item",
       "Minutes/Item",
-      "Seconds/Item"
+      "Seconds/Item",
+      "Items/Hour",
+      "Items/Minute",
+      "Items/Second"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__NonTouchTimeBeforeQRM__c": {
+     "label": "Non-Touch Time (Before Touch)",
+     "type": "Number"
+    },
+    "sfy24__NonTouchTimeBeforeQrmMinutes__c": {
+     "formulaReturns": "Number",
+     "label": "Non-Touch Time (Before Touch) Minutes",
+     "type": "Formula"
+    },
+    "sfy24__NonTouchTimeDurationType__c": {
+     "globalValueSet": "Duration_Type",
+     "label": "Non-Touch Time Duration Type",
+     "picklist": [
+      "Months",
+      "Days",
+      "Hours",
+      "Minutes",
+      "Seconds",
+      "Hours/Item",
+      "Minutes/Item",
+      "Seconds/Item",
+      "Items/Hour",
+      "Items/Minute",
+      "Items/Second"
      ],
      "restricted": true,
      "type": "Picklist"
@@ -2706,6 +3455,16 @@
     "sfy24__NonTouchTimeQrmMinutes__c": {
      "formulaReturns": "Number",
      "label": "Non-Touch Time Minutes",
+     "type": "Formula"
+    },
+    "sfy24__OperationOutputProductImage__c": {
+     "formulaReturns": "Text",
+     "label": "Operation Output Product Image",
+     "type": "Formula"
+    },
+    "sfy24__OperationOutputProductName__c": {
+     "formulaReturns": "Text",
+     "label": "Operation Output Product Name",
      "type": "Formula"
     },
     "sfy24__Operation_Routing__c": {
@@ -2743,6 +3502,11 @@
      "relationshipName": "sfy24__Predecessor__r",
      "type": "Lookup"
     },
+    "sfy24__ProductProgress__c": {
+     "formulaReturns": "Text",
+     "label": "Product Progress",
+     "type": "Formula"
+    },
     "sfy24__Production_Oper_Type_Assign_Predecessor__c": {
      "childRelationshipName": "sfy24__Operations__r",
      "label": "Production Oper Type Assign Predecessor",
@@ -2768,6 +3532,47 @@
      "referenceTo": "sfy24__ProductionOrder__c",
      "relationshipName": "sfy24__Production_Order__r",
      "type": "Lookup"
+    },
+    "sfy24__ProgressColor__c": {
+     "formulaReturns": "Text",
+     "label": "Progress Color",
+     "type": "Formula"
+    },
+    "sfy24__QuantityConfirmed__c": {
+     "label": "Quantity Confirmed",
+     "rollup": {
+      "foreignKey": "sfy24__Operation_Output_Trace__c.sfy24__Operation__c",
+      "operation": "sum",
+      "summarizedField": "sfy24__Operation_Output_Trace__c.sfy24__Quantity_Completed__c"
+     },
+     "type": "Rollup Summary"
+    },
+    "sfy24__QuantityOutput__c": {
+     "label": "Quantity Output",
+     "rollup": {
+      "foreignKey": "sfy24__Operation_Output_Trace__c.sfy24__Operation__c",
+      "operation": "sum",
+      "summarizedField": "sfy24__Operation_Output_Trace__c.sfy24__Quantity_Completed__c"
+     },
+     "type": "Rollup Summary"
+    },
+    "sfy24__QuantityRework__c": {
+     "label": "Quantity Rework",
+     "rollup": {
+      "foreignKey": "sfy24__Operation_Output_Trace__c.sfy24__Operation__c",
+      "operation": "sum",
+      "summarizedField": "sfy24__Operation_Output_Trace__c.sfy24__Quantity_Completed__c"
+     },
+     "type": "Rollup Summary"
+    },
+    "sfy24__QuantityScrap__c": {
+     "label": "Quantity Scrap",
+     "rollup": {
+      "foreignKey": "sfy24__Operation_Output_Trace__c.sfy24__Operation__c",
+      "operation": "sum",
+      "summarizedField": "sfy24__Operation_Output_Trace__c.sfy24__Quantity_Completed__c"
+     },
+     "type": "Rollup Summary"
     },
     "sfy24__Quantity_Completed__c": {
      "label": "Quantity Completed",
@@ -2830,16 +3635,25 @@
      "relationshipName": "sfy24__Team__r",
      "type": "Lookup"
     },
+    "sfy24__ThroughputTimeMinutes__c": {
+     "label": "Throughput Time Minutes",
+     "type": "Number"
+    },
     "sfy24__TouchTimeDurationType__c": {
      "globalValueSet": "Duration_Type",
      "label": "Touch Time Duration Type",
      "picklist": [
+      "Months",
+      "Days",
       "Hours",
       "Minutes",
       "Seconds",
       "Hours/Item",
       "Minutes/Item",
-      "Seconds/Item"
+      "Seconds/Item",
+      "Items/Hour",
+      "Items/Minute",
+      "Items/Second"
      ],
      "restricted": true,
      "type": "Picklist"
@@ -2902,6 +3716,26 @@
      "label": "Load Quantity",
      "type": "Number"
     },
+    "sfy24__MaterialAvailabilityFilter__c": {
+     "label": "Material Availability Filter",
+     "type": "LongTextArea"
+    },
+    "sfy24__MaterialAvailabilityInStockFilter__c": {
+     "label": "Material Availability In-Stock Filter",
+     "type": "LongTextArea"
+    },
+    "sfy24__MaterialAvailabilityObject__c": {
+     "label": "Material Availability Object",
+     "type": "Text"
+    },
+    "sfy24__MaterialAvailabilityRelationship__c": {
+     "label": "Material Availability Relationship",
+     "type": "Text"
+    },
+    "sfy24__MaterialAvailabilityTitle__c": {
+     "label": "Material Availability Title",
+     "type": "Text"
+    },
     "sfy24__Operation_Product_Columns_to_Display2__c": {
      "label": "Operation Product Columns to Display",
      "type": "LongTextArea"
@@ -2909,6 +3743,10 @@
     "sfy24__Order_Pool_Title__c": {
      "label": "Order Pool Title",
      "type": "Text"
+    },
+    "sfy24__RelationshipPathSingleLabelOnly__c": {
+     "label": "Relationship Path Single Label Only",
+     "type": "Checkbox"
     },
     "sfy24__Release_Button_Location__c": {
      "label": "Release Button Location",
@@ -2941,6 +3779,106 @@
    },
    "kind": "Custom Object",
    "label": "Order Pool Setting"
+  },
+  "sfy24__OverallEquipmentEfficiency__c": {
+   "children": [],
+   "fields": {
+    "sfy24__ActualRunTime__c": {
+     "formulaReturns": "Number",
+     "label": "Actual Run Time",
+     "type": "Formula"
+    },
+    "sfy24__Availability__c": {
+     "formulaReturns": "Percent",
+     "label": "Availability",
+     "type": "Formula"
+    },
+    "sfy24__AvailableTime__c": {
+     "label": "Available Time",
+     "type": "Number"
+    },
+    "sfy24__Color__c": {
+     "label": "Color",
+     "type": "Text"
+    },
+    "sfy24__EndDate__c": {
+     "label": "End Date",
+     "type": "DateTime"
+    },
+    "sfy24__EquipmentAssignment__c": {
+     "childRelationshipName": "sfy24__OEE_Overall_Equipment_Effectiveness__r",
+     "label": "Equipment Assignment",
+     "referenceTo": "sfy24__Equipment_Assignment__c",
+     "relationshipName": "sfy24__EquipmentAssignment__r",
+     "type": "Lookup"
+    },
+    "sfy24__Equipment__c": {
+     "childRelationshipName": "sfy24__OEE_Overall_Equipment_Effectiveness__r",
+     "label": "Equipment",
+     "referenceTo": "sfy24__Equipment__c",
+     "relationshipName": "sfy24__Equipment__r",
+     "type": "Lookup"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__GoodPartsCount__c": {
+     "label": "Good Parts Count",
+     "type": "Number"
+    },
+    "sfy24__IdealCycleTime__c": {
+     "label": "Ideal Cycle Time",
+     "type": "Number"
+    },
+    "sfy24__OEE__c": {
+     "formulaReturns": "Percent",
+     "label": "OEE",
+     "type": "Formula"
+    },
+    "sfy24__Performance__c": {
+     "formulaReturns": "Percent",
+     "label": "Performance",
+     "type": "Formula"
+    },
+    "sfy24__PlannedRunTime__c": {
+     "formulaReturns": "Number",
+     "label": "Planned Run Time",
+     "type": "Formula"
+    },
+    "sfy24__PlannedStops__c": {
+     "label": "Planned Stops",
+     "type": "Number"
+    },
+    "sfy24__Quality__c": {
+     "formulaReturns": "Percent",
+     "label": "Quality",
+     "type": "Formula"
+    },
+    "sfy24__StartDate__c": {
+     "label": "Start Date",
+     "type": "DateTime"
+    },
+    "sfy24__Team_Equipment__c": {
+     "childRelationshipName": "sfy24__OEE_Overall_Equipment_Effectiveness__r",
+     "label": "Team Equipment",
+     "referenceTo": "sfy24__TeamEquipment__c",
+     "relationshipName": "sfy24__Team_Equipment__r",
+     "type": "Lookup"
+    },
+    "sfy24__TotalUnitsProduced__c": {
+     "label": "Total Units Produced",
+     "type": "Number"
+    },
+    "sfy24__UnplannedStops__c": {
+     "label": "Unplanned Stops",
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "OEE (Overall Equipment Effectiveness)"
   },
   "sfy24__POLCA_Paired_Cell__c": {
    "children": [
@@ -3073,10 +4011,76 @@
    "kind": "Custom Object",
    "label": "Planning Allocation Operation Employee"
   },
-  "sfy24__PlanningAllocationOperation__c": {
+  "sfy24__PlanningAllocationOperationRun__c": {
    "children": [],
+   "description": "Version-scoped equivalent of Operation Run. Stores simulated run/slot data for an operation under a Planning Version without modifying live Operation Runs.",
+   "fields": {
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Operation__c": {
+     "childRelationshipName": "sfy24__PlanningAllocationOperationRuns__r",
+     "label": "Operation",
+     "referenceTo": "sfy24__Operation__c",
+     "relationshipName": "sfy24__Operation__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__PlannedStart__c": {
+     "label": "Planned Start",
+     "type": "DateTime"
+    },
+    "sfy24__PlannedStop__c": {
+     "label": "Planned Stop",
+     "type": "DateTime"
+    },
+    "sfy24__PlanningAllocationOperation__c": {
+     "childRelationshipName": "sfy24__PlanningAllocationOperationRuns__r",
+     "label": "Planning Allocation Operation",
+     "referenceTo": "sfy24__PlanningAllocationOperation__c",
+     "relationshipName": "sfy24__PlanningAllocationOperation__r",
+     "required": true,
+     "type": "Lookup"
+    },
+    "sfy24__PlanningVersion__c": {
+     "childRelationshipName": "sfy24__PlanningAllocationOperationRuns__r",
+     "label": "Planning Version",
+     "referenceTo": "sfy24__PlanningVersion__c",
+     "relationshipName": "sfy24__PlanningVersion__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__QuantityRequiredCumulative__c": {
+     "label": "Quantity Required Cumulative",
+     "type": "Number"
+    },
+    "sfy24__QuantityRequired__c": {
+     "label": "Quantity Required",
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Planning Allocation Operation Run"
+  },
+  "sfy24__PlanningAllocationOperation__c": {
+   "children": [
+    {
+     "field": "sfy24__PlanningAllocationOperation__c",
+     "object": "sfy24__PlanningAllocationOperationRun__c",
+     "relationship": "sfy24__PlanningAllocationOperationRuns__r",
+     "type": "Lookup"
+    }
+   ],
    "description": "The planning allocation for the operation derived from the record set in Planning Allocation General by the planning service (or value has been immediately set).",
    "fields": {
+    "sfy24__Equipment__c": {
+     "childRelationshipName": "sfy24__PlanningAllocationsOperationEquipment__r",
+     "label": "Equipment",
+     "referenceTo": "sfy24__Equipment__c",
+     "relationshipName": "sfy24__Equipment__r",
+     "type": "Lookup"
+    },
     "sfy24__ExternalId__c": {
      "externalId": true,
      "label": "External Id",
@@ -3111,6 +4115,13 @@
      "referenceTo": "sfy24__PlanningVersion__c",
      "relationshipName": "sfy24__PlanningVersion__r",
      "type": "MasterDetail"
+    },
+    "sfy24__Team__c": {
+     "childRelationshipName": "sfy24__PlanningAllocationsOperationTeam__r",
+     "label": "Team",
+     "referenceTo": "sfy24__Team__c",
+     "relationshipName": "sfy24__Team__r",
+     "type": "Lookup"
     }
    },
    "kind": "Custom Object",
@@ -3321,6 +4332,12 @@
     },
     {
      "field": "sfy24__PlanningVersion__c",
+     "object": "sfy24__PlanningAllocationOperationRun__c",
+     "relationship": "sfy24__PlanningAllocationOperationRuns__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__PlanningVersion__c",
      "object": "sfy24__PlanningAllocationProductionOrder__c",
      "relationship": "sfy24__Planning_Allocations_Production_Order__r",
      "type": "MasterDetail"
@@ -3512,6 +4529,96 @@
    "kind": "Platform Event",
    "label": "Operation Routing Status Change"
   },
+  "sfy24__ProdOrderOperTypeAssignDependency__c": {
+   "children": [],
+   "description": "An operation type assignment dependency defines the logical relationship between two operation type assignments on a production type. It determines when and in what order assignments can be started or completed based on each other for parallel path configuration.",
+   "fields": {
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__FromOpTypeAssignOperationType__c": {
+     "formulaReturns": "Text",
+     "label": "From Operation Type",
+     "type": "Formula"
+    },
+    "sfy24__FromOpTypeAssignSequence__c": {
+     "formulaReturns": "Number",
+     "label": "From Sequence",
+     "type": "Formula"
+    },
+    "sfy24__FromOpTypeAssignTeamName__c": {
+     "formulaReturns": "Text",
+     "label": "From Team Name",
+     "type": "Formula"
+    },
+    "sfy24__FromOperationTypeAssignment__c": {
+     "childRelationshipName": "sfy24__FromOperTypeAssignDependencies__r",
+     "label": "From Operation Type Assignment",
+     "referenceTo": "sfy24__ProductionOrderOperationTypeAssign__c",
+     "relationshipName": "sfy24__FromOperationTypeAssignment__r",
+     "required": true,
+     "type": "Lookup"
+    },
+    "sfy24__LagTimeMinutes__c": {
+     "label": "Lag Time (Minutes)",
+     "type": "Number"
+    },
+    "sfy24__ProductionOrderType__c": {
+     "childRelationshipName": "sfy24__OperTypeAssignDependencies__r",
+     "label": "Production Type",
+     "referenceTo": "sfy24__ProductionOrderType__c",
+     "relationshipName": "sfy24__ProductionOrderType__r",
+     "type": "Lookup"
+    },
+    "sfy24__ToOpTypeAssignOperationType__c": {
+     "formulaReturns": "Text",
+     "label": "To Operation Type",
+     "type": "Formula"
+    },
+    "sfy24__ToOpTypeAssignSequence__c": {
+     "formulaReturns": "Number",
+     "label": "To Sequence",
+     "type": "Formula"
+    },
+    "sfy24__ToOpTypeAssignTeamName__c": {
+     "formulaReturns": "Text",
+     "label": "To Team Name",
+     "type": "Formula"
+    },
+    "sfy24__ToOperationTypeAssignment__c": {
+     "childRelationshipName": "sfy24__ToOperTypeAssignDependencies__r",
+     "label": "To Operation Type Assignment",
+     "referenceTo": "sfy24__ProductionOrderOperationTypeAssign__c",
+     "relationshipName": "sfy24__ToOperationTypeAssignment__r",
+     "required": true,
+     "type": "Lookup"
+    },
+    "sfy24__Type__c": {
+     "globalValueSet": "OperationDependencyTypes",
+     "label": "Type",
+     "picklist": [
+      "2",
+      "0",
+      "3",
+      "1"
+     ],
+     "picklistLabels": {
+      "0": "Start To Start",
+      "1": "Start To End",
+      "2": "End To Start",
+      "3": "End To End"
+     },
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Operation Type Assignment Dependency"
+  },
   "sfy24__ProductionOperationTypeAssignPrdct__c": {
    "children": [],
    "fields": {
@@ -3563,6 +4670,32 @@
    "kind": "Custom Object",
    "label": "Production Operationtype Assign Product"
   },
+  "sfy24__ProductionOrderGenerationRun__c": {
+   "children": [],
+   "description": "Junction between a generation run and production orders that belong to that run’s scope. Ensures queueables and cleanup logic never process or unflag orders outside the run that started them.",
+   "fields": {
+    "sfy24__GenerationRun__c": {
+     "childRelationshipName": "sfy24__ProductionOrderGeneration_Runs__r",
+     "label": "Generation Run",
+     "referenceTo": "sfy24__GenerationRun__c",
+     "relationshipName": "sfy24__GenerationRun__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__IsRoot__c": {
+     "label": "Is Root",
+     "type": "Checkbox"
+    },
+    "sfy24__ProductionOrder__c": {
+     "childRelationshipName": "sfy24__ProductionOrderGenerationRuns__r",
+     "label": "Production Order",
+     "referenceTo": "sfy24__ProductionOrder__c",
+     "relationshipName": "sfy24__ProductionOrder__r",
+     "type": "MasterDetail"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Production Order Generation Run"
+  },
   "sfy24__ProductionOrderOperationTypeAssign__c": {
    "children": [
     {
@@ -3575,6 +4708,18 @@
      "field": "sfy24__Production_Operation_Type_Assignment__c",
      "object": "sfy24__Operation__c",
      "relationship": "sfy24__OperationsAssignment__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__FromOperationTypeAssignment__c",
+     "object": "sfy24__ProdOrderOperTypeAssignDependency__c",
+     "relationship": "sfy24__FromOperTypeAssignDependencies__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ToOperationTypeAssignment__c",
+     "object": "sfy24__ProdOrderOperTypeAssignDependency__c",
+     "relationship": "sfy24__ToOperTypeAssignDependencies__r",
      "type": "Lookup"
     },
     {
@@ -3595,12 +4740,17 @@
      "globalValueSet": "Duration_Type",
      "label": "Duration Type",
      "picklist": [
+      "Months",
+      "Days",
       "Hours",
       "Minutes",
       "Seconds",
       "Hours/Item",
       "Minutes/Item",
-      "Seconds/Item"
+      "Seconds/Item",
+      "Items/Hour",
+      "Items/Minute",
+      "Items/Second"
      ],
      "restricted": true,
      "type": "Picklist"
@@ -3619,16 +4769,44 @@
      "label": "Generate Operation",
      "type": "Checkbox"
     },
-    "sfy24__NonTouchTimeDurationType__c": {
+    "sfy24__NonTouchTimeBeforeDurationType__c": {
      "globalValueSet": "Duration_Type",
-     "label": "Non-Touch Time Duration Type",
+     "label": "Non-Touch Before Duration Type",
      "picklist": [
+      "Months",
+      "Days",
       "Hours",
       "Minutes",
       "Seconds",
       "Hours/Item",
       "Minutes/Item",
-      "Seconds/Item"
+      "Seconds/Item",
+      "Items/Hour",
+      "Items/Minute",
+      "Items/Second"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__NonTouchTimeBeforeQRM__c": {
+     "label": "Non-Touch Time (Before Touch)",
+     "type": "Number"
+    },
+    "sfy24__NonTouchTimeDurationType__c": {
+     "globalValueSet": "Duration_Type",
+     "label": "Non-Touch Time Duration Type",
+     "picklist": [
+      "Months",
+      "Days",
+      "Hours",
+      "Minutes",
+      "Seconds",
+      "Hours/Item",
+      "Minutes/Item",
+      "Seconds/Item",
+      "Items/Hour",
+      "Items/Minute",
+      "Items/Second"
      ],
      "restricted": true,
      "type": "Picklist"
@@ -3681,12 +4859,17 @@
      "globalValueSet": "Duration_Type",
      "label": "Touch Time Duration Type",
      "picklist": [
+      "Months",
+      "Days",
       "Hours",
       "Minutes",
       "Seconds",
       "Hours/Item",
       "Minutes/Item",
-      "Seconds/Item"
+      "Seconds/Item",
+      "Items/Hour",
+      "Items/Minute",
+      "Items/Second"
      ],
      "restricted": true,
      "type": "Picklist"
@@ -3769,6 +4952,12 @@
      "type": "Lookup"
     },
     {
+     "field": "sfy24__ProductionOrderType__c",
+     "object": "sfy24__ProdOrderOperTypeAssignDependency__c",
+     "relationship": "sfy24__OperTypeAssignDependencies__r",
+     "type": "Lookup"
+    },
+    {
      "field": "sfy24__Production_Order_Type__c",
      "object": "sfy24__ProductionOperationTypeAssignPrdct__c",
      "relationship": "sfy24__Production_Operationtype_Assign_Products__r",
@@ -3805,6 +4994,16 @@
      "label": "External Id",
      "type": "Text",
      "unique": true
+    },
+    "sfy24__RoutingLogic__c": {
+     "globalValueSet": "Routing_Logic",
+     "label": "Routing Logic",
+     "picklist": [
+      "Sequence",
+      "Dependency"
+     ],
+     "restricted": true,
+     "type": "Picklist"
     },
     "sfy24__Type__c": {
      "label": "DEPRECATED: Type",
@@ -3890,6 +5089,18 @@
      "type": "Lookup"
     },
     {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__OperationInputTrace__c",
+     "relationship": "sfy24__OperationInputTraces__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__OperationRoutingDependency__c",
+     "relationship": "sfy24__OperationRoutingDependencies__r",
+     "type": "Lookup"
+    },
+    {
      "field": "sfy24__Production_Order__c",
      "object": "sfy24__OperationScrap__c",
      "relationship": "sfy24__Operation_Scraps__r",
@@ -3912,6 +5123,12 @@
      "object": "sfy24__ProductionOrder__c",
      "relationship": "sfy24__ProductionOrderPredecessor__r",
      "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__ProductionOrderGenerationRun__c",
+     "relationship": "sfy24__ProductionOrderGenerationRuns__r",
+     "type": "MasterDetail"
     },
     {
      "field": "sfy24__ProductionOrder__c",
@@ -3939,6 +5156,14 @@
      "referenceTo": "Account",
      "relationshipName": "sfy24__Account__r",
      "type": "Lookup"
+    },
+    "sfy24__ActualEndDateTime__c": {
+     "label": "Actual End DT",
+     "type": "DateTime"
+    },
+    "sfy24__ActualStartDateTime__c": {
+     "label": "Actual Start DT",
+     "type": "DateTime"
     },
     "sfy24__Address__c": {
      "childRelationshipName": "sfy24__ProductionOrders__r",
@@ -3989,6 +5214,10 @@
     },
     "sfy24__GenOpSummary__c": {
      "label": "Generate Operation Summary",
+     "type": "Checkbox"
+    },
+    "sfy24__GenOperations__c": {
+     "label": "Generate Operations",
      "type": "Checkbox"
     },
     "sfy24__GenPoPredecessors__c": {
@@ -4110,6 +5339,10 @@
      "relationshipName": "sfy24__Project_Manager__r",
      "type": "Lookup"
     },
+    "sfy24__PublishPEAfterOperationRoutingGen__c": {
+     "label": "Publish PE After Operation Routing Gen",
+     "type": "Checkbox"
+    },
     "sfy24__PublishPEPostGen__c": {
      "label": "Publish PE After Gen",
      "type": "Checkbox"
@@ -4126,6 +5359,10 @@
      "label": "Quote",
      "type": "Text"
     },
+    "sfy24__ReleasedDateDateTime__c": {
+     "label": "Released Date DT",
+     "type": "DateTime"
+    },
     "sfy24__Released_Date__c": {
      "label": "Released Date",
      "type": "Date"
@@ -4133,6 +5370,16 @@
     "sfy24__Remarks__c": {
      "label": "Remarks",
      "type": "Html"
+    },
+    "sfy24__RoutingLogic__c": {
+     "globalValueSet": "Routing_Logic",
+     "label": "Routing Logic",
+     "picklist": [
+      "Sequence",
+      "Dependency"
+     ],
+     "restricted": true,
+     "type": "Picklist"
     },
     "sfy24__Sale_Price__c": {
      "label": "Sale Price",
@@ -4145,6 +5392,13 @@
     "sfy24__Sequence__c": {
      "label": "Sequence",
      "type": "Number"
+    },
+    "sfy24__SerialNumberProfile__c": {
+     "childRelationshipName": "sfy24__ProductionOrders__r",
+     "label": "Serial Number Profile",
+     "referenceTo": "sfy24__SerialNumberProfile__c",
+     "relationshipName": "sfy24__SerialNumberProfile__r",
+     "type": "Lookup"
     },
     "sfy24__WIP_Control_System_PO__c": {
      "globalValueSet": "WIP_Control_System",
@@ -4732,11 +5986,39 @@
    "children": [],
    "description": "Defines when a serial number is linked to a specific operation or production order within the manufacturing process.",
    "fields": {
+    "sfy24__Asset__c": {
+     "childRelationshipName": "sfy24__SerialNumberAssignments__r",
+     "label": "Asset",
+     "referenceTo": "Asset",
+     "relationshipName": "sfy24__Asset__r",
+     "type": "Lookup"
+    },
     "sfy24__ExternalId__c": {
      "externalId": true,
      "label": "External Id",
      "type": "Text",
      "unique": true
+    },
+    "sfy24__InboundDeliveryLine__c": {
+     "childRelationshipName": "sfy24__SerialNumberAssignments__r",
+     "label": "Inbound Delivery Line",
+     "referenceTo": "sfy24__InboundDeliveryLine__c",
+     "relationshipName": "sfy24__InboundDeliveryLine__r",
+     "type": "Lookup"
+    },
+    "sfy24__OperationOutputTrace__c": {
+     "childRelationshipName": "sfy24__SerialNumberAssignments__r",
+     "label": "Operation Output Trace",
+     "referenceTo": "sfy24__Operation_Output_Trace__c",
+     "relationshipName": "sfy24__OperationOutputTrace__r",
+     "type": "Lookup"
+    },
+    "sfy24__OperationProduct__c": {
+     "childRelationshipName": "sfy24__SerialNumberAssignments__r",
+     "label": "Operation Product",
+     "referenceTo": "sfy24__Operation_Product__c",
+     "relationshipName": "sfy24__OperationProduct__r",
+     "type": "Lookup"
     },
     "sfy24__Operation__c": {
      "childRelationshipName": "sfy24__SerialNumberAssignments__r",
@@ -4744,6 +6026,10 @@
      "referenceTo": "sfy24__Operation__c",
      "relationshipName": "sfy24__Operation__r",
      "type": "Lookup"
+    },
+    "sfy24__Position__c": {
+     "label": "Position",
+     "type": "Number"
     },
     "sfy24__ProductionOrder__c": {
      "childRelationshipName": "sfy24__SerialNumberAssignments__r",
@@ -4758,10 +6044,115 @@
      "referenceTo": "sfy24__SerialNumber__c",
      "relationshipName": "sfy24__SerialNumber__r",
      "type": "Lookup"
+    },
+    "sfy24__Unit__c": {
+     "label": "Unit",
+     "type": "Number"
     }
    },
    "kind": "Custom Object",
    "label": "Serial Number Assignment"
+  },
+  "sfy24__SerialNumberHierarchySetting__c": {
+   "children": [
+    {
+     "field": "sfy24__SerialNumberHierarchySetting__c",
+     "object": "sfy24__FlowIntegrationLink__c",
+     "relationship": "sfy24__SNHSettingFlowIntegrationLinks__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__SerialNumberHierarchySetting__c",
+     "object": "sfy24__SerialNumberProfile__c",
+     "relationship": "sfy24__SerialNumberProfiles__r",
+     "type": "Lookup"
+    }
+   ],
+   "description": "Defines UI behavior for the Serial Number Hierarchy component, including units per page, structure-editing controls (drag-and-drop, up/down buttons, row actions), and whether users may change the hierarchy structure derived from the serial number profile template.",
+   "fields": {
+    "sfy24__AllowCreatingSerialNumbers__c": {
+     "label": "Allow Creating Serial Numbers",
+     "type": "Checkbox"
+    },
+    "sfy24__AllowDragAndDrop__c": {
+     "label": "Allow Drag And Drop",
+     "type": "Checkbox"
+    },
+    "sfy24__AllowStructureChanges__c": {
+     "label": "Allow Structure Changes",
+     "type": "Checkbox"
+    },
+    "sfy24__AutoSave__c": {
+     "label": "Auto Save",
+     "type": "Checkbox"
+    },
+    "sfy24__DefaultUnitsPerPage__c": {
+     "label": "Default Units Per Page",
+     "type": "Number"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__InlineRowActions__c": {
+     "label": "Inline Row Actions",
+     "type": "Number"
+    },
+    "sfy24__OnlyEditCurrentOperationRows__c": {
+     "label": "Only Edit Current Operation Rows",
+     "type": "Checkbox"
+    },
+    "sfy24__OpenAtFirstIncompleteUnit__c": {
+     "label": "Open At First Incomplete Unit",
+     "type": "Checkbox"
+    },
+    "sfy24__ShowRowActions__c": {
+     "label": "Show Row Actions",
+     "type": "Checkbox"
+    },
+    "sfy24__ShowUpAndDownButtons__c": {
+     "label": "Show Up And Down Buttons",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Serial Number Hierarchy Setting"
+  },
+  "sfy24__SerialNumberProfile__c": {
+   "children": [
+    {
+     "field": "sfy24__SerialNumberProfile__c",
+     "object": "sfy24__Operation_Product__c",
+     "relationship": "sfy24__OperationProducts__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__SerialNumberProfile__c",
+     "object": "sfy24__ProductionOrder__c",
+     "relationship": "sfy24__ProductionOrders__r",
+     "type": "Lookup"
+    }
+   ],
+   "description": "The central configuration object for serialization. It dictates if, how, and when a product or component needs to be serialized during the manufacturing process.",
+   "fields": {
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__SerialNumberHierarchySetting__c": {
+     "childRelationshipName": "sfy24__SerialNumberProfiles__r",
+     "label": "Serial Number Hierarchy Setting",
+     "referenceTo": "sfy24__SerialNumberHierarchySetting__c",
+     "relationshipName": "sfy24__SerialNumberHierarchySetting__r",
+     "type": "Lookup"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Serial Number Profile"
   },
   "sfy24__SerialNumber__c": {
    "children": [
@@ -4769,6 +6160,12 @@
      "field": "sfy24__SerialNumber__c",
      "object": "sfy24__ClassificationRecordValues__c",
      "relationship": "sfy24__ClassificationRecordValues__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__MainSerialNumber__c",
+     "object": "sfy24__SerialNumber__c",
+     "relationship": "sfy24__HierarchyComponents__r",
      "type": "Lookup"
     },
     {
@@ -4786,11 +6183,25 @@
    ],
    "description": "A unique identifier assigned to a specific product, component, or assembly in manufacturing. It enables traceability across production, quality control, inventory, and after-sales service, ensuring full visibility into the item's lifecycle from production to end-of-life.",
    "fields": {
+    "sfy24__Batch__c": {
+     "childRelationshipName": "sfy24__SerialNumbers__r",
+     "label": "Batch",
+     "referenceTo": "sfy24__Batch__c",
+     "relationshipName": "sfy24__Batch__r",
+     "type": "Lookup"
+    },
     "sfy24__ExternalId__c": {
      "externalId": true,
      "label": "External Id",
      "type": "Text",
      "unique": true
+    },
+    "sfy24__MainSerialNumber__c": {
+     "childRelationshipName": "sfy24__HierarchyComponents__r",
+     "label": "Main Serial Number",
+     "referenceTo": "sfy24__SerialNumber__c",
+     "relationshipName": "sfy24__MainSerialNumber__r",
+     "type": "Lookup"
     },
     "sfy24__ParentSerialNumber__c": {
      "childRelationshipName": "sfy24__SerialNumbers__r",
@@ -4805,6 +6216,10 @@
      "referenceTo": "Product2",
      "relationshipName": "sfy24__Product__r",
      "type": "Lookup"
+    },
+    "sfy24__SerialNumberCode__c": {
+     "label": "Serial Number Code",
+     "type": "Text"
     }
    },
    "kind": "Custom Object",
@@ -4915,7 +6330,20 @@
    "label": "Storage Location"
   },
   "sfy24__TeamEquipment__c": {
-   "children": [],
+   "children": [
+    {
+     "field": "sfy24__Team_Equipment__c",
+     "object": "sfy24__EmployeePlanning__c",
+     "relationship": "sfy24__Employee_Planning__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Team_Equipment__c",
+     "object": "sfy24__OverallEquipmentEfficiency__c",
+     "relationship": "sfy24__OEE_Overall_Equipment_Effectiveness__r",
+     "type": "Lookup"
+    }
+   ],
    "fields": {
     "sfy24__Equipment__c": {
      "childRelationshipName": "sfy24__TeamEquipments__r",
@@ -4985,6 +6413,18 @@
      "type": "MasterDetail"
     },
     {
+     "field": "sfy24__FromTeam__c",
+     "object": "sfy24__Incident__c",
+     "relationship": "sfy24__IncidentsCreatedByTeam__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ToTeam__c",
+     "object": "sfy24__Incident__c",
+     "relationship": "sfy24__IncidentsEscalatedToTeam__r",
+     "type": "Lookup"
+    },
+    {
      "field": "sfy24__Team__c",
      "object": "sfy24__Operation__c",
      "relationship": "sfy24__Operations__r",
@@ -5015,6 +6455,12 @@
      "type": "Lookup"
     },
     {
+     "field": "sfy24__Team__c",
+     "object": "sfy24__PlanningAllocationOperation__c",
+     "relationship": "sfy24__PlanningAllocationsOperationTeam__r",
+     "type": "Lookup"
+    },
+    {
      "field": "sfy24__From__c",
      "object": "sfy24__POLCA_Paired_Cell__c",
      "relationship": "sfy24__POLCA_Paired_Cell_from__r",
@@ -5033,6 +6479,12 @@
      "type": "Lookup"
     },
     {
+     "field": "sfy24__Team__c",
+     "object": "sfy24__SchedMtoTeamCapacity__c",
+     "relationship": "sfy24__Team_Capacities__r",
+     "type": "MasterDetail"
+    },
+    {
      "field": "sfy24__Parent_Team__c",
      "object": "sfy24__Team__c",
      "relationship": "sfy24__ChildTeams__r",
@@ -5042,6 +6494,12 @@
      "field": "sfy24__Team__c",
      "object": "sfy24__TeamEquipment__c",
      "relationship": "sfy24__TeamEquipments__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Team__c",
+     "object": "sfy24__TeamPlanning__c",
+     "relationship": "sfy24__Team_Plannings__r",
      "type": "MasterDetail"
     },
     {
@@ -5159,6 +6617,10 @@
      "relationshipName": "sfy24__Parent_Team__r",
      "type": "Lookup"
     },
+    "sfy24__Sequence__c": {
+     "label": "Sequence",
+     "type": "Number"
+    },
     "sfy24__Team_Lead__c": {
      "childRelationshipName": "sfy24__Teams__r",
      "label": "Team lead",
@@ -5211,6 +6673,21 @@
   "sfy24__TeamviewerSettingAction__c": {
    "children": [],
    "fields": {
+    "sfy24__ActionPlacement__c": {
+     "label": "Placement",
+     "picklist": [
+      "header",
+      "row",
+      "both"
+     ],
+     "picklistLabels": {
+      "both": "Both",
+      "header": "Header action",
+      "row": "Row action"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
     "sfy24__Color__c": {
      "globalValueSet": "Color",
      "label": "Color",
@@ -5469,6 +6946,12 @@
   "sfy24__TeamviewerSetting__c": {
    "children": [
     {
+     "field": "sfy24__TeamviewerSetting__c",
+     "object": "sfy24__FlowIntegrationLink__c",
+     "relationship": "sfy24__TeamviewerSettingFlowIntegrationLinks__r",
+     "type": "Lookup"
+    },
+    {
      "field": "sfy24__Teamviewer_Setting__c",
      "object": "sfy24__TeamviewerSettingAction__c",
      "relationship": "sfy24__Teamviewer_Setting_Actions__r",
@@ -5535,6 +7018,10 @@
      ],
      "restricted": true,
      "type": "Picklist"
+    },
+    "sfy24__AllowMultipleOperationSelection__c": {
+     "label": "Allow Multiple Operation Selection",
+     "type": "Checkbox"
     },
     "sfy24__DisableEventListener__c": {
      "label": "Disable Event Listener",
@@ -5648,6 +7135,157 @@
      },
      "type": "Picklist"
     },
+    "sfy24__ProgressColorHigh__c": {
+     "globalValueSet": "Color",
+     "label": "Progress Color (High)",
+     "picklist": [
+      "Aqua",
+      "Black",
+      "Blue",
+      "Brown",
+      "Charcoal Grey",
+      "Coral",
+      "Cyan",
+      "Dark Purple",
+      "Dusty Blue",
+      "Green",
+      "Grey",
+      "Light Green",
+      "Light Purple",
+      "Lime",
+      "Magenta",
+      "Navy",
+      "Olive",
+      "Orange",
+      "Pale Yellow",
+      "Peach",
+      "Pink",
+      "Purple",
+      "Red",
+      "Teal",
+      "White",
+      "Yellow"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__ProgressColorLow__c": {
+     "globalValueSet": "Color",
+     "label": "Progress Color (Low)",
+     "picklist": [
+      "Aqua",
+      "Black",
+      "Blue",
+      "Brown",
+      "Charcoal Grey",
+      "Coral",
+      "Cyan",
+      "Dark Purple",
+      "Dusty Blue",
+      "Green",
+      "Grey",
+      "Light Green",
+      "Light Purple",
+      "Lime",
+      "Magenta",
+      "Navy",
+      "Olive",
+      "Orange",
+      "Pale Yellow",
+      "Peach",
+      "Pink",
+      "Purple",
+      "Red",
+      "Teal",
+      "White",
+      "Yellow"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__ProgressColorMedium__c": {
+     "globalValueSet": "Color",
+     "label": "Progress Color (Medium)",
+     "picklist": [
+      "Aqua",
+      "Black",
+      "Blue",
+      "Brown",
+      "Charcoal Grey",
+      "Coral",
+      "Cyan",
+      "Dark Purple",
+      "Dusty Blue",
+      "Green",
+      "Grey",
+      "Light Green",
+      "Light Purple",
+      "Lime",
+      "Magenta",
+      "Navy",
+      "Olive",
+      "Orange",
+      "Pale Yellow",
+      "Peach",
+      "Pink",
+      "Purple",
+      "Red",
+      "Teal",
+      "White",
+      "Yellow"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__ProgressDisplayType__c": {
+     "label": "Progress Display Type (For Operations)",
+     "picklist": [
+      "Bar",
+      "Ring"
+     ],
+     "type": "Picklist"
+    },
+    "sfy24__ProgressLabelDisplay__c": {
+     "label": "Progress Label Display",
+     "picklist": [
+      "ShowWithProgress",
+      "ShowOnHoverOnly"
+     ],
+     "picklistLabels": {
+      "ShowOnHoverOnly": "Show on hover only",
+      "ShowWithProgress": "Show with progress"
+     },
+     "type": "Picklist"
+    },
+    "sfy24__ProgressLabelField__c": {
+     "label": "Progress Label Field (For Operations)",
+     "type": "Text"
+    },
+    "sfy24__ProgressPercentageField__c": {
+     "label": "Progress Percentage Field",
+     "type": "Text"
+    },
+    "sfy24__ProgressRoutingDisplayType__c": {
+     "label": "Progress Display Type (Routings)",
+     "picklist": [
+      "Bar",
+      "Ring"
+     ],
+     "type": "Picklist"
+    },
+    "sfy24__ProgressSize__c": {
+     "label": "Progress Size",
+     "picklist": [
+      "Small",
+      "Medium",
+      "Large"
+     ],
+     "type": "Picklist"
+    },
+    "sfy24__RelationshipPathSingleLabelOnly__c": {
+     "label": "Relationship Path Single Label Only",
+     "type": "Checkbox"
+    },
     "sfy24__SelectedOperationPillNameField__c": {
      "label": "Selected Operation Pill Name Field",
      "type": "Text"
@@ -5660,6 +7298,10 @@
      "label": "Show Employee Column",
      "type": "Checkbox"
     },
+    "sfy24__ShowFromTeamsColumn__c": {
+     "label": "Show 'From Teams' Column",
+     "type": "Checkbox"
+    },
     "sfy24__ShowLabelToggle__c": {
      "label": "Show Label Toggle",
      "type": "Checkbox"
@@ -5669,7 +7311,7 @@
      "type": "Checkbox"
     },
     "sfy24__ShowProgressBar__c": {
-     "label": "Show Progress Bar",
+     "label": "Show Progress",
      "type": "Checkbox"
     },
     "sfy24__ShowRefreshButton__c": {
@@ -6060,10 +7702,26 @@
      "label": "Activity Icon",
      "type": "Text"
     },
+    "sfy24__CreateOutputTracing__c": {
+     "label": "Create Output Tracing",
+     "type": "Checkbox"
+    },
     "sfy24__External_Id__c": {
      "externalId": true,
      "label": "External Id",
      "type": "Text"
+    },
+    "sfy24__PercentageCompletionDenominator__c": {
+     "label": "PoC Denominator Field",
+     "type": "Text"
+    },
+    "sfy24__PercentageCompletionNumerator__c": {
+     "label": "PoC Numerator Field",
+     "type": "Text"
+    },
+    "sfy24__SetOperationQtyCompleted__c": {
+     "label": "Set Operation Qty Compl. & Perc. Compl.",
+     "type": "Checkbox"
     },
     "sfy24__StopType__c": {
      "label": "Stop Type",
@@ -6101,7 +7759,7 @@
      "type": "Checkbox"
     },
     "sfy24__Update_Operation_Status__c": {
-     "label": "Update Operation Status",
+     "label": "Set Is Finished Operation",
      "type": "Checkbox"
     },
     "sfy24__Weight__c": {
@@ -6217,61 +7875,6 @@
    "kind": "Custom Object",
    "label": "Time Entry"
   },
-  "sfy24__Time_Off__c": {
-   "children": [],
-   "fields": {
-    "sfy24__Color_Text__c": {
-     "label": "Color Text",
-     "type": "Text"
-    },
-    "sfy24__Color__c": {
-     "label": "Color",
-     "type": "Text"
-    },
-    "sfy24__Date__c": {
-     "label": "Date",
-     "type": "Date"
-    },
-    "sfy24__Duration_Minutes__c": {
-     "label": "Duration Minutes",
-     "type": "Number"
-    },
-    "sfy24__Employee__c": {
-     "childRelationshipName": "sfy24__Time_Off__r",
-     "label": "Employee",
-     "referenceTo": "sfy24__Employee__c",
-     "relationshipName": "sfy24__Employee__r",
-     "type": "MasterDetail"
-    },
-    "sfy24__End_Date__c": {
-     "label": "End Date",
-     "type": "DateTime"
-    },
-    "sfy24__External_Id__c": {
-     "externalId": true,
-     "label": "External Id",
-     "type": "Text"
-    },
-    "sfy24__Scheduled_Minutes__c": {
-     "label": "Scheduled Minutes",
-     "type": "Number"
-    },
-    "sfy24__Start_Date__c": {
-     "label": "Start Date",
-     "type": "DateTime"
-    },
-    "sfy24__Status__c": {
-     "label": "Status",
-     "type": "Text"
-    },
-    "sfy24__Type__c": {
-     "label": "Type",
-     "type": "Text"
-    }
-   },
-   "kind": "Custom Object",
-   "label": "Employee Time Off"
-  },
   "sfy24__TrainingSkill__c": {
    "children": [],
    "description": "Skill that is obtained by employee when training is done.",
@@ -6369,6 +7972,10 @@
   "sfy24__UpsertNotification__e": {
    "children": [],
    "fields": {
+    "sfy24__FailedRecordIds__c": {
+     "label": "Failed Record Ids",
+     "type": "LongTextArea"
+    },
     "sfy24__LaunchedById__c": {
      "label": "Launched By Id",
      "type": "Text"
@@ -6376,6 +7983,10 @@
     "sfy24__Status_Code__c": {
      "label": "Status Code",
      "type": "Text"
+    },
+    "sfy24__SuccessfulRecordIds__c": {
+     "label": "Successful Record Ids",
+     "type": "LongTextArea"
     }
    },
    "kind": "Platform Event",
@@ -6642,6 +8253,213 @@
    "kind": "Custom Object",
    "label": "WMS Zone"
   },
+  "sfy24__WorkDistributionChartSettingAction__c": {
+   "children": [],
+   "fields": {
+    "sfy24__Color__c": {
+     "globalValueSet": "Color",
+     "label": "Color",
+     "picklist": [
+      "Aqua",
+      "Black",
+      "Blue",
+      "Brown",
+      "Charcoal Grey",
+      "Coral",
+      "Cyan",
+      "Dark Purple",
+      "Dusty Blue",
+      "Green",
+      "Grey",
+      "Light Green",
+      "Light Purple",
+      "Lime",
+      "Magenta",
+      "Navy",
+      "Olive",
+      "Orange",
+      "Pale Yellow",
+      "Peach",
+      "Pink",
+      "Purple",
+      "Red",
+      "Teal",
+      "White",
+      "Yellow"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "Developer Name",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__FilterInfo__c": {
+     "label": "Filter Info",
+     "type": "LongTextArea"
+    },
+    "sfy24__FlowName__c": {
+     "label": "Flow Name",
+     "type": "Text"
+    },
+    "sfy24__Icon__c": {
+     "label": "Icon",
+     "type": "Text"
+    },
+    "sfy24__Label__c": {
+     "label": "Label",
+     "type": "Text"
+    },
+    "sfy24__Order__c": {
+     "label": "Order",
+     "type": "Number"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "On node",
+      "Left hand corner"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__WorkDistributionChartSetting__c": {
+     "childRelationshipName": "sfy24__WorkDistributionChartSettingActions__r",
+     "label": "Work Distribution Chart Setting",
+     "referenceTo": "sfy24__WorkDistributionChartSetting__c",
+     "relationshipName": "sfy24__WorkDistributionChartSetting__r",
+     "type": "Lookup"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Work Distribution Chart Setting Action"
+  },
+  "sfy24__WorkDistributionChartSetting__c": {
+   "children": [
+    {
+     "field": "sfy24__WorkDistributionChartSetting__c",
+     "object": "sfy24__WorkDistributionChartSettingAction__c",
+     "relationship": "sfy24__WorkDistributionChartSettingActions__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__WorkDistributionChartSetting__c",
+     "object": "sfy24__WorkDistributionNodePositions__c",
+     "relationship": "sfy24__ChartNodePositions__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__WorkDistributionChartSetting__c",
+     "object": "sfy24__WorkDistributionNotificationType__c",
+     "relationship": "sfy24__NotificationTypes__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "Developer Name",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__NotificationFilterObject__c": {
+     "label": "Notification filter object",
+     "type": "Text"
+    },
+    "sfy24__ParticleSizeMode__c": {
+     "label": "Particle size mode",
+     "picklist": [
+      "Relative",
+      "Absolute"
+     ],
+     "type": "Picklist"
+    },
+    "sfy24__ParticleSizeThreshold__c": {
+     "label": "Particle size threshold",
+     "type": "Number"
+    },
+    "sfy24__RefreshIntervalMinutes__c": {
+     "label": "Refresh Interval (minutes)",
+     "type": "Number"
+    },
+    "sfy24__UseCustomStyles__c": {
+     "label": "Use Custom Styles",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Work Distribution Chart Setting"
+  },
+  "sfy24__WorkDistributionNodePositions__c": {
+   "children": [],
+   "fields": {
+    "sfy24__ContextKey__c": {
+     "label": "Context Key",
+     "type": "Text"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "Developer Name",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__NodePositionsJson__c": {
+     "label": "Node Positions Json",
+     "type": "LongTextArea"
+    },
+    "sfy24__WorkDistributionChartSetting__c": {
+     "childRelationshipName": "sfy24__ChartNodePositions__r",
+     "label": "Work Distribution Chart Setting",
+     "referenceTo": "sfy24__WorkDistributionChartSetting__c",
+     "relationshipName": "sfy24__WorkDistributionChartSetting__r",
+     "required": true,
+     "type": "Lookup"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Work Distribution Chart Node Positions"
+  },
+  "sfy24__WorkDistributionNotificationType__c": {
+   "children": [],
+   "fields": {
+    "sfy24__FilterQuery__c": {
+     "label": "Filter Query",
+     "type": "LongTextArea"
+    },
+    "sfy24__Icon__c": {
+     "label": "Icon",
+     "type": "Text"
+    },
+    "sfy24__Label__c": {
+     "label": "Label",
+     "type": "Text"
+    },
+    "sfy24__Severity__c": {
+     "label": "Severity",
+     "picklist": [
+      "warning",
+      "danger"
+     ],
+     "picklistLabels": {
+      "danger": "Danger",
+      "warning": "Warning"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__WorkDistributionChartSetting__c": {
+     "childRelationshipName": "sfy24__NotificationTypes__r",
+     "label": "Work Distribution Chart Setting",
+     "referenceTo": "sfy24__WorkDistributionChartSetting__c",
+     "relationshipName": "sfy24__WorkDistributionChartSetting__r",
+     "type": "Lookup"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Work Distribution Notification Type"
+  },
   "sfy24__X24FlowColors__mdt": {
    "children": [],
    "description": "Collection of HSL colors used throughout the 24Flow app.",
@@ -6654,6 +8472,161 @@
    },
    "kind": "Custom Metadata Type",
    "label": "24Flow Color"
+  },
+  "sfy24__X24FlowIncidentTrackingSetting__mdt": {
+   "children": [],
+   "description": "This custom metadata type allows to configure and customize the behavior of the incident tracking component and its flow.",
+   "fields": {
+    "sfy24__Default_Open_Incidents_View__c": {
+     "label": "Default Open Incidents View",
+     "type": "Checkbox"
+    },
+    "sfy24__Default_Production_Order_History_View__c": {
+     "label": "Default Production Order History View",
+     "type": "Checkbox"
+    },
+    "sfy24__Default_Team_For_Open_Incidents__c": {
+     "label": "Default Team for Open Incidents",
+     "type": "Text"
+    },
+    "sfy24__Enable_Open_Incidents_View__c": {
+     "label": "Enable Open Incidents View",
+     "type": "Checkbox"
+    },
+    "sfy24__Mode__c": {
+     "label": "Mode",
+     "picklist": [
+      "Incident Tracking",
+      "Open Incidents"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Register_Button_Color__c": {
+     "label": "Register Button Color",
+     "type": "Text"
+    },
+    "sfy24__Register_Button_Label_Color__c": {
+     "label": "Register Button Label Color",
+     "type": "Text"
+    },
+    "sfy24__Register_Button_Size__c": {
+     "label": "Register Button Size",
+     "type": "Text"
+    },
+    "sfy24__Status_Filter__c": {
+     "label": "Status Filter",
+     "type": "Text"
+    },
+    "sfy24__View_History_Button_Color__c": {
+     "label": "View History Button Color",
+     "type": "Text"
+    },
+    "sfy24__View_History_Button_Label_Color__c": {
+     "label": "View History Button Label Color",
+     "type": "Text"
+    },
+    "sfy24__View_History_Button_Size__c": {
+     "label": "View History Button Size",
+     "type": "Text"
+    }
+   },
+   "kind": "Custom Metadata Type",
+   "label": "24Flow Incident Tracking Setting"
+  },
+  "sfy24__X24FlowInputTrackingSetting__mdt": {
+   "children": [],
+   "fields": {
+    "sfy24__AutofillRemainingQuantity__c": {
+     "label": "Autofill Remaining Quantity",
+     "type": "Checkbox"
+    },
+    "sfy24__DefaultInputType__c": {
+     "label": "Default Input Type",
+     "picklist": [
+      "Input",
+      "Scrap"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__EnableTypeSelection__c": {
+     "label": "Enable Type Selection",
+     "type": "Checkbox"
+    },
+    "sfy24__FilterAPIField__c": {
+     "label": "Filter API Field",
+     "type": "Text"
+    },
+    "sfy24__FilterConditionPicklist__c": {
+     "label": "Filter Condition",
+     "picklist": [
+      "Equals",
+      "Does not Equal",
+      "Greater than",
+      "Less than",
+      "Greater than or Equals",
+      "Less than or Equals",
+      "Contains",
+      "Does not Contain",
+      "In",
+      "Not In",
+      "Is null",
+      "Is not null",
+      "True",
+      "False"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__FilterFieldValue__c": {
+     "label": "Filter Field Value",
+     "type": "Text"
+    },
+    "sfy24__FilterFields__c": {
+     "label": "Filter Fields",
+     "type": "LongTextArea"
+    },
+    "sfy24__FilterSObject__c": {
+     "label": "Filter SObject",
+     "required": true,
+     "type": "Text"
+    },
+    "sfy24__FilterSortDirectionPicklist__c": {
+     "label": "Filter Sort Direction",
+     "picklist": [
+      "ASC",
+      "DESC"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__FilterSortField__c": {
+     "label": "Filter Sort Field",
+     "type": "Text"
+    },
+    "sfy24__IncrementButtonSizePicklist__c": {
+     "label": "Increment Button Size",
+     "picklist": [
+      "small",
+      "medium",
+      "large"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__IncrementButtonValues__c": {
+     "label": "Increment Button Values",
+     "type": "Text"
+    },
+    "sfy24__RequiredOperationStatus__c": {
+     "label": "Required Operation Status",
+     "type": "Text"
+    }
+   },
+   "kind": "Custom Metadata Type",
+   "label": "24Flow Component Picker Setting"
   },
   "sfy24__X24FlowOAuth__c": {
    "children": [],
@@ -6736,6 +8709,47 @@
    "kind": "Custom Setting",
    "label": "24Flow OAuth"
   },
+  "sfy24__X24FlowOutputTrackingSetting__mdt": {
+   "children": [],
+   "description": "Configure the tracking logic and display rules for the Output Tracking LWC.",
+   "fields": {
+    "sfy24__DefaultOutputType__c": {
+     "label": "Default Output Type",
+     "picklist": [
+      "Output",
+      "Scrap",
+      "Rework"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__EnableTypeSelection__c": {
+     "label": "Enable Type Selection",
+     "type": "Checkbox"
+    },
+    "sfy24__IncrementButtonSize__c": {
+     "label": "Increment Button Size",
+     "picklist": [
+      "small",
+      "medium",
+      "large"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__IncrementButtonValues__c": {
+     "label": "Increment Button Values",
+     "type": "Text"
+    },
+    "sfy24__RequiredOperationStatus__c": {
+     "label": "Required Operation Status",
+     "type": "Text"
+    }
+   },
+   "kind": "Custom Metadata Type",
+   "label": "24Flow Output Tracking Setting"
+  },
   "sfy24__X24FlowSettings__c": {
    "children": [],
    "fields": {
@@ -6743,9 +8757,17 @@
      "label": "Bulk PO Processing Complete PE Enabled",
      "type": "Checkbox"
     },
+    "sfy24__DependencyBasedRoutingLogicEnabled__c": {
+     "label": "DEPRECATED: Dep. Based Routing Logic",
+     "type": "Checkbox"
+    },
     "sfy24__Launch_Operation_Change_Event__c": {
      "label": "Launch Operation Change Event",
      "type": "Checkbox"
+    },
+    "sfy24__MaxQueriesForImmediateGen__c": {
+     "label": "Max Queries for Immediate Generation",
+     "type": "Number"
     },
     "sfy24__Order_Pool_Field_Count__c": {
      "label": "Order Pool Field Count",
@@ -6763,6 +8785,17 @@
    "children": [],
    "description": "This custom metadata type allows to configure and customize the behavior of the time tracking component and its flow.",
    "fields": {
+    "sfy24__Alignment__c": {
+     "label": "Alignment",
+     "picklist": [
+      "Center",
+      "Left",
+      "Right",
+      "Stretch"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
     "sfy24__Auto_Select_Employee__c": {
      "label": "Auto Select Employee",
      "type": "Checkbox"
@@ -6807,6 +8840,16 @@
      "label": "Label Color Field",
      "type": "Text"
     },
+    "sfy24__Layout__c": {
+     "label": "Layout",
+     "picklist": [
+      "Wrapped",
+      "Stacked",
+      "Inline"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
     "sfy24__Require_Operation_Selection__c": {
      "label": "Require Operation Selection",
      "type": "Checkbox"
@@ -6850,6 +8893,20 @@
    },
    "kind": "Custom Metadata Type",
    "label": "24Flow Time Tracking Setting"
+  },
+  "sfy24__X24Log__c": {
+   "children": [],
+   "fields": {
+    "sfy24__GenerationRun__c": {
+     "childRelationshipName": "sfy24__X24Logs__r",
+     "label": "Generation Run",
+     "referenceTo": "sfy24__GenerationRun__c",
+     "relationshipName": "sfy24__GenerationRun__r",
+     "type": "Lookup"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "X24Log__c"
   }
  }
 }

@@ -5,10 +5,11 @@
 - Sharing model: ReadWrite (external: Private)
 - Name field: Name (Text)
 
-## Fields (9)
+## Fields (10)
 
 | API name | Label | Type | Details |
 |---|---|---|---|
+| sfy24__ActionPlacement__c | Placement | Picklist | restricted; values: `header` (Header action), `row` (Row action), `both` (Both); default `both`; help: Header action shows in the column header; row action shows per row; both shows in both places. |
 | sfy24__Color__c | Color | Picklist | global value set `Color`; restricted; values: `Aqua`, `Black`, `Blue`, `Brown`, `Charcoal Grey`, `Coral`, `Cyan`, `Dark Purple`, `Dusty Blue`, `Green`, `Grey`, `Light Green`, `Light Purple`, `Lime`, `Magenta`, `Navy`, `Olive`, `Orange`, `Pale Yellow`, `Peach`, `Pink`, `Purple`, `Red`, `Teal`, `White`, `Yellow`; help: Select a color for the action button. |
 | sfy24__Filter_Info__c | Filter Info | LongTextArea | length 32768; help: JSON string of the filter show on Team Cockpit. |
 | sfy24__Flow_Name__c | Flow Name | Text | length 255; help: Enter the name of the flow that should be triggered by this action. |

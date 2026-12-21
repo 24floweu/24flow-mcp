@@ -2,11 +2,11 @@
 """Deterministic schema-reference generator for the 24Flow 2GP managed package.
 
 Reads SFDX source (read-only), writes per-app Markdown object references,
-index.md and schema.json to ai/tools/out/<app>/ (dev-only; NOT shipped; used by
-lint_skills.py), plus one small shipped references/object-catalog.md per plugin. No timestamps; all output sorted, byte-identical
+index.md and schema.json to tools/out/<app>/ (dev-only; NOT shipped; used by
+lint_skills.py), plus one small object catalog per app (tools/out/<app>/catalog.md, dev-only). No timestamps; all output sorted, byte-identical
 across runs for identical source.
 
-Usage: python3 ai/tools/generate_schema.py [--config ai/tools/schema-config.json]
+Usage: python3 tools/generate_schema.py [--config tools/schema-config.json]
            [--source <root>] [--use-head] [--ref <repo>=<ref> ...] [--check]
 
   --use-head        read the commit currently checked out in every repo (HEAD),
@@ -28,7 +28,8 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-GENERATOR = "ai/tools/generate_schema.py"
+GENERATOR = "tools/generate_schema.py"
+UTILS_APP = "24utils"
 KIND_ORDER = ["Custom Object", "Standard Object extension", "Custom Metadata Type",
               "Platform Event", "Custom Setting"]
 CUSTOM_SUFFIXES = ("__c", "__mdt", "__e", "__r", "__b", "__x")
@@ -151,12 +152,12 @@ def ignored(path):
     return any(part in s for part in IGNORE_PARTS)
 
 
-def scan_global_value_sets(roots, is_core):
+def scan_global_value_sets(roots, is_utils):
     gvs = {}
     for root in roots:
         for f in sorted(root.rglob("*.globalValueSet-meta.xml")):
             rel = "/" + f.relative_to(root).as_posix()
-            if ignored(Path(rel)) or (not is_core and "/24utils/" in rel.lower()):
+            if ignored(Path(rel)) or (not is_utils and "/24utils/" in rel.lower()):
                 continue
             name = f.name[: -len(".globalValueSet-meta.xml")]
             x = parse_xml(f)
@@ -351,7 +352,7 @@ def resolve_entry(p, source_root, use_head, overrides):
 
 
 def scan_app(app, cfg, source_root, repo_root, exclude, gvs_global, tmpdir, use_head=False, overrides=None):
-    is_core = app == "core"
+    is_utils = app == UTILS_APP
     existing = []
     meta = {}  # root -> (repo_rel, ref, sha, ns_root)
     for p in cfg["paths"]:
@@ -366,13 +367,13 @@ def scan_app(app, cfg, source_root, repo_root, exclude, gvs_global, tmpdir, use_
             pp = Path(pstr) if Path(pstr).is_absolute() else source_root / pstr
         if has_content(pp):
             existing.append(pp)
-            if is_core:
+            if is_utils:
                 break  # first existing non-empty path only
     result = {"paths": existing, "objects": {}, "namespace": None, "repos": {}}
     if not existing:
         warn("app %s: no non-empty source path among %s" % (app, cfg["paths"]))
         return result
-    gvs = scan_global_value_sets(existing, is_core)
+    gvs = scan_global_value_sets(existing, is_utils)
     result["gvs"] = gvs
     for gname, g in gvs.items():
         gvs_global.setdefault(gname, g)
@@ -380,7 +381,7 @@ def scan_app(app, cfg, source_root, repo_root, exclude, gvs_global, tmpdir, use_
         if root in meta:
             rel, ref, sha, nsroot = meta[root]
             result["repos"][rel] = {"commit": sha, "ref": ref}
-            if is_core and result["namespace"] is None:
+            if is_utils and result["namespace"] is None:
                 result["namespace"] = find_namespace(root, nsroot)
         else:
             repo_dir = find_repo_dir(root, source_root)
@@ -388,7 +389,7 @@ def scan_app(app, cfg, source_root, repo_root, exclude, gvs_global, tmpdir, use_
             sha = git(repo_dir, "rev-parse", "--short", "HEAD")
             branch = git(repo_dir, "rev-parse", "--abbrev-ref", "HEAD")
             result["repos"][rel] = {"commit": sha or "unknown", "ref": "working tree (%s)" % (branch or "unknown")}
-            if is_core and result["namespace"] is None:
+            if is_utils and result["namespace"] is None:
                 result["namespace"] = find_namespace(root, source_root)
         for d in sorted(root.rglob("objects")):
             if not d.is_dir():
@@ -396,7 +397,7 @@ def scan_app(app, cfg, source_root, repo_root, exclude, gvs_global, tmpdir, use_
             rel_d = "/" + d.relative_to(root).as_posix() + "/"
             if ignored(Path(rel_d)):
                 continue
-            if not is_core and "/24utils/" in rel_d.lower():
+            if not is_utils and "/24utils/" in rel_d.lower():
                 continue
             for od in sorted(d.iterdir()):
                 if not od.is_dir() or od.name in exclude:
@@ -414,18 +415,18 @@ class Ctx:
     def __init__(self, cfg_ns, scans):
         self.cfg_ns = cfg_ns
         self.scans = scans
-        self.core_ns = scans["core"]["namespace"] if "core" in scans else None
-        self.core_unknown = "core" in scans and scans["core"]["paths"] and self.core_ns is None
+        self.utils_ns = scans[UTILS_APP]["namespace"] if UTILS_APP in scans else None
+        self.utils_unknown = UTILS_APP in scans and scans[UTILS_APP]["paths"] and self.utils_ns is None
 
     def app_ns(self, app):
-        return self.core_ns if app == "core" else self.cfg_ns
+        return self.utils_ns if app == UTILS_APP else self.cfg_ns
 
     def target(self, raw, from_app):
         """Namespaced API name of an object referenced from from_app."""
         if not is_custom_object(raw):
             return raw
-        order = [from_app] + (["core"] if from_app != "core" else []) + sorted(
-            a for a in self.scans if a not in (from_app, "core"))
+        order = [from_app] + ([UTILS_APP] if from_app != UTILS_APP else []) + sorted(
+            a for a in self.scans if a not in (from_app, UTILS_APP))
         for a in order:
             if a in self.scans and raw in self.scans[a]["objects"]:
                 return with_ns(raw, self.app_ns(a))
@@ -759,10 +760,10 @@ def generate(cfg, source_root, out_root, use_head, overrides):
     cfg_ns = cfg.get("namespace")
     gvs_global = {}
     scans = {}
-    # scan core first so its value sets are available as fallback; order is deterministic
+    # scan 24Utils first so its value sets are available as fallback; order is deterministic
     tmpdir = tempfile.mkdtemp(prefix="schemagen-", dir=os.environ.get("TMPDIR"))
     try:
-        for app in sorted(cfg["apps"], key=lambda a: (a != "core", a)):
+        for app in sorted(cfg["apps"], key=lambda a: (a != UTILS_APP, a)):
             scans[app] = scan_app(app, cfg["apps"][app], source_root, out_root, exclude, gvs_global,
                                   tmpdir, use_head, overrides)
     finally:
@@ -782,7 +783,7 @@ def generate(cfg, source_root, out_root, use_head, overrides):
         if objdir.exists():
             shutil.rmtree(objdir)
         ns_note = None
-        if app == "core":
+        if app == UTILS_APP:
             if ns is None:
                 ns_note = "NAMESPACE UNKNOWN for 24Utils: names are emitted unprefixed"
             else:
@@ -822,8 +823,11 @@ def main():
     here = Path(__file__).resolve().parent
     cfg_path = Path(args.config).resolve() if args.config else here / "schema-config.json"
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-    repo_root = cfg_path.parent.parent.parent  # <repo>/ai/tools/x.json -> <repo>
-    source_root = Path(args.source or cfg["sourceRoot"]).resolve()
+    repo_root = cfg_path.parent.parent  # <repo>/tools/schema-config.json -> <repo>
+    source = args.source or cfg.get("sourceRoot") or ""
+    if not source:
+        sys.exit("ERROR: no sourceRoot in schema-config.json; pass --source <checkout with the Salesforce packages>")
+    source_root = Path(source).resolve()
     overrides = {}
     for r in args.ref:
         if "=" not in r:

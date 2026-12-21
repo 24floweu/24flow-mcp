@@ -1,0 +1,272 @@
+{
+ "app": "24utils",
+ "generatedFrom": {
+  "24planner/24utils": {
+   "commit": "88591b0",
+   "ref": "develop"
+  }
+ },
+ "namespace": "sfy24",
+ "objects": {
+  "sfy24__FlowIntegrationLink__c": {
+   "children": [],
+   "description": "Acts as a bridge on the 24Utils Flow Integration, allowing different packages to extend or override the base object behaviour.",
+   "fields": {
+    "sfy24__Color__c": {
+     "label": "Color",
+     "type": "Text"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__FilterBehavior__c": {
+     "label": "Filter Behavior",
+     "picklist": [
+      "Hide",
+      "Disable"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__FilterFlow__c": {
+     "label": "Filter Flow",
+     "type": "Text"
+    },
+    "sfy24__FlowIntegration__c": {
+     "childRelationshipName": "sfy24__FlowIntegrationLinks__r",
+     "label": "24Utils Flow Integration",
+     "referenceTo": "sfy24__FlowIntegration__c",
+     "relationshipName": "sfy24__FlowIntegration__r",
+     "type": "Lookup"
+    },
+    "sfy24__Icon__c": {
+     "label": "Icon",
+     "type": "Text"
+    },
+    "sfy24__Label__c": {
+     "label": "Label",
+     "type": "Text"
+    },
+    "sfy24__Order__c": {
+     "label": "Order",
+     "type": "Number"
+    },
+    "sfy24__RefreshOnComplete__c": {
+     "label": "Refresh on Complete",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "24Utils Flow Integration Link"
+  },
+  "sfy24__FlowIntegration__c": {
+   "children": [
+    {
+     "field": "sfy24__FlowIntegration__c",
+     "object": "sfy24__FlowIntegrationLink__c",
+     "relationship": "sfy24__FlowIntegrationLinks__r",
+     "type": "Lookup"
+    }
+   ],
+   "description": "Centralises the configuration of reusable Flow actions for 24Flow UI components. Each record defines how a Flow is presented (label, icon, color) and invoked.",
+   "fields": {
+    "sfy24__Color__c": {
+     "label": "Color",
+     "type": "Text"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__FlowAPIName__c": {
+     "label": "Flow (API) Name",
+     "type": "Text"
+    },
+    "sfy24__FlowType__c": {
+     "label": "Flow Type",
+     "type": "Text"
+    },
+    "sfy24__Icon__c": {
+     "label": "Icon",
+     "type": "Text"
+    },
+    "sfy24__Label__c": {
+     "label": "Label",
+     "type": "Text"
+    },
+    "sfy24__Namespace__c": {
+     "label": "Namespace",
+     "type": "Text"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "Action",
+      "Indicator",
+      "Lock"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "24Utils Flow Integration"
+  },
+  "sfy24__Release_Info__c": {
+   "children": [],
+   "description": "Info of releases to upgrade to",
+   "fields": {
+    "sfy24__Completed__c": {
+     "label": "Completed",
+     "type": "Checkbox"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__InstalledVersion__c": {
+     "label": "Installed Version",
+     "type": "Text"
+    },
+    "sfy24__PackageName__c": {
+     "label": "Package Name",
+     "type": "Text"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "MARK_COMPLETED",
+      "INSTALL"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Release Info"
+  },
+  "sfy24__X24FlowServices__mdt": {
+   "children": [],
+   "description": "Central configuration point for custom service implementations.",
+   "fields": {
+    "sfy24__ComponentPickerFilterService__c": {
+     "label": "Invocable Object Filter Service",
+     "type": "Text"
+    },
+    "sfy24__ComponentPickerOPService__c": {
+     "label": "Input Tracking Service",
+     "type": "Text"
+    },
+    "sfy24__InventoryReserveJobService__c": {
+     "label": "Inventory Reserve Job Service",
+     "type": "Text"
+    },
+    "sfy24__InventoryReserveStrategyService__c": {
+     "label": "Inventory Reserve Strategy Service",
+     "type": "Text"
+    },
+    "sfy24__InventorySearchService__c": {
+     "label": "Inventory Search Service",
+     "type": "Text"
+    },
+    "sfy24__JobMonitorService__c": {
+     "label": "Job Monitor Service",
+     "type": "Text"
+    },
+    "sfy24__OperationOutputTrackingService__c": {
+     "label": "Output Tracking Service",
+     "type": "Text"
+    },
+    "sfy24__ProductionOrderService__c": {
+     "label": "Production Order Service",
+     "type": "Text"
+    },
+    "sfy24__SerialNumberHierarchyHooksService__c": {
+     "label": "Serial Number Hierarchy Hooks Service",
+     "type": "Text"
+    },
+    "sfy24__TaskClaimStrategyService__c": {
+     "label": "Task Claim Strategy Service",
+     "type": "Text"
+    },
+    "sfy24__TaskGenerateStrategyService__c": {
+     "label": "Task Generate Strategy Service",
+     "type": "Text"
+    },
+    "sfy24__WorkDistributionChartService__c": {
+     "label": "Work Distribution Chart Service",
+     "type": "Text"
+    }
+   },
+   "kind": "Custom Metadata Type",
+   "label": "24Flow Service"
+  },
+  "sfy24__X24Log__c": {
+   "children": [],
+   "fields": {
+    "sfy24__AppContext__c": {
+     "label": "App/ Context",
+     "type": "Text"
+    },
+    "sfy24__AsyncJobId__c": {
+     "label": "Async Job Id",
+     "type": "Text"
+    },
+    "sfy24__Level__c": {
+     "label": "Level",
+     "picklist": [
+      "DEBUG",
+      "INFO",
+      "WARNING",
+      "ERROR",
+      "CRITICAL"
+     ],
+     "required": true,
+     "type": "Picklist"
+    },
+    "sfy24__Message__c": {
+     "label": "Message",
+     "type": "Text"
+    },
+    "sfy24__Phase__c": {
+     "label": "Phase",
+     "type": "Text"
+    },
+    "sfy24__Reference__c": {
+     "label": "Reference",
+     "type": "Text"
+    },
+    "sfy24__RelatedId__c": {
+     "label": "Related Id",
+     "type": "Text"
+    },
+    "sfy24__Severity__c": {
+     "label": "Severity",
+     "picklist": [
+      "Information",
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__StackTrace__c": {
+     "label": "Stack Trace",
+     "type": "LongTextArea"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "24Logs"
+  }
+ }
+}

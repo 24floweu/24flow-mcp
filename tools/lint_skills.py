@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Lint hand-written plugin Markdown against the generated schema.
 
-Scans ai/plugins/**/*.md for namespaced Salesforce tokens (sfy24__X__c / __r / __mdt / __e)
-and validates them against ai/tools/out/*/schema.json (run generate_schema.py first):
-  - every token must be a known object, field or relationship name
+Scans plugins/**/*.md for namespaced Salesforce tokens (sfy24__X__c / __r / __mdt / __e)
+and validates them against tools/out/*/schema.json:
+  - every token must be a known object, field or relationship name (or a legacyTokens entry
+    in schema-config.json: objects that only exist in older package versions)
   - every `<Object>.<Field>` pair must exist on that object
   - mentions of TimeSheet__c / TimeSheetEntry__c (not part of the product) and of the
     former vendor name are flagged
 
-Usage: python3 ai/tools/lint_skills.py [--json]
+Usage: python3 tools/lint_skills.py [--json]
 Exit 1 if any violation is found, 2 if the generated schema is missing.
 """
 import argparse
@@ -17,9 +18,9 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-OUT = ROOT / "ai" / "tools" / "out"
-PLUGINS = ROOT / "ai" / "plugins"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "tools" / "out"
+PLUGINS = ROOT / "plugins"
 
 TOKEN = r"sfy24__[A-Za-z0-9_]+?__(?:c|r|mdt|e)"
 TOKEN_RE = re.compile(r"(?<![A-Za-z0-9_])" + TOKEN + r"(?![A-Za-z0-9_])")
@@ -33,7 +34,7 @@ def load_schema():
     all_names = set()
     files = sorted(OUT.glob("*/schema.json"))
     if not files:
-        print("ERROR: no generated schema under %s; run ai/tools/generate_schema.py first" % OUT, file=sys.stderr)
+        print("ERROR: no generated schema under %s; run tools/generate_schema.py first" % OUT, file=sys.stderr)
         sys.exit(2)
     for f in files:
         data = json.loads(f.read_text(encoding="utf-8"))
@@ -52,6 +53,17 @@ def load_schema():
                 if c.get("relationship"):
                     objects[api].add(c["relationship"])
                     all_names.add(c["relationship"])
+    # Legacy objects/fields (older package versions only), declared in schema-config.json.
+    cfg = ROOT / "tools" / "schema-config.json"
+    if cfg.is_file():
+        legacy = json.loads(cfg.read_text(encoding="utf-8")).get("legacyTokens", {})
+        for api, fields in legacy.items():
+            if api.startswith("_"):
+                continue
+            names = objects.setdefault(api, set())
+            all_names.add(api)
+            names.update(fields)
+            all_names.update(fields)
     return objects, all_names
 
 

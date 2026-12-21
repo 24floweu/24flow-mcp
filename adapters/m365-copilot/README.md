@@ -1,7 +1,7 @@
 # Microsoft 365 Copilot / Copilot Studio adapter
 
 No file-based config: the Salesforce MCP server is registered in the Copilot Studio UI (manual OAuth 2.0).
-Steps and values: `ai/docs/salesforce-mcp-setup.md`, section "Microsoft 365 Copilot / Copilot Studio".
+Steps and values: `docs/salesforce-mcp-setup.md`, section "Microsoft 365 Copilot / Copilot Studio".
 
 Values (production; sandbox in the runbook):
 

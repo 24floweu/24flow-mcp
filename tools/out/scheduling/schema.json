@@ -1,0 +1,1889 @@
+{
+ "app": "scheduling",
+ "generatedFrom": {
+  "schedule4mto": {
+   "commit": "3e3f750",
+   "ref": "HEAD"
+  }
+ },
+ "namespace": "sfy24",
+ "objects": {
+  "sfy24__DataSource__c": {
+   "children": [],
+   "fields": {
+    "sfy24__SchedMtoSettingBatch__c": {
+     "label": "SchedMto Setting For Batch",
+     "type": "Text"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "DataSource__c"
+  },
+  "sfy24__EmployeePlanning__c": {
+   "children": [],
+   "fields": {
+    "sfy24__MainType__c": {
+     "label": "Main Type",
+     "picklist": [
+      "Available",
+      "Unavailable"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Team_Equipment__c": {
+     "childRelationshipName": "sfy24__Employee_Planning__r",
+     "label": "Team Equipment",
+     "referenceTo": "sfy24__TeamEquipment__c",
+     "relationshipName": "sfy24__Team_Equipment__r",
+     "type": "Lookup"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "EmployeePlanning__c"
+  },
+  "sfy24__Employee__c": {
+   "children": [
+    {
+     "field": "sfy24__Manager__c",
+     "object": "sfy24__Employee__c",
+     "relationship": "sfy24__Employees__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Employee__c",
+     "object": "sfy24__Employee_Skill_Assignment__c",
+     "relationship": "sfy24__Employee_Skill_Assignments__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Employee__c",
+     "object": "sfy24__Employee_Training__c",
+     "relationship": "sfy24__Employee_Trainings__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Employee__c",
+     "object": "sfy24__EmployeePlanning__c",
+     "relationship": "sfy24__EmployeePlanning__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Employee__c",
+     "object": "sfy24__EmployeeTeam__c",
+     "relationship": "sfy24__EmployeesTeams__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Employee__c",
+     "object": "sfy24__Operation_Employee__c",
+     "relationship": "sfy24__Operation_Employees__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Employee__c",
+     "object": "sfy24__Operation_Output_Trace__c",
+     "relationship": "sfy24__Operation_Output_Traces__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Employee__c",
+     "object": "sfy24__OperationInputTrace__c",
+     "relationship": "sfy24__OperationInputTraces__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Employee__c",
+     "object": "sfy24__PlanningAllocationOperationEmployee__c",
+     "relationship": "sfy24__Planning_Allocations_Operation_Employee__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Project_Manager__c",
+     "object": "sfy24__ProductionOrder__c",
+     "relationship": "sfy24__ProductionOrders__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Team_Lead__c",
+     "object": "sfy24__Team__c",
+     "relationship": "sfy24__Teams__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Employee__c",
+     "object": "sfy24__Time_Entry__c",
+     "relationship": "sfy24__Time_Entries__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__WorkscheduleFridayMin__c": {
+     "label": "Workschedule Friday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleMondayMin__c": {
+     "label": "Workschedule Monday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleSaturdayMin__c": {
+     "label": "Workschedule Saturday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleSundayMin__c": {
+     "label": "Workschedule Sunday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleThursdayMin__c": {
+     "label": "Workschedule Thursday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleTuesdayMin__c": {
+     "label": "Workschedule Tuesday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleWednesdayMin__c": {
+     "label": "Workschedule Wednesday (min.)",
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Employee__c"
+  },
+  "sfy24__EquipmentPlanning__c": {
+   "children": [],
+   "fields": {
+    "sfy24__ActualEnd__c": {
+     "label": "Actual End",
+     "type": "DateTime"
+    },
+    "sfy24__ActualStart__c": {
+     "label": "Actual Start",
+     "type": "DateTime"
+    },
+    "sfy24__Date__c": {
+     "label": "Date",
+     "type": "Date"
+    },
+    "sfy24__DurationMinutes__c": {
+     "label": "Duration Minutes",
+     "type": "Number"
+    },
+    "sfy24__Equipment__c": {
+     "childRelationshipName": "sfy24__Equipment_Planning__r",
+     "label": "Equipment",
+     "referenceTo": "sfy24__Equipment__c",
+     "relationshipName": "sfy24__Equipment__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__MainType__c": {
+     "label": "Main Type",
+     "picklist": [
+      "Available",
+      "Unavailable"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__PlannedEnd__c": {
+     "label": "Planned End",
+     "type": "DateTime"
+    },
+    "sfy24__PlannedStart__c": {
+     "label": "Planned Start",
+     "type": "DateTime"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "Failure",
+      "Maintenance",
+      "Power Outage",
+      "System Issues"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Equipment Planning"
+  },
+  "sfy24__Equipment__c": {
+   "children": [
+    {
+     "field": "sfy24__Equipment__c",
+     "object": "sfy24__ClassificationRecordValues__c",
+     "relationship": "sfy24__ClassificationRecordValues__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Equipment__c",
+     "object": "sfy24__Equipment_Assignment__c",
+     "relationship": "sfy24__Asset_Assignments__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Equipment__c",
+     "object": "sfy24__EquipmentPlanning__c",
+     "relationship": "sfy24__Equipment_Planning__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Equipment__c",
+     "object": "sfy24__Incident__c",
+     "relationship": "sfy24__Incidents__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__SchedMtoEquipment__c",
+     "object": "sfy24__Operation__c",
+     "relationship": "sfy24__SchedMtoOperations__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Equipment__c",
+     "object": "sfy24__OverallEquipmentEfficiency__c",
+     "relationship": "sfy24__OEE_Overall_Equipment_Effectiveness__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Equipment__c",
+     "object": "sfy24__PlanningAllocationOperation__c",
+     "relationship": "sfy24__PlanningAllocationsOperationEquipment__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Equipment__c",
+     "object": "sfy24__SchedMtoEquipmentCapacity__c",
+     "relationship": "sfy24__Equipment_Capacities__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Equipment__c",
+     "object": "sfy24__TeamEquipment__c",
+     "relationship": "sfy24__TeamEquipments__r",
+     "type": "MasterDetail"
+    }
+   ],
+   "fields": {
+    "sfy24__CapacityRenewableDaily__c": {
+     "label": "Capacity Renewable Daily (min.)",
+     "type": "Number"
+    },
+    "sfy24__GroupOpCapacityThreshold__c": {
+     "label": "Group Op. Capacity Threshold",
+     "type": "Percent"
+    },
+    "sfy24__Schedule_Leading__c": {
+     "label": "Schedule Leading",
+     "picklist": [
+      "Employee",
+      "Equipment"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__SchedulingCapacityThreshold__c": {
+     "label": "Scheduling Capacity Threshold",
+     "type": "Percent"
+    },
+    "sfy24__WorkscheduleFridayMin__c": {
+     "label": "Workschedule Friday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleMondayMin__c": {
+     "label": "Workschedule Monday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleSaturdayMin__c": {
+     "label": "Workschedule Saturday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleSundayMin__c": {
+     "label": "Workschedule Sunday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleThursdayMin__c": {
+     "label": "Workschedule Thursday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleTuesdayMin__c": {
+     "label": "Workschedule Tuesday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleWednesdayMin__c": {
+     "label": "Workschedule Wednesday (min.)",
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Equipment__c"
+  },
+  "sfy24__Flow24Sched4MtoSetting__mdt": {
+   "children": [],
+   "description": "General settings for scheduling for Make-To-Order.",
+   "fields": {
+    "sfy24__BatchCapacityEquiWeeklyAfterDaily__c": {
+     "label": "Capacity Equi Weekly After Daily",
+     "type": "Checkbox"
+    },
+    "sfy24__BatchCapacityTeamWeeklyAfterDaily__c": {
+     "label": "Capacity Team Weekly After Daily",
+     "type": "Checkbox"
+    },
+    "sfy24__BatchEquipmentCapacityEndRelative__c": {
+     "label": "Batch Equipment Capacity End Relative",
+     "type": "Number"
+    },
+    "sfy24__BatchEquipmentCapacityStartRelative__c": {
+     "label": "Batch Equipment Capacity Start Relative",
+     "type": "Number"
+    },
+    "sfy24__BatchEquipmentRequiredCapacity__c": {
+     "label": "Batch Equi. Req. Capacity Field (min.)",
+     "type": "Text"
+    },
+    "sfy24__BatchSizeEquipmentDailyCapacity__c": {
+     "label": "Batch Size Equipment Daily Capacity",
+     "type": "Number"
+    },
+    "sfy24__BatchSizeEquipmentWeeklyCapacity__c": {
+     "label": "Batch Size Equipment Weekly Capacity",
+     "type": "Number"
+    },
+    "sfy24__BatchSizeScheduleProductionOrders__c": {
+     "label": "Batch Size Schedule Production Orders",
+     "type": "Number"
+    },
+    "sfy24__BatchSizeTeamDailyCapacity__c": {
+     "label": "Batch Size Team Daily Capacity",
+     "type": "Number"
+    },
+    "sfy24__BatchSizeTeamWeeklyCapacity__c": {
+     "label": "Batch Size Team Weekly Capacity",
+     "type": "Number"
+    },
+    "sfy24__BatchTeamCapacityEndRelative__c": {
+     "label": "Batch Team Capacity End Relative",
+     "type": "Number"
+    },
+    "sfy24__BatchTeamCapacityStartRelative__c": {
+     "label": "Batch Team Capacity Start Relative",
+     "type": "Number"
+    },
+    "sfy24__CapacityEquiSubtractUnavailableTime__c": {
+     "label": "Capacity Equi Subtract Unavailable Time",
+     "type": "Checkbox"
+    },
+    "sfy24__CapacityEquipmentPublish24Planner__c": {
+     "label": "Capacity Equipment Publish 24Planner Eve",
+     "type": "Checkbox"
+    },
+    "sfy24__CapacityEquipmentTeamEmployee__c": {
+     "label": "Team Equipment on Employee Planning",
+     "type": "Text"
+    },
+    "sfy24__CapacityReferenceEndField__c": {
+     "label": "Capacity Reference End Field",
+     "type": "Text"
+    },
+    "sfy24__CapacityReferenceStartField__c": {
+     "label": "Capacity Reference Start Field",
+     "type": "Text"
+    },
+    "sfy24__CapacityTeamPublish24Planner__c": {
+     "label": "Capacity Team Publish 24Planner Eve",
+     "type": "Checkbox"
+    },
+    "sfy24__CapacityTeamRunEquiDailyAfter__c": {
+     "label": "Capacity Team run Equi Daily After",
+     "type": "Checkbox"
+    },
+    "sfy24__Capacity_Equipment__c": {
+     "label": "Equipment Field on operation",
+     "type": "Text"
+    },
+    "sfy24__Capacity_Primary_Team__c": {
+     "label": "Capacity Primary Team",
+     "type": "Text"
+    },
+    "sfy24__Capacity_Secondary_Team__c": {
+     "label": "Capacity Secondary Team",
+     "type": "Text"
+    },
+    "sfy24__Capacity_Subtract_Unavailable_Time__c": {
+     "label": "Capacity Team Subtract Unavailable Time",
+     "type": "Checkbox"
+    },
+    "sfy24__Capacity_Tertiary_Team__c": {
+     "label": "Capacity Tertiary Team",
+     "type": "Text"
+    },
+    "sfy24__DynamicTouchTimeCalculatorClass__c": {
+     "label": "Dynamic Touch Time Calculator Class",
+     "type": "Text"
+    },
+    "sfy24__DynamicTouchTimeEnable__c": {
+     "label": "Enable Dynamic Touch Time",
+     "type": "Checkbox"
+    },
+    "sfy24__EquipmentDailyCapacityExternalIdMask__c": {
+     "label": "Equipment Daily Capacity Ext. Id Mask",
+     "type": "Text"
+    },
+    "sfy24__FilterOperationFieldLt__c": {
+     "label": "Filter Operation Field",
+     "type": "LongTextArea"
+    },
+    "sfy24__GroupOperationCapacityTreshold__c": {
+     "label": "Group Op. Capacity Threshold",
+     "type": "Percent"
+    },
+    "sfy24__GroupOperationDynamicDuration__c": {
+     "label": "Group Op. Dynamic Duration",
+     "type": "LongTextArea"
+    },
+    "sfy24__GroupOperationEquipment_Assignment__c": {
+     "label": "Group Operation Equipment Assignment",
+     "type": "Text"
+    },
+    "sfy24__GroupOperationFilterFieldLt__c": {
+     "label": "Group Op. Filter Field",
+     "type": "LongTextArea"
+    },
+    "sfy24__GroupOperationFirstFieldDirection__c": {
+     "label": "Group Op. First Field Direction",
+     "picklist": [
+      "ASC",
+      "DESC"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__GroupOperationFirstField__c": {
+     "label": "Group Op. First Field",
+     "type": "Text"
+    },
+    "sfy24__GroupOperationFixedHorizon__c": {
+     "label": "Group Op. Fixed Horizon",
+     "type": "Number"
+    },
+    "sfy24__GroupOperationFourthFieldDirection__c": {
+     "label": "Group Operation Fourth Field Direction",
+     "picklist": [
+      "ASC",
+      "DESC"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__GroupOperationFourthField__c": {
+     "label": "Group Operation Fourth Field",
+     "type": "Text"
+    },
+    "sfy24__GroupOperationFreezeHorizon__c": {
+     "label": "Group Op. Freeze Horizon",
+     "type": "Number"
+    },
+    "sfy24__GroupOperationHorizonUnit__c": {
+     "label": "Group Op. Horizon Unit",
+     "picklist": [
+      "Days",
+      "Hours"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__GroupOperationLockedWhenPlannedField__c": {
+     "label": "Group Op. Locked When Planned Field",
+     "type": "Text"
+    },
+    "sfy24__GroupOperationOnlyLastOperation__c": {
+     "label": "Group Op. Last Operation per Prod.Ord.",
+     "type": "Checkbox"
+    },
+    "sfy24__GroupOperationPossibleEquipments__c": {
+     "label": "Group Op. Possible Equipments",
+     "type": "Text"
+    },
+    "sfy24__GroupOperationProdOrdDateDaysInFuture__c": {
+     "label": "Production Order Date Days In Future",
+     "type": "Number"
+    },
+    "sfy24__GroupOperationProdOrdDateDaysInPast__c": {
+     "label": "Production Order Date Days In Past",
+     "type": "Number"
+    },
+    "sfy24__GroupOperationProdOrdDateField__c": {
+     "label": "Production Order Date Field",
+     "type": "Text"
+    },
+    "sfy24__GroupOperationPublish24Planner__c": {
+     "label": "Group Op. Publ. 24Planner Event",
+     "type": "Checkbox"
+    },
+    "sfy24__GroupOperationPublishCompletedEvent__c": {
+     "label": "Group Op. Publ. Completed Event",
+     "type": "Checkbox"
+    },
+    "sfy24__GroupOperationRunEquipmentCapacity__c": {
+     "label": "Group Op. Run Equipment Capacity",
+     "type": "Checkbox"
+    },
+    "sfy24__GroupOperationRunSizeMin__c": {
+     "label": "Group Op. Run Size (minutes)",
+     "type": "Number"
+    },
+    "sfy24__GroupOperationRunTeamCapacity__c": {
+     "label": "Group Op. Run Team Capacity",
+     "type": "Checkbox"
+    },
+    "sfy24__GroupOperationSecondFieldDirection__c": {
+     "label": "Group Op. Second Field Direction",
+     "picklist": [
+      "ASC",
+      "DESC"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__GroupOperationSecondField__c": {
+     "label": "Group Op. Second Field",
+     "type": "Text"
+    },
+    "sfy24__GroupOperationSelectionHorizon__c": {
+     "label": "Group Op. Free Horizon",
+     "type": "Number"
+    },
+    "sfy24__GroupOperationSlotScheduling__c": {
+     "label": "Group Op. Slot-Scheduling",
+     "type": "Checkbox"
+    },
+    "sfy24__GroupOperationThirdFieldDirection__c": {
+     "label": "Group Op. Third Field Direction",
+     "picklist": [
+      "ASC",
+      "DESC"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__GroupOperationThirdField__c": {
+     "label": "Group Op. Third Field",
+     "type": "Text"
+    },
+    "sfy24__OperationGroupingOffset__c": {
+     "label": "Operation Grouping Offset (min.)",
+     "type": "Number"
+    },
+    "sfy24__OperationQuantityRequiredField__c": {
+     "label": "Operation Quantity Required Field",
+     "type": "Text"
+    },
+    "sfy24__OperationRunCalcRequiredQnty__c": {
+     "label": "Operation Run Calculate Required Qnty",
+     "type": "Checkbox"
+    },
+    "sfy24__QtyBasedSchedEnableDynamicTotalQty__c": {
+     "label": "Enable Dynamic Total Qty",
+     "type": "Checkbox"
+    },
+    "sfy24__QtyBasedSchedQtyCalculatorClass__c": {
+     "label": "Quantity Calculator Class",
+     "type": "Text"
+    },
+    "sfy24__QtyBasedSchedQtyToScheduleField__c": {
+     "label": "DEPRECATED Quantity To Schedule Field",
+     "type": "Text"
+    },
+    "sfy24__SchedMtoFrozenForPoSchedulingField__c": {
+     "label": "Schedule Frozen For PO Scheduling Field",
+     "type": "Text"
+    },
+    "sfy24__ScheduleBeginOfDayBackward__c": {
+     "label": "To Begin Day Backward (each operation)",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduleBeginOfDayForward__c": {
+     "label": "To Begin Day Forward (each operation)",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduleFromOperationLock__c": {
+     "label": "Schedule From Operation Lock",
+     "type": "Text"
+    },
+    "sfy24__ScheduleNoRecalcFromOperation__c": {
+     "label": "OBSOLETE No Re-calc. From Operation",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduleNonTouchTimeFieldMin__c": {
+     "label": "Operation - NonTouch Time Field(min.)",
+     "type": "Text"
+    },
+    "sfy24__ScheduleOffsetDurationType__c": {
+     "label": "DEPRECATED - Schedule Offset Dur. Type",
+     "picklist": [
+      "Days",
+      "Hours",
+      "Minutes"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__ScheduleOffset__c": {
+     "label": "Schedule Offset (min.)",
+     "type": "Number"
+    },
+    "sfy24__ScheduleOperationRunSizeMin__c": {
+     "label": "Schedule Op. Run Size (minutes)",
+     "type": "Number"
+    },
+    "sfy24__ScheduleProdOrdNonTouchTimeFieldMin__c": {
+     "label": "Prod. Ord. - NonTouch Time Field (min.)",
+     "type": "Text"
+    },
+    "sfy24__SchedulePublish24Planner__c": {
+     "label": "Schedule - Publ. 24Planner Event",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduleRebounceFirePlatformEvent__c": {
+     "label": "Schedule Rebounce Platform Event",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduleRebounce__c": {
+     "label": "Schedule Rebounce",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduleRunEquipmentCapacity__c": {
+     "label": "Schedule - Run Equipment Capacity",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduleRunTeamCapacityN__c": {
+     "label": "Schedule - Run Team Capacity",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduleRunTeamCapacity__c": {
+     "label": "OBSOLETE Schedule - Run Team Capacity",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduleSequenceLogic__c": {
+     "label": "Schedule Sequence Logic",
+     "picklist": [
+      "Sequence",
+      "Sequence Grouping",
+      "Dependency Grouping",
+      "Predecessor Lookup"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__ScheduleSlotScheduling__c": {
+     "label": "Schedule Slot-Scheduling",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduleTouchTimeFieldMin__c": {
+     "label": "Operation - Touch Time Field (min.)",
+     "type": "Text"
+    },
+    "sfy24__SchedulingCapacityTreshold__c": {
+     "label": "Scheduling Capacity Threshold",
+     "type": "Percent"
+    },
+    "sfy24__SchedulingMode__c": {
+     "label": "Scheduling Mode",
+     "picklist": [
+      "Time Based",
+      "Quantity Based"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__TeamDailyCapacityExternalIdMask__c": {
+     "label": "Team Daily Capacity Ext. Id Mask",
+     "type": "Text"
+    },
+    "sfy24__WorkdayEndHours__c": {
+     "label": "End Hours",
+     "type": "Number"
+    },
+    "sfy24__WorkdayEndMinutes__c": {
+     "label": "End Minutes",
+     "type": "Number"
+    },
+    "sfy24__WorkdayFriday__c": {
+     "label": "Friday",
+     "type": "Checkbox"
+    },
+    "sfy24__WorkdayMonday__c": {
+     "label": "Monday",
+     "type": "Checkbox"
+    },
+    "sfy24__WorkdayPauseEndHours__c": {
+     "label": "Pause End Hours",
+     "type": "Number"
+    },
+    "sfy24__WorkdayPauseEndMinutes__c": {
+     "label": "Pause End Minutes",
+     "type": "Number"
+    },
+    "sfy24__WorkdayPauseStartHours__c": {
+     "label": "Pause Start Hours",
+     "type": "Number"
+    },
+    "sfy24__WorkdayPauseStartMinutes__c": {
+     "label": "Pause Start Minutes",
+     "type": "Number"
+    },
+    "sfy24__WorkdaySaturday__c": {
+     "label": "Saturday",
+     "type": "Checkbox"
+    },
+    "sfy24__WorkdayStartHours__c": {
+     "label": "Start Hours",
+     "type": "Number"
+    },
+    "sfy24__WorkdayStartMinutes__c": {
+     "label": "Start Minutes",
+     "type": "Number"
+    },
+    "sfy24__WorkdaySunday__c": {
+     "label": "Sunday",
+     "type": "Checkbox"
+    },
+    "sfy24__WorkdayThursday__c": {
+     "label": "Thursday",
+     "type": "Checkbox"
+    },
+    "sfy24__WorkdayTuesday__c": {
+     "label": "Tuesday",
+     "type": "Checkbox"
+    },
+    "sfy24__WorkdayWednesday__c": {
+     "label": "Wednesday",
+     "type": "Checkbox"
+    },
+    "sfy24__Workhours_Base_Timezone_Id__c": {
+     "label": "Workhours Base Timezone Id",
+     "type": "Text"
+    }
+   },
+   "kind": "Custom Metadata Type",
+   "label": "24Flow - Schedule4MTO - Setting"
+  },
+  "sfy24__OperationGroupingCompleted__e": {
+   "children": [],
+   "description": "This platform event is fired when operation grouping logic is finished.",
+   "fields": {
+    "sfy24__OperationIds__c": {
+     "label": "Operation Ids",
+     "type": "LongTextArea"
+    },
+    "sfy24__TriggerContext__c": {
+     "label": "Trigger Context",
+     "type": "Text"
+    }
+   },
+   "kind": "Platform Event",
+   "label": "Operation Grouping Completed"
+  },
+  "sfy24__OperationRun__c": {
+   "children": [
+    {
+     "field": "sfy24__OperationRun__c",
+     "object": "sfy24__SchedMtoOperationCapa__c",
+     "relationship": "sfy24__OperationCapacityCalculations__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__SchedMtoOperationEquipmentName__c": {
+     "formulaReturns": "Text",
+     "label": "Operation Equipment Name",
+     "type": "Formula"
+    },
+    "sfy24__SchedMtoQuantityCompleted__c": {
+     "label": "Quantity Completed",
+     "type": "Number"
+    },
+    "sfy24__SchedMtoQuantityRequiredCumulative__c": {
+     "label": "Quantity Required Cumulative",
+     "type": "Number"
+    },
+    "sfy24__SchedMtoQuantityRequired__c": {
+     "label": "Quantity Required",
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "OperationRun__c"
+  },
+  "sfy24__Operation__c": {
+   "children": [
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__Batch__c",
+     "relationship": "sfy24__Batches__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__Equipment_Assignment__c",
+     "relationship": "sfy24__EquipmentAssignments__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__Incident__c",
+     "relationship": "sfy24__OperationIncidents__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Predecessor__c",
+     "object": "sfy24__Operation__c",
+     "relationship": "sfy24__Predecessor_Operations__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__Operation_Employee__c",
+     "relationship": "sfy24__Operation_Employees__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__Operation_Output_Trace__c",
+     "relationship": "sfy24__Operation_Output_Traces__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__Operation_Product__c",
+     "relationship": "sfy24__Operation_Products__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__FromOperation__c",
+     "object": "sfy24__OperationDependency__c",
+     "relationship": "sfy24__FromOperation_Dependencies__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ToOperation__c",
+     "object": "sfy24__OperationDependency__c",
+     "relationship": "sfy24__ToOperation_Dependencies__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__OperationInputTrace__c",
+     "relationship": "sfy24__OperationInputTraces__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__OperationRun__c",
+     "relationship": "sfy24__OperationRuns__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__OperationScrap__c",
+     "relationship": "sfy24__OperationScraps__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__OperationSkill__c",
+     "relationship": "sfy24__OperationSkills__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__PlanningAllocationOperation__c",
+     "relationship": "sfy24__PlanningAllocationsOperation__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__PlanningAllocationOperationEmployee__c",
+     "relationship": "sfy24__PlanningAllocationsOperationEmployee__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__PlanningAllocationOperationRun__c",
+     "relationship": "sfy24__PlanningAllocationOperationRuns__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Schedule_From_Operation__c",
+     "object": "sfy24__ProductionOrder__c",
+     "relationship": "sfy24__Production_Orders__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__SchedMtoOperationCapa__c",
+     "relationship": "sfy24__OperationCapacityCalculations__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__SerialNumberAssignment__c",
+     "relationship": "sfy24__SerialNumberAssignments__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__Time_Entry__c",
+     "relationship": "sfy24__Time_Entries__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Operation__c",
+     "object": "sfy24__WmsProductMovement__c",
+     "relationship": "sfy24__Product_Movements__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__SchedMtoDynamicDurationObjectName__c": {
+     "label": "Dynamic Duration Object Name",
+     "type": "Text"
+    },
+    "sfy24__SchedMtoDynamicDurationRecordId__c": {
+     "label": "Dynamic Duration Record Id",
+     "type": "Text"
+    },
+    "sfy24__SchedMtoEquipment__c": {
+     "childRelationshipName": "sfy24__SchedMtoOperations__r",
+     "label": "Equipment",
+     "referenceTo": "sfy24__Equipment__c",
+     "relationshipName": "sfy24__SchedMtoEquipment__r",
+     "type": "Lookup"
+    },
+    "sfy24__SchedMtoFrozenForPoScheduling__c": {
+     "label": "Frozen for Production Order Scheduling",
+     "type": "Checkbox"
+    },
+    "sfy24__SchedMtoPossibleEquipments__c": {
+     "label": "Possible Equipments",
+     "type": "Text"
+    },
+    "sfy24__SchedMtoQuantityToSchedule__c": {
+     "formulaReturns": "Number",
+     "label": "Quantity To Schedule",
+     "type": "Formula"
+    },
+    "sfy24__Schedule_Error_Message__c": {
+     "label": "Schedule Error Message",
+     "type": "LongTextArea"
+    },
+    "sfy24__ScheduledFromOperationGrouping__c": {
+     "label": "Scheduled From Operation Grouping",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduledFromProductionOrder__c": {
+     "label": "Scheduled From Production Order",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduledRebounce__c": {
+     "label": "Rebounced",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Operation__c"
+  },
+  "sfy24__PlanningAllocationOperation__c": {
+   "children": [
+    {
+     "field": "sfy24__PlanningAllocationOperation__c",
+     "object": "sfy24__PlanningAllocationOperationRun__c",
+     "relationship": "sfy24__PlanningAllocationOperationRuns__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__ScheduledFromOperationGrouping__c": {
+     "label": "Scheduled From Operation Grouping",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduledFromProductionOrder__c": {
+     "label": "Scheduled From Production Order",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "PlanningAllocationOperation__c"
+  },
+  "sfy24__ProductionOrder__c": {
+   "children": [
+    {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__Batch__c",
+     "relationship": "sfy24__Batches__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__ClassificationRecordValues__c",
+     "relationship": "sfy24__ClassificationRecordValues__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Production_Order__c",
+     "object": "sfy24__Equipment_Assignment__c",
+     "relationship": "sfy24__Equipment_Assignments__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__Incident__c",
+     "relationship": "sfy24__Incidents__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Production_Order__c",
+     "object": "sfy24__Operation__c",
+     "relationship": "sfy24__Operations__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Production_Order__c",
+     "object": "sfy24__Operation_Output_Trace__c",
+     "relationship": "sfy24__Operation_Output_Traces__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Production_Order__c",
+     "object": "sfy24__Operation_Product__c",
+     "relationship": "sfy24__Operation_Products__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__Operation_Routing__c",
+     "relationship": "sfy24__Operation_Routing__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__OperationDependency__c",
+     "relationship": "sfy24__OperationDependencies__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__OperationInputTrace__c",
+     "relationship": "sfy24__OperationInputTraces__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__OperationRoutingDependency__c",
+     "relationship": "sfy24__OperationRoutingDependencies__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Production_Order__c",
+     "object": "sfy24__OperationScrap__c",
+     "relationship": "sfy24__Operation_Scraps__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__PlanningAllocationProductionOrder__c",
+     "relationship": "sfy24__PlanningAllocationsProduction_Order__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Parent_ProductionOrder__c",
+     "object": "sfy24__ProductionOrder__c",
+     "relationship": "sfy24__ProductionOrders__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Predecessor__c",
+     "object": "sfy24__ProductionOrder__c",
+     "relationship": "sfy24__ProductionOrderPredecessor__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__ProductionOrderGenerationRun__c",
+     "relationship": "sfy24__ProductionOrderGenerationRuns__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__SerialNumberAssignment__c",
+     "relationship": "sfy24__SerialNumberAssignments__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ProductionOrder__c",
+     "object": "sfy24__Time_Entry__c",
+     "relationship": "sfy24__Time_Entries__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Production_Order__c",
+     "object": "sfy24__WmsProductMovement__c",
+     "relationship": "sfy24__Product_Movements__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__DeliveryDateEur__c": {
+     "formulaReturns": "Text",
+     "label": "DeliveryDateEur",
+     "type": "Formula"
+    },
+    "sfy24__NonTouchTimeDurationType__c": {
+     "globalValueSet": "Duration_Type",
+     "label": "Non-Touch Time Duration Type",
+     "picklist": [
+      "Months",
+      "Days",
+      "Hours",
+      "Minutes",
+      "Seconds",
+      "Hours/Item",
+      "Minutes/Item",
+      "Seconds/Item",
+      "Items/Hour",
+      "Items/Minute",
+      "Items/Second"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__NonTouchTimeQRM__c": {
+     "label": "Non-Touch Time",
+     "type": "Number"
+    },
+    "sfy24__NonTouchTimeQrmMinutes__c": {
+     "formulaReturns": "Number",
+     "label": "Non-Touch Time Minutes",
+     "type": "Formula"
+    },
+    "sfy24__Planning24_Color_Text__c": {
+     "formulaReturns": "Text",
+     "label": "24Planning Color Text",
+     "type": "Formula"
+    },
+    "sfy24__Planning24_Color__c": {
+     "formulaReturns": "Text",
+     "label": "24Planning Color",
+     "type": "Formula"
+    },
+    "sfy24__Planning24_Name__c": {
+     "formulaReturns": "Text",
+     "label": "24Planning Name",
+     "type": "Formula"
+    },
+    "sfy24__ScheduleFromOperationLock__c": {
+     "label": "Schedule From Operation Lock",
+     "type": "Checkbox"
+    },
+    "sfy24__Schedule_Error_Message__c": {
+     "label": "Schedule Error Message",
+     "type": "LongTextArea"
+    },
+    "sfy24__Schedule_From_Operation__c": {
+     "childRelationshipName": "sfy24__Production_Orders__r",
+     "label": "Schedule From Operation",
+     "referenceTo": "sfy24__Operation__c",
+     "relationshipName": "sfy24__Schedule_From_Operation__r",
+     "type": "Lookup"
+    },
+    "sfy24__Schedule_Planning_Version__c": {
+     "label": "Schedule Planning Version",
+     "type": "Text"
+    },
+    "sfy24__Schedule_Setting__c": {
+     "label": "Schedule Setting",
+     "type": "Text"
+    },
+    "sfy24__Schedule_Simulation_Order__c": {
+     "label": "Schedule Simulation Order",
+     "type": "Checkbox"
+    },
+    "sfy24__Schedule_Start_Field__c": {
+     "label": "Schedule Reference Date",
+     "picklist": [
+      "sfy24__Delivery_Date__c",
+      "sfy24__Planned_End__c",
+      "sfy24__Planned_End_DateTime__c",
+      "sfy24__Planned_Start__c",
+      "sfy24__Planned_Start_DateTime__c"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Schedule_Type__c": {
+     "label": "Schedule Type",
+     "picklist": [
+      "Backward",
+      "Forward",
+      "Backward/Forward",
+      "Backward/Forward Operation History",
+      "Forward Single Level",
+      "Backward Single Level",
+      "Backward/Forward Single Level"
+     ],
+     "picklistLabels": {
+      "Backward": "Backward (across hierarchy)",
+      "Backward Single Level": "Backward (this order only)",
+      "Backward/Forward": "Backward/Forward (across hierarchy)",
+      "Backward/Forward Single Level": "Backward/Forward (this order only)",
+      "Forward": "Forward (across hierarchy)",
+      "Forward Single Level": "Forward (this order only)"
+     },
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__Schedule__c": {
+     "label": "Schedule",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduledFromProductionOrder__c": {
+     "label": "Scheduled From Production Order",
+     "type": "Checkbox"
+    },
+    "sfy24__ScheduledRebounce__c": {
+     "label": "Rebounced",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "ProductionOrder__c"
+  },
+  "sfy24__SchedMtoEquipmentCapacity__c": {
+   "children": [
+    {
+     "field": "sfy24__ParentEquipmentCapacity__c",
+     "object": "sfy24__SchedMtoEquipmentCapacity__c",
+     "relationship": "sfy24__ChildEquipmentCapacities__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Equipment_Capacity__c",
+     "object": "sfy24__SchedMtoOperationCapa__c",
+     "relationship": "sfy24__OperationCapacityCalculations__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__Available_Capacity__c": {
+     "label": "Available Capacity",
+     "type": "Number"
+    },
+    "sfy24__Capacity_Simulation__c": {
+     "formulaReturns": "Percent",
+     "label": "Capacity Simulation",
+     "type": "Formula"
+    },
+    "sfy24__Capacity__c": {
+     "formulaReturns": "Percent",
+     "label": "Capacity %",
+     "type": "Formula"
+    },
+    "sfy24__Date_End_Week__c": {
+     "formulaReturns": "Date",
+     "label": "Date End Week",
+     "type": "Formula"
+    },
+    "sfy24__Date__c": {
+     "label": "Date",
+     "type": "Date"
+    },
+    "sfy24__Equipment__c": {
+     "childRelationshipName": "sfy24__Equipment_Capacities__r",
+     "label": "Equipment",
+     "referenceTo": "sfy24__Equipment__c",
+     "relationshipName": "sfy24__Equipment__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__Exclude_Weekends__c": {
+     "label": "Exclude Weekends",
+     "type": "Checkbox"
+    },
+    "sfy24__External_Id__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Original_Capacity__c": {
+     "label": "Original Capacity",
+     "type": "Number"
+    },
+    "sfy24__ParentEquipmentCapacity__c": {
+     "childRelationshipName": "sfy24__ChildEquipmentCapacities__r",
+     "label": "Equipment Capacity Header",
+     "referenceTo": "sfy24__SchedMtoEquipmentCapacity__c",
+     "relationshipName": "sfy24__ParentEquipmentCapacity__r",
+     "type": "Lookup"
+    },
+    "sfy24__Planning24_Color_Text__c": {
+     "formulaReturns": "Text",
+     "label": "24Planning Color Text",
+     "type": "Formula"
+    },
+    "sfy24__Planning24_Color__c": {
+     "formulaReturns": "Text",
+     "label": "24Planning Color",
+     "type": "Formula"
+    },
+    "sfy24__Planning24_Name__c": {
+     "formulaReturns": "Text",
+     "label": "24Planning Name",
+     "type": "Formula"
+    },
+    "sfy24__Required_Capacity_Simulation__c": {
+     "label": "Required Capacity Simulation",
+     "type": "Number"
+    },
+    "sfy24__Required_Capacity__c": {
+     "label": "Required Capacity",
+     "type": "Number"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "Day",
+      "Week"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Equipment Capacity"
+  },
+  "sfy24__SchedMtoOperationCapa__c": {
+   "children": [],
+   "description": "The link between Operation and the capacity records from either Team or Equipment. For team there can be multiple records as it is possible to add up to 3 teams in one Operation.",
+   "fields": {
+    "sfy24__Equipment_Capacity__c": {
+     "childRelationshipName": "sfy24__OperationCapacityCalculations__r",
+     "label": "Equipment Capacity",
+     "referenceTo": "sfy24__SchedMtoEquipmentCapacity__c",
+     "relationshipName": "sfy24__Equipment_Capacity__r",
+     "type": "Lookup"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__OperationRun__c": {
+     "childRelationshipName": "sfy24__OperationCapacityCalculations__r",
+     "label": "Operation Run",
+     "referenceTo": "sfy24__OperationRun__c",
+     "relationshipName": "sfy24__OperationRun__r",
+     "type": "Lookup"
+    },
+    "sfy24__Operation_End__c": {
+     "formulaReturns": "DateTime",
+     "label": "Operation End",
+     "type": "Formula"
+    },
+    "sfy24__Operation_Run_End__c": {
+     "formulaReturns": "DateTime",
+     "label": "Operation Run End",
+     "type": "Formula"
+    },
+    "sfy24__Operation_Run_Start__c": {
+     "formulaReturns": "DateTime",
+     "label": "Operation Run Start",
+     "type": "Formula"
+    },
+    "sfy24__Operation_Start__c": {
+     "formulaReturns": "DateTime",
+     "label": "Operation Start",
+     "type": "Formula"
+    },
+    "sfy24__Operation__c": {
+     "childRelationshipName": "sfy24__OperationCapacityCalculations__r",
+     "label": "Operation",
+     "referenceTo": "sfy24__Operation__c",
+     "relationshipName": "sfy24__Operation__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__RequiredCapacity__c": {
+     "label": "Required Capacity",
+     "type": "Number"
+    },
+    "sfy24__Team_Capacity__c": {
+     "childRelationshipName": "sfy24__OperationCapacityCalculations__r",
+     "label": "Team Capacity",
+     "referenceTo": "sfy24__SchedMtoTeamCapacity__c",
+     "relationshipName": "sfy24__Team_Capacity__r",
+     "type": "Lookup"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Operation Capacity Calculation"
+  },
+  "sfy24__SchedMtoProductionMatrix__c": {
+   "children": [],
+   "description": "Object in which a matrix of data can be store to fetch in Dynamic calculation of Time or Quantity (interface SchedMtoDynamicTimeCalculator or SchedMtoDynamicQuantityCalculator). It is used as an example in the implementation class SchedMtoProductionMatrixQntyCalc.",
+   "fields": {
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__ItemsPerHour__c": {
+     "label": "Items Per Hour",
+     "type": "Number"
+    },
+    "sfy24__NumberOfEmployees__c": {
+     "label": "Number Of Employees",
+     "type": "Number"
+    },
+    "sfy24__Product__c": {
+     "childRelationshipName": "sfy24__ProductionMatrix__r",
+     "label": "Product",
+     "referenceTo": "Product2",
+     "relationshipName": "sfy24__Product__r",
+     "type": "Lookup"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Production Matrix"
+  },
+  "sfy24__SchedMtoTeamCapacity__c": {
+   "children": [
+    {
+     "field": "sfy24__Team_Capacity__c",
+     "object": "sfy24__SchedMtoOperationCapa__c",
+     "relationship": "sfy24__OperationCapacityCalculations__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ParentTeamCapacity__c",
+     "object": "sfy24__SchedMtoTeamCapacity__c",
+     "relationship": "sfy24__ChildTeamCapacities__r",
+     "type": "Lookup"
+    }
+   ],
+   "description": "Set via SchedMtoCapacityTeamDailyBatch.",
+   "fields": {
+    "sfy24__Available_Capacity__c": {
+     "label": "Available Capacity",
+     "type": "Number"
+    },
+    "sfy24__Capacity_Simulation__c": {
+     "formulaReturns": "Percent",
+     "label": "Capacity Simulation %",
+     "type": "Formula"
+    },
+    "sfy24__Capacity__c": {
+     "formulaReturns": "Percent",
+     "label": "Capacity %",
+     "type": "Formula"
+    },
+    "sfy24__Date_End_Week__c": {
+     "formulaReturns": "Date",
+     "label": "Date End Week",
+     "type": "Formula"
+    },
+    "sfy24__Date__c": {
+     "label": "Date",
+     "type": "Date"
+    },
+    "sfy24__Exclude_Weekends__c": {
+     "label": "Exclude Weekends",
+     "type": "Checkbox"
+    },
+    "sfy24__External_Id__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__Original_Capacity__c": {
+     "label": "Original Capacity",
+     "type": "Number"
+    },
+    "sfy24__ParentTeamCapacity__c": {
+     "childRelationshipName": "sfy24__ChildTeamCapacities__r",
+     "label": "Team Capacity Header",
+     "referenceTo": "sfy24__SchedMtoTeamCapacity__c",
+     "relationshipName": "sfy24__ParentTeamCapacity__r",
+     "type": "Lookup"
+    },
+    "sfy24__Planning24_Color_Text__c": {
+     "formulaReturns": "Text",
+     "label": "24Planning Color Text",
+     "type": "Formula"
+    },
+    "sfy24__Planning24_Color__c": {
+     "formulaReturns": "Text",
+     "label": "24Planning Color",
+     "type": "Formula"
+    },
+    "sfy24__Planning24_Name__c": {
+     "formulaReturns": "Text",
+     "label": "24Planning Name",
+     "type": "Formula"
+    },
+    "sfy24__Required_Capacity_Simulation__c": {
+     "label": "Required Capacity Simulation",
+     "type": "Number"
+    },
+    "sfy24__Required_Capacity__c": {
+     "label": "Required Capacity",
+     "type": "Number"
+    },
+    "sfy24__Schedule_Setting__c": {
+     "label": "Schedule Setting",
+     "type": "Text"
+    },
+    "sfy24__Team__c": {
+     "childRelationshipName": "sfy24__Team_Capacities__r",
+     "label": "Team",
+     "referenceTo": "sfy24__Team__c",
+     "relationshipName": "sfy24__Team__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "Day",
+      "Week"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Team Capacity"
+  },
+  "sfy24__SchedMtoWorkloadControlSetting__mdt": {
+   "children": [],
+   "description": "Subscriber-controlled toggle for Schedule4MTO workload control features.",
+   "fields": {
+    "sfy24__Enable__c": {
+     "label": "Enable Workload Control",
+     "type": "Checkbox"
+    },
+    "sfy24__ShowLabels__c": {
+     "label": "Show Labels",
+     "type": "Checkbox"
+    }
+   },
+   "kind": "Custom Metadata Type",
+   "label": "Schedule4MTO Workload Control Setting"
+  },
+  "sfy24__ScheduleRebounce__e": {
+   "children": [],
+   "description": "Fired when schedule rebounce occurs: first operation start was in the past, Schedule Rebounce enabled, and operations were re-planned forward from today.",
+   "fields": {
+    "sfy24__ProductionOrderId__c": {
+     "label": "Production Order Id",
+     "type": "Text"
+    },
+    "sfy24__ProductionOrderIds__c": {
+     "label": "Production Order Ids",
+     "type": "LongTextArea"
+    }
+   },
+   "kind": "Platform Event",
+   "label": "Schedule Rebounce"
+  },
+  "sfy24__TeamEquipment__c": {
+   "children": [
+    {
+     "field": "sfy24__Team_Equipment__c",
+     "object": "sfy24__EmployeePlanning__c",
+     "relationship": "sfy24__Employee_Planning__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Team_Equipment__c",
+     "object": "sfy24__OverallEquipmentEfficiency__c",
+     "relationship": "sfy24__OEE_Overall_Equipment_Effectiveness__r",
+     "type": "Lookup"
+    }
+   ],
+   "fields": {
+    "sfy24__CapacityRenewableDaily__c": {
+     "label": "Capacity Renewable Daily (min.)",
+     "type": "Number"
+    },
+    "sfy24__External_Id__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__WorkscheduleFridayMin__c": {
+     "label": "Workschedule Friday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleMondayMin__c": {
+     "label": "Workschedule Monday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleSaturdayMin__c": {
+     "label": "Workschedule Saturday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleSundayMin__c": {
+     "label": "Workschedule Sunday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleThursdayMin__c": {
+     "label": "Workschedule Thursday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleTuesdayMin__c": {
+     "label": "Workschedule Tuesday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleWednesdayMin__c": {
+     "label": "Workschedule Wednesday (min.)",
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "TeamEquipment__c"
+  },
+  "sfy24__TeamPlanning__c": {
+   "children": [],
+   "fields": {
+    "sfy24__ActualEnd__c": {
+     "label": "Actual End",
+     "type": "DateTime"
+    },
+    "sfy24__ActualStart__c": {
+     "label": "Actual Start",
+     "type": "DateTime"
+    },
+    "sfy24__Date__c": {
+     "label": "Date",
+     "type": "Date"
+    },
+    "sfy24__DurationMinutes__c": {
+     "label": "Duration Minutes",
+     "type": "Number"
+    },
+    "sfy24__ExternalId__c": {
+     "externalId": true,
+     "label": "External Id",
+     "type": "Text",
+     "unique": true
+    },
+    "sfy24__MainType__c": {
+     "label": "Main Type",
+     "picklist": [
+      "Available",
+      "Unavailable"
+     ],
+     "required": true,
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__PlannedEnd__c": {
+     "label": "Planned End",
+     "type": "DateTime"
+    },
+    "sfy24__PlannedStart__c": {
+     "label": "Planned Start",
+     "type": "DateTime"
+    },
+    "sfy24__Team__c": {
+     "childRelationshipName": "sfy24__Team_Plannings__r",
+     "label": "Team",
+     "referenceTo": "sfy24__Team__c",
+     "relationshipName": "sfy24__Team__r",
+     "type": "MasterDetail"
+    },
+    "sfy24__Type__c": {
+     "label": "Type",
+     "picklist": [
+      "Failure",
+      "Maintenance",
+      "Power Outage",
+      "System Issues"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Team Planning"
+  },
+  "sfy24__Team__c": {
+   "children": [
+    {
+     "field": "sfy24__Team__c",
+     "object": "sfy24__EmployeeTeam__c",
+     "relationship": "sfy24__EmployeesTeams__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__FromTeam__c",
+     "object": "sfy24__Incident__c",
+     "relationship": "sfy24__IncidentsCreatedByTeam__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__ToTeam__c",
+     "object": "sfy24__Incident__c",
+     "relationship": "sfy24__IncidentsEscalatedToTeam__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Team__c",
+     "object": "sfy24__Operation__c",
+     "relationship": "sfy24__Operations__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Team__c",
+     "object": "sfy24__Operation_Employee__c",
+     "relationship": "sfy24__Operation_Employees__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__From__c",
+     "object": "sfy24__Operation_Routing__c",
+     "relationship": "sfy24__Operation_Routing_From__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__To__c",
+     "object": "sfy24__Operation_Routing__c",
+     "relationship": "sfy24__Operation_Routing_To__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Team__c",
+     "object": "sfy24__Operation_Type__c",
+     "relationship": "sfy24__Operation_Types__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Team__c",
+     "object": "sfy24__PlanningAllocationOperation__c",
+     "relationship": "sfy24__PlanningAllocationsOperationTeam__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__From__c",
+     "object": "sfy24__POLCA_Paired_Cell__c",
+     "relationship": "sfy24__POLCA_Paired_Cell_from__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__To__c",
+     "object": "sfy24__POLCA_Paired_Cell__c",
+     "relationship": "sfy24__POLCA_Paired_Cells_To__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Team__c",
+     "object": "sfy24__ProductionOrderOperationTypeAssign__c",
+     "relationship": "sfy24__ProductionOrderOperationType_Assignments__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Team__c",
+     "object": "sfy24__SchedMtoTeamCapacity__c",
+     "relationship": "sfy24__Team_Capacities__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Parent_Team__c",
+     "object": "sfy24__Team__c",
+     "relationship": "sfy24__ChildTeams__r",
+     "type": "Lookup"
+    },
+    {
+     "field": "sfy24__Team__c",
+     "object": "sfy24__TeamEquipment__c",
+     "relationship": "sfy24__TeamEquipments__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Team__c",
+     "object": "sfy24__TeamPlanning__c",
+     "relationship": "sfy24__Team_Plannings__r",
+     "type": "MasterDetail"
+    },
+    {
+     "field": "sfy24__Team__c",
+     "object": "sfy24__TeamSkill__c",
+     "relationship": "sfy24__TeamSkills__r",
+     "type": "MasterDetail"
+    }
+   ],
+   "fields": {
+    "sfy24__CalculatedWorkload__c": {
+     "label": "Calculated Workload",
+     "type": "Number"
+    },
+    "sfy24__ScheduleLeading__c": {
+     "label": "Schedule Leading",
+     "picklist": [
+      "Team",
+      "Employee",
+      "Equipment"
+     ],
+     "restricted": true,
+     "type": "Picklist"
+    },
+    "sfy24__WorkloadDays__c": {
+     "label": "Workload Days",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleFridayMin__c": {
+     "label": "Workschedule Friday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleMondayMin__c": {
+     "label": "Workschedule Monday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleSaturdayMin__c": {
+     "label": "Workschedule Saturday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleSundayMin__c": {
+     "label": "Workschedule Sunday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleThursdayMin__c": {
+     "label": "Workschedule Thursday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleTuesdayMin__c": {
+     "label": "Workschedule Tuesday (min.)",
+     "type": "Number"
+    },
+    "sfy24__WorkscheduleWednesdayMin__c": {
+     "label": "Workschedule Wednesday (min.)",
+     "type": "Number"
+    }
+   },
+   "kind": "Custom Object",
+   "label": "Team__c"
+  }
+ }
+}

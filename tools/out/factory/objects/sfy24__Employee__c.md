@@ -33,11 +33,11 @@
 - sfy24__EmployeeTeam__c.sfy24__Employee__c (MD) (relationship `sfy24__EmployeesTeams__r`)
 - sfy24__Operation_Employee__c.sfy24__Employee__c (relationship `sfy24__Operation_Employees__r`)
 - sfy24__Operation_Output_Trace__c.sfy24__Employee__c (relationship `sfy24__Operation_Output_Traces__r`)
+- sfy24__OperationInputTrace__c.sfy24__Employee__c (relationship `sfy24__OperationInputTraces__r`)
 - sfy24__PlanningAllocationOperationEmployee__c.sfy24__Employee__c (relationship `sfy24__Planning_Allocations_Operation_Employee__r`)
 - sfy24__ProductionOrder__c.sfy24__Project_Manager__c (relationship `sfy24__ProductionOrders__r`)
 - sfy24__Team__c.sfy24__Team_Lead__c (relationship `sfy24__Teams__r`)
 - sfy24__Time_Entry__c.sfy24__Employee__c (relationship `sfy24__Time_Entries__r`)
-- sfy24__Time_Off__c.sfy24__Employee__c (MD) (relationship `sfy24__Time_Off__r`)
 
 ## Validation rules
 

@@ -1,7 +1,0 @@
-{
-  "name": "24flow-factory",
-  "version": "1.35.0",
-  "description": "24Factory: production orders, operations, time registration and timesheets, teams, Team Cockpit setup. Requires 24flow-core.",
-  "author": { "name": "24Flow bv" },
-  "keywords": ["salesforce", "24flow", "factory"]
-}

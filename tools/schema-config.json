@@ -1,6 +1,6 @@
 {
   "namespace": "sfy24",
-  "sourceRoot": "/Users/dietermartens/Projects/FLW/PRODUCTS/24-sfy",
+  "sourceRoot": "",
   "apps": {
     "factory": {
       "paths": [
@@ -10,8 +10,19 @@
           "ref": "develop"
         }
       ],
-      "out": "ai/tools/out/factory",
-      "catalog": "ai/plugins/24flow-factory/skills/factory-context/references/object-catalog.md"
+      "out": "tools/out/factory",
+      "catalog": "tools/out/factory/catalog.md"
+    },
+    "scheduling": {
+      "paths": [
+        {
+          "path": "schedule4mto/force-app",
+          "repo": "schedule4mto",
+          "ref": "main"
+        }
+      ],
+      "out": "tools/out/scheduling",
+      "catalog": "tools/out/scheduling/catalog.md"
     },
     "planning": {
       "paths": [
@@ -21,8 +32,8 @@
           "ref": "develop"
         }
       ],
-      "out": "ai/tools/out/planning",
-      "catalog": "ai/plugins/24flow-planning/skills/planning-context/references/object-catalog.md"
+      "out": "tools/out/planning",
+      "catalog": "tools/out/planning/catalog.md"
     },
     "checklist": {
       "paths": [
@@ -32,10 +43,10 @@
           "ref": "master"
         }
       ],
-      "out": "ai/tools/out/checklist",
-      "catalog": "ai/plugins/24flow-checklist/skills/checklist-context/references/object-catalog.md"
+      "out": "tools/out/checklist",
+      "catalog": "tools/out/checklist/catalog.md"
     },
-    "core": {
+    "24utils": {
       "paths": [
         "24factory/24utils/force-app",
         {
@@ -44,8 +55,8 @@
           "ref": "develop"
         }
       ],
-      "out": "ai/tools/out/core",
-      "catalog": "ai/plugins/24flow-core/skills/24flow-context/references/object-catalog.md"
+      "out": "tools/out/24utils",
+      "catalog": "tools/out/24utils/catalog.md"
     }
   },
   "exclude": [
@@ -57,5 +68,14 @@
     "PlanningAllocationEmployee__c",
     "TimeSheet__c",
     "TimeSheetEntry__c"
-  ]
+  ],
+  "legacyTokens": {
+    "_comment": "Objects/fields that exist only in older package versions. Skills may mention them (with a describe/INVALID_TYPE fallback); lint accepts them.",
+    "sfy24__Time_Off__c": [
+      "sfy24__Duration_Minutes__c",
+      "sfy24__Scheduled_Minutes__c",
+      "sfy24__Status__c",
+      "sfy24__Time_Off__r"
+    ]
+  }
 }

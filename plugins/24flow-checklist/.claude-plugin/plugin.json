@@ -1,7 +1,0 @@
-{
-  "name": "24flow-checklist",
-  "version": "1.35.0",
-  "description": "24Checklist: checklist templates, checks and results. Requires 24flow-core.",
-  "author": { "name": "24Flow bv" },
-  "keywords": ["salesforce", "24flow", "checklist"]
-}

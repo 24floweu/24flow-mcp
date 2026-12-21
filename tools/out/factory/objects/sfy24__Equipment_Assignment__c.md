@@ -17,7 +17,7 @@
 
 ## Child relationships
 
-- sfy24__OEE__c.sfy24__EquipmentAssignment__c (MD) (relationship `sfy24__OEE__r`)
+- sfy24__OverallEquipmentEfficiency__c.sfy24__EquipmentAssignment__c (relationship `sfy24__OEE_Overall_Equipment_Effectiveness__r`)
 
 ## Validation rules
 

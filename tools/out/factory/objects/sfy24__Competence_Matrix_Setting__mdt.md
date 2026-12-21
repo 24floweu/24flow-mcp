@@ -3,13 +3,14 @@
 - App: factory
 - Kind: Custom Metadata Type
 
-## Fields (3)
+## Fields (4)
 
 | API name | Label | Type | Details |
 |---|---|---|---|
-| sfy24__Active__c | Active | Checkbox | default `true` |
-| sfy24__Level__c | Level | Text | length 255; help: The Skill Level value from the Employee Skill Assignment object. |
-| sfy24__Skill_Level_Description__c | Skill Level Description | LongTextArea | length 500 |
+| sfy24__ActiveV2__c | Enabled | Checkbox | default `true`; help: Indicates if this competence level is active in the matrix. |
+| sfy24__LevelDescription__c | Level Description | LongTextArea | length 500; help: The detailed definition of what this skill level entails. |
+| sfy24__LevelName__c | Level name | Text | length 255; help: The Skill Level value from the Employee Skill Assignment object. |
+| sfy24__SkillLevel__c | Skill level | Number | precision 2, scale 0; help: The numeric value used to sort the matrix and calculate chart percentages. |
 
 ## Child relationships
 
@@ -17,7 +18,7 @@
 
 ## Validation rules
 
-- Name (active): Please use the correct format for this field: Part_0, Part_1 ... Part_N, where 0,1..N is the pie chart part number clockwise.
+(none)
 
 ## Record types
 
