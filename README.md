@@ -21,7 +21,7 @@ plugins/
       production-orders/  timesheets/  incidents-equipment/
       reports/  teams-skills/  capacity/
       planned-work/  checklist-results/  team-status/   # job skills: SKILL.md + reference/recipes.md
-    evals/                  # claude plugin eval cases (not used at runtime)
+evals/                      # behaviour cases (not shipped in the plugin)
 tools/                      # schema generator, skill lint, version stamp; out/ = dev-only (24utils = shared package schema)
 adapters/
 docs/
@@ -78,4 +78,4 @@ Based on Anthropic's plugins (`claude-for-manufacturing`, `small-business`):
 - `team-status` spans products: status overview or shift handover for vague questions ("how is team X doing").
 - Rules every skill needs live once in `plugins/24flow/shared/` and are linked: `../../shared/x.md` from `SKILL.md`, `../../../shared/x.md` from `reference/`. Product notes live in `shared/products/`. Never copy them into a skill.
 - Everything stays inside the plugin folder. `tools/build_dist.py` copies `shared/` (including `products/`) into each standalone skill package and rewrites the links.
-- Behaviour cases for `claude plugin eval` live in `plugins/24flow/evals/`.
+- Behaviour cases live in repo-root `evals/`, not inside the plugin.

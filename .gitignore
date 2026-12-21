@@ -11,5 +11,6 @@ __pycache__/
 # Build output of tools/build_dist.py
 /dist/
 
-# Plugin eval run output
-/plugins/24flow/evals/results/
+# Eval run output
+/evals/results/
+/plugins/24flow/evals/

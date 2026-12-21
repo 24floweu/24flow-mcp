@@ -4,7 +4,7 @@
   "version": "1.35.0",
   "description": "Ask questions about 24Flow on Salesforce: production orders, operations, teams, time registrations, planning and checklists. Read-only for now, via the Salesforce SObject Reads connector. Works with whichever 24Flow apps are installed in your org.",
   "author": {
-    "name": "24Flow bv",
+    "name": "24Flow",
     "url": "https://24flow.eu"
   },
   "homepage": "https://docs.24flow.eu/claude-integration",
