@@ -1,0 +1,15 @@
+# System files (a .DS_Store in a plugin folder blocks the directory submission)
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/
+
+# Python
+__pycache__/
+*.pyc
+
+# Build output of tools/build_dist.py
+/dist/
+
+# Plugin eval run output
+/plugins/24flow/evals/results/

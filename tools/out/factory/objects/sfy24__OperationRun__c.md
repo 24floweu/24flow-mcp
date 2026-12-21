@@ -17,7 +17,7 @@
 
 ## Child relationships
 
-(none)
+- sfy24__SchedMtoOperationCapa__c.sfy24__OperationRun__c (relationship `sfy24__OperationCapacityCalculations__r`)
 
 ## Validation rules
 

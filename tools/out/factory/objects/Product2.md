@@ -23,12 +23,16 @@
 
 ## Child relationships
 
+- sfy24__Batch__c.sfy24__Product__c (relationship `sfy24__Batches__r`)
 - sfy24__ClassificationRecordValues__c.sfy24__Product__c (relationship `sfy24__ClassificationRecordValues__r`)
 - sfy24__Equipment__c.sfy24__Product__c (relationship `sfy24__Equipments__r`)
+- sfy24__InboundDeliveryLine__c.sfy24__Product__c (relationship `sfy24__InboundDeliveryLines__r`)
 - sfy24__Operation_Output_Trace__c.sfy24__Product__c (relationship `sfy24__Operation_Output_Traces__r`)
 - sfy24__Operation_Product__c.sfy24__Product__c (relationship `sfy24__Operation_Products__r`)
+- sfy24__OperationInputTrace__c.sfy24__Product__c (relationship `sfy24__OperationInputTraces__r`)
 - sfy24__ProductionOperationTypeAssignPrdct__c.sfy24__Product__c (relationship `sfy24__ProductionOrderOperationTypeAssign__r`)
 - sfy24__ProductionOrder__c.sfy24__Product__c (relationship `sfy24__ProductionOrders__r`)
+- sfy24__SchedMtoProductionMatrix__c.sfy24__Product__c (relationship `sfy24__ProductionMatrix__r`)
 - sfy24__SerialNumber__c.sfy24__Product__c (relationship `sfy24__Serial_Numbers__r`)
 - sfy24__WmsProductMovement__c.sfy24__Product__c (relationship `sfy24__Product_Movements__r`)
 - sfy24__WmsProductStock__c.sfy24__Product__c (relationship `sfy24__WMSProductsStock__r`)

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Build the 24Flow AI plugin distribution (deterministic zips).
 
-Usage: python3 ai/tools/build_dist.py [--out ai/dist]
+Usage: python3 tools/build_dist.py [--out dist]
 
 1. Preflight: stamp_version.py --check and lint_skills.py (abort with exit 1 on failure).
-2. Writes <out>/<version>/ (version = ai/.claude-plugin/marketplace.json metadata.version):
+2. Writes <out>/<version>/ (version = .claude-plugin/marketplace.json metadata.version):
    claude/plugins/<plugin>-<version>.zip   plugin zips (claude.ai Organization settings upload)
-   claude/skills/<skill>.zip               one zip per skill (root folder = skill name)
+   claude/skills/<skill>.zip               one zip per skill (root folder = skill name), with the plugin's
+                                           shared/ folder (including products/) copied in (standalone)
    claude/marketplace/                     copy of .claude-plugin + plugins (for a GitHub marketplace repo)
    github-copilot/ + github-copilot-<version>.zip
    m365-copilot/   + m365-copilot-<version>.zip
@@ -14,6 +15,7 @@ Usage: python3 ai/tools/build_dist.py [--out ai/dist]
 Zips are reproducible: sorted entries, fixed timestamp, fixed permissions.
 """
 import argparse
+import os
 import hashlib
 import json
 import re
@@ -23,11 +25,10 @@ import sys
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-AI = ROOT / "ai"
-TOOLS = AI / "tools"
-PLUGINS = AI / "plugins"
-ADAPTERS = AI / "adapters"
+ROOT = Path(__file__).resolve().parent.parent
+TOOLS = ROOT / "tools"
+PLUGINS = ROOT / "plugins"
+ADAPTERS = ROOT / "adapters"
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 EXCLUDE_NAMES = {".DS_Store", "__pycache__"}
 
@@ -55,7 +56,7 @@ def write_zip(zip_path, entries):
             zi.compress_type = zipfile.ZIP_DEFLATED
             zi.create_system = 3
             zi.external_attr = 0o644 << 16
-            z.writestr(zi, src.read_bytes(), compresslevel=9)
+            z.writestr(zi, src if isinstance(src, bytes) else src.read_bytes(), compresslevel=9)
 
 
 def copy_tree(src, dst):
@@ -63,6 +64,55 @@ def copy_tree(src, dst):
         t = dst / rel
         t.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(p, t)
+
+
+LINK_RE = re.compile(r"\]\(([^)\s#]+)")
+
+
+def standalone_skill(sd):
+    """Files of a skill made standalone: (relative posix path, bytes).
+
+    Inside the plugin, skills link to ../../shared/x.md and ../../shared/products/<product>/...
+    Outside it (per-skill zips, Copilot) the shared folder, including products/, is copied in as
+    shared/, and the links are rewritten to point there. Job skills refer to each other by name
+    only, so no other skill is needed.
+    """
+    skills_dir = sd.parent
+    plugin = skills_dir.parent
+    sources = []  # (new rel, source Path)
+    for rel, p in files_under(sd):
+        sources.append((rel, p))
+    if (plugin / "shared").is_dir():
+        for rel, p in files_under(plugin / "shared"):
+            sources.append(("shared/" + rel, p))
+    new_of = {}  # source absolute path -> new rel path
+    for rel, p in sources:
+        new_of[p.resolve()] = rel
+    out = []
+    for rel, p in sources:
+        data = p.read_bytes()
+        if p.suffix == ".md":
+            text = data.decode("utf-8")
+
+            def sub(m, rel=rel, p=p):
+                link = m.group(1)
+                if link.startswith(("http", "mailto:")):
+                    return m.group(0)
+                target = (p.parent / link).resolve()
+                if target in new_of:
+                    return "](%s" % os.path.relpath(new_of[target], os.path.dirname(rel) or ".")
+                return m.group(0)
+            text = LINK_RE.sub(sub, text)
+            data = text.encode("utf-8")
+        out.append((rel, data))
+    return out
+
+
+def write_tree(entries, dst):
+    for rel, data in entries:
+        t = dst / rel
+        t.parent.mkdir(parents=True, exist_ok=True)
+        t.write_bytes(data)
 
 
 def preflight():
@@ -99,7 +149,7 @@ Version %(v)s. Agent Skills for the 24Flow product suite plus the Salesforce MCP
 
 ## Contents
 
-- `.github/skills/<skill>/` all 24Flow skills (core, factory, planning, checklist)
+- `.github/skills/<skill>/` all 24Flow skills; each carries a copy of the shared rules and product notes in `shared/`
 - `.vscode/mcp.json` Salesforce MCP server (replace `YOUR_EXTERNAL_CLIENT_APP_CONSUMER_KEY` with the Consumer Key of your External Client App)
 
 ## Install
@@ -108,22 +158,22 @@ Per repository: copy `.github/` and `.vscode/` into the repository root (merge `
 
 Per user (all repositories): copy the folders inside `.github/skills/` to `~/.copilot/skills/`.
 
-Always install `24flow-context` and `24flow-identity` (24Flow core) together with the app skills.
+Each skill is self-contained: it carries the shared rules and product notes in its own `shared/` folder.
 
 ## Salesforce MCP setup
 
-External Client App, OAuth and sandbox/production values: `ai/docs/salesforce-mcp-setup.md`, section "GitHub Copilot" (in the 24Flow repository).
+OAuth and sandbox/production values: `docs/salesforce-mcp-setup.md`, section "GitHub Copilot".
 """
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default=str(AI / "dist"), help="output root (default ai/dist)")
+    ap.add_argument("--out", default=str(ROOT / "dist"), help="output root (default dist)")
     args = ap.parse_args()
 
     preflight()
 
-    version = json.loads((AI / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))["metadata"]["version"]
+    version = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))["metadata"]["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         sys.exit("ERROR: bad marketplace version '%s'" % version)
     plugins = sorted(p for p in PLUGINS.iterdir() if (p / ".claude-plugin" / "plugin.json").is_file())
@@ -149,18 +199,18 @@ def main():
     # b. per-skill zips
     for name, sd in skills.items():
         z = dist / "claude" / "skills" / ("%s.zip" % name)
-        write_zip(z, [("%s/%s" % (name, rel), src) for rel, src in files_under(sd)])
+        write_zip(z, [("%s/%s" % (name, rel), data) for rel, data in standalone_skill(sd)])
         zips.append(z)
 
     # c. marketplace copy
     mk = dist / "claude" / "marketplace"
-    copy_tree(AI / ".claude-plugin", mk / ".claude-plugin")
+    copy_tree(ROOT / ".claude-plugin", mk / ".claude-plugin")
     copy_tree(PLUGINS, mk / "plugins")
 
     # d. GitHub Copilot
     gh = dist / "github-copilot"
     for name, sd in skills.items():
-        copy_tree(sd, gh / ".github" / "skills" / name)
+        write_tree(standalone_skill(sd), gh / ".github" / "skills" / name)
     (gh / ".vscode").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ADAPTERS / "github-copilot" / "mcp.json", gh / ".vscode" / "mcp.json")
     (gh / "README.md").write_text(GH_README % {"v": version}, encoding="utf-8")
@@ -171,7 +221,7 @@ def main():
     # e. M365 Copilot
     m3 = dist / "m365-copilot"
     for name, sd in skills.items():
-        copy_tree(sd, m3 / "skills" / name)
+        write_tree(standalone_skill(sd), m3 / "skills" / name)
     shutil.copyfile(ADAPTERS / "m365-copilot" / "README.md", m3 / "README.md")
     z = dist / ("m365-copilot-%s.zip" % version)
     write_zip(z, files_under(m3))

@@ -14,7 +14,8 @@
 
 ## Child relationships
 
-(none)
+- sfy24__EmployeePlanning__c.sfy24__Team_Equipment__c (relationship `sfy24__Employee_Planning__r`)
+- sfy24__OverallEquipmentEfficiency__c.sfy24__Team_Equipment__c (relationship `sfy24__OEE_Overall_Equipment_Effectiveness__r`)
 
 ## Validation rules
 

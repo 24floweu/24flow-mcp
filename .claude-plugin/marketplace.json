@@ -1,11 +1,16 @@
 {
   "name": "24flow",
   "owner": { "name": "24Flow bv" },
-  "metadata": { "description": "Skills and Salesforce context for the 24Flow product suite", "version": "1.35.0" },
+  "metadata": {
+    "description": "Skills and Salesforce context for the 24Flow product suite",
+    "version": "1.35.0"
+  },
   "plugins": [
-    { "name": "24flow-core", "source": "./plugins/24flow-core", "description": "Shared 24Flow context: sfy24 namespace, Salesforce connector usage, identity resolution (me / user / team), glossary. Required by all 24Flow app plugins.", "version": "1.35.0" },
-    { "name": "24flow-factory", "source": "./plugins/24flow-factory", "description": "24Factory: production orders, operations, time registration and timesheets, teams, Team Cockpit setup. Requires 24flow-core.", "version": "1.35.0" },
-    { "name": "24flow-planning", "source": "./plugins/24flow-planning", "description": "24Planning: timeline/Gantt planner data sources, data sets and planning queries. Requires 24flow-core.", "version": "1.35.0" },
-    { "name": "24flow-checklist", "source": "./plugins/24flow-checklist", "description": "24Checklist: checklist templates, checks and results. Requires 24flow-core.", "version": "1.35.0" }
+    {
+      "name": "24flow",
+      "source": "./plugins/24flow",
+      "description": "Ask questions about 24Flow on Salesforce: production, planning and checklists. Read-only for now, via SObject Reads. One install for the suite.",
+      "version": "1.35.0"
+    }
   ]
 }

@@ -22,7 +22,7 @@
 
 ## Child relationships
 
-(none)
+- sfy24__SerialNumberAssignment__c.sfy24__OperationOutputTrace__c (relationship `sfy24__SerialNumberAssignments__r`)
 
 ## Validation rules
 

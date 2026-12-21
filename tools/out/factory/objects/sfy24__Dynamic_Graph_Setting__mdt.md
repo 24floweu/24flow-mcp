@@ -14,7 +14,7 @@
 | sfy24__DisplayLegend__c | Display Legend | Checkbox | default `true`; help: Use this to enable or disable the legends on this graph |
 | sfy24__GraphTitle__c | Graph Title | Text | length 255; help: Set the title shown at the top of the graph |
 | sfy24__GraphType__c | Graph Type | Text | length 255; default `"bar"`; help: Enter the chart type to define how your data is displayed, currently supports: bar or horizontalBar |
-| sfy24__Height__c | Height | Number | precision 3, scale 0; help: Enter the height of the graph as a percentage of the screen height. For example, entering 50 sets the graph height to 50% of the view. |
+| sfy24__Height__c | Height | Number | precision 3, scale 0; help: Height scale for the chart area. The value is multiplied by 14 to get a fixed pixel height on the graph (for example, 25 becomes 350 px, 30 becomes 420 px). Do… |
 | sfy24__IconName__c | Icon Name | Text | length 255; help: Icon name to display on the graph card |
 | sfy24__LiveRefresh__c | Live Refresh | Checkbox | default `true`; help: If checked, this component will subscribe to the platform event broker to receive updates via message channels. |
 | sfy24__OffsetEnd__c | Offset End | Number | precision 18, scale 2; help: Set the offset number used to define the ending of an annotations on the x-axis, range [-0.5;0.5], for example: 0.4 |

@@ -25,6 +25,7 @@
 
 - sfy24__PlanningAllocationOperation__c.sfy24__PlanningVersion__c (MD) (relationship `sfy24__Planning_Allocations_Operation__r`)
 - sfy24__PlanningAllocationOperationEmployee__c.sfy24__PlanningVersion__c (MD) (relationship `sfy24__PlanningAllocationsOperationEmployee__r`)
+- sfy24__PlanningAllocationOperationRun__c.sfy24__PlanningVersion__c (MD) (relationship `sfy24__PlanningAllocationOperationRuns__r`)
 - sfy24__PlanningAllocationProductionOrder__c.sfy24__PlanningVersion__c (MD) (relationship `sfy24__Planning_Allocations_Production_Order__r`)
 - sfy24__PlanningAllocationSource__c.sfy24__PlanningVersion__c (MD) (relationship `sfy24__PlanningAllocationsSource__r`)
 

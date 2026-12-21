@@ -14,11 +14,10 @@
 ## Child relationships
 
 - sfy24__Equipment__c.sfy24__Account__c (relationship `sfy24__Equipments__r`)
+- sfy24__InboundDelivery__c.sfy24__Supplier__c (relationship `sfy24__InboundDeliveries__r`)
 - sfy24__Incident__c.sfy24__Account__c (relationship `sfy24__Incidents__r`)
 - sfy24__Operation__c.sfy24__Account__c (relationship `sfy24__Operations__r`)
 - sfy24__ProductionOrder__c.sfy24__Account__c (relationship `sfy24__ProductionOrderCustomer__r`)
-- sfy24__ResourceAvailability__c.sfy24__Account__c (relationship `sfy24__Demo_Resource_Availabilities__r`)
-- sfy24__ResourceCapacity__c.sfy24__Account__c (relationship `sfy24__Demo_Resource_Capacities__r`)
 - sfy24__SapB1Address__c.sfy24__Account__c (relationship `sfy24__Addresses__r`)
 
 ## Validation rules
