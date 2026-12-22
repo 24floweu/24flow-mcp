@@ -30,7 +30,7 @@ Call the user-info tool, take the user Id, then resolve the employee (see [ident
 
 ## Connector not connected or failing
 
-- Tools absent, or authentication error: tell the user the Salesforce connector is not connected. In claude.ai and Claude Desktop: Customize > Connectors > Connect, with their own Salesforce login. If there is no Salesforce connector, an admin must set it up: in Salesforce activate the SObject Reads server and register Claude as an agent in the Headless Toolkit app; in Claude add a custom connector with the Server URL and the Consumer Key. Full steps: the plugin README and https://docs.24flow.eu/claude-integration.
-- Login works but no data / server error: the MCP server may not be activated in the org (admin: Setup > MCP Servers).
+- Tools absent, or authentication error: tell the user the Salesforce connector is not connected, and that they can sign in to it again with their own Salesforce login. If they have no Salesforce connector in Claude, their Salesforce administrator manages it: refer them there. Never give setup steps, server addresses or install commands.
+- Login works but no data / server error: the connector may be switched off or set up for another org. Refer the user to their Salesforce administrator.
 - `INVALID_FIELD` / `INVALID_TYPE` / empty results for data that should exist: the user probably lacks a 24Flow permission set or field access. Explain; do not guess field names.
 - Empty result: report it plainly with the filters and period used ("No time entries for Jan Peeters this week").
