@@ -8,7 +8,7 @@ All API names carry the `sfy24__` prefix. The package is not installed in every 
 
 ## Entities in one screen
 
-- **Employee Planning** `sfy24__EmployeePlanning__c`: planned shifts (`Type__c` `DEFAULT`, `MainType__c` `Available`) and absences (`VACATION`, `SICKNESS`, `OTHER`, `MainType__c` `Unavailable`) per employee, with `PlannedStart__c` / `PlannedEnd__c`. Linked to the membership (`EmployeeTeam__c`), so the team is `EmployeeTeam__r.Team__c`.
+- **Employee Planning** `sfy24__EmployeePlanning__c`: planned shifts (`Type__c` `DEFAULT`, `MainType__c` `Available`) and absences (`VACATION`, `SICKNESS`, `OTHER`, `MainType__c` `Unavailable`) per employee, with `PlannedStart__c` / `PlannedEnd__c`. Linked to the membership (`EmployeeTeam__c`), so the team is `EmployeeTeam__r.Team__c`. Show absences with dates only, never the type ([absences.md](../../absences.md)).
 - **Work schedule** on `sfy24__Employee__c`: minutes per weekday in `Workschedule<Day>Min__c` (Monday to Sunday).
 - **Team capacity** `sfy24__SchedMtoTeamCapacity__c`: per team per day (or week) the original capacity, the available capacity after absences, the required capacity (planned work) and the load `Capacity__c` = required / available. Above 80 % is a warning, above 100 % is over capacity.
 - **Machine capacity** `sfy24__SchedMtoEquipmentCapacity__c` and **equipment planning** `sfy24__EquipmentPlanning__c`: the same idea for machines.

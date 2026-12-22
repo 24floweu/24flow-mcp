@@ -10,7 +10,7 @@
 
 Then apply the days off, which always make the expected time 0:
 
-- **Absences:** `sfy24__EmployeePlanning__c` with `sfy24__Type__c` `VACATION`, `SICKNESS` or `OTHER` (`sfy24__MainType__c` `Unavailable`) covering the day. An absence can span several days: it covers a day when `PlannedStart__c` is before the end of the day and `PlannedEnd__c` after its start. Also `sfy24__Time_Off__c` where it exists (free-text type and status).
+- **Absences:** `sfy24__EmployeePlanning__c` with `sfy24__Type__c IN ('VACATION','SICKNESS','OTHER')` in `WHERE` covering the day. Never select or show the type ([absences.md](absences.md)); do not filter on `sfy24__MainType__c`. An absence can span several days: it covers a day when `PlannedStart__c` is before the end of the day and `PlannedEnd__c` after its start. Also `sfy24__Time_Off__c` where it exists (free-text status; never select its type).
 - **Company days off:** `sfy24__Company_Time_Off__c.sfy24__Date__c`.
 
 If no source has data for an employee, say "no expected hours set" for that person. Never assume 8 hours.
@@ -19,9 +19,11 @@ If no source has data for an employee, say "no expected hours set" for that pers
 
 ```sql
 -- fields: sfy24__EmployeePlanning__c, sfy24__EmployeeTeam__c
-SELECT sfy24__Employee__c, sfy24__Employee__r.Name, sfy24__Type__c, sfy24__PlannedStart__c, sfy24__PlannedEnd__c, sfy24__DurationMinutes__c
+-- planned shifts; for absences run it again with sfy24__Type__c IN ('VACATION','SICKNESS','OTHER') and without DurationMinutes__c
+SELECT sfy24__Employee__c, sfy24__Employee__r.Name, sfy24__PlannedStart__c, sfy24__PlannedEnd__c, sfy24__DurationMinutes__c
 FROM sfy24__EmployeePlanning__c
-WHERE sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam__c WHERE sfy24__Team__c = '{teamId}')
+WHERE sfy24__Type__c = 'DEFAULT'
+  AND sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam__c WHERE sfy24__Team__c = '{teamId}')
   AND sfy24__PlannedStart__c < {periodEnd} AND sfy24__PlannedEnd__c > {periodStart}
 ORDER BY sfy24__Employee__r.Name, sfy24__PlannedStart__c
 LIMIT 2000

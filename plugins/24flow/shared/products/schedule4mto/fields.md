@@ -11,7 +11,7 @@ All API names carry the `sfy24__` prefix.
 | `sfy24__PlannedStart__c`, `sfy24__PlannedEnd__c` | DateTime | planned window. **Filter periods on these**, not on `Date__c` |
 | `sfy24__Date__c` | Date | often empty; do not filter on it |
 | `sfy24__Type__c` | Picklist | `DEFAULT` (planned work), `VACATION`, `SICKNESS`, `OTHER` |
-| `sfy24__MainType__c` | Picklist | `Available` (DEFAULT) or `Unavailable` (absences) |
+| `sfy24__MainType__c` | Picklist | `Available` (DEFAULT) or `Unavailable` (absences). Added by Scheduling for MTO and defaults to `Available`, so an absence saved without it reads as `Available`: filter on `Type__c` instead ([absences.md](../../absences.md)) |
 | `sfy24__DurationMinutes__c` | Number | planned minutes; for an absence over several days this is the total of the span |
 | `sfy24__ActualStart__c`, `sfy24__ActualEnd__c`, `sfy24__Status__c` | DateTime / Text | optional actuals and status |
 | `sfy24__Team_Equipment__c` → Team Equipment | Lookup | planned on a machine of the team (optional) |

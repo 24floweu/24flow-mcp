@@ -9,23 +9,34 @@ Index: 1 who is available · 2 absences of an employee or team · 3 team capacit
 **Ask like:** "who is available on team Welding this week" · "is John Dory available tomorrow" · "who can I plan on Friday"
 **Inputs:** `{teamId}` (or `{employeeId}`), `{periodStart}`, `{periodEnd}`; default this week
 **SOQL (members):** `teams-skills` recipe 1.
-**SOQL (planning in the period):**
+**SOQL (planned work in the period):**
 ```sql
 -- fields: sfy24__EmployeePlanning__c, sfy24__EmployeeTeam__c
-SELECT sfy24__Employee__c, sfy24__Employee__r.Name, sfy24__Type__c, sfy24__MainType__c,
-       sfy24__PlannedStart__c, sfy24__PlannedEnd__c, sfy24__DurationMinutes__c
+SELECT sfy24__Employee__c, sfy24__Employee__r.Name, sfy24__PlannedStart__c, sfy24__PlannedEnd__c, sfy24__DurationMinutes__c
 FROM sfy24__EmployeePlanning__c
-WHERE sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam__c WHERE sfy24__Team__c = '{teamId}')
+WHERE sfy24__Type__c = 'DEFAULT'
+  AND sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam__c WHERE sfy24__Team__c = '{teamId}')
+  AND sfy24__PlannedStart__c < {periodEnd} AND sfy24__PlannedEnd__c > {periodStart}
+ORDER BY sfy24__Employee__r.Name, sfy24__PlannedStart__c
+LIMIT 2000
+```
+**SOQL (absences in the period):**
+```sql
+-- fields: sfy24__EmployeePlanning__c, sfy24__EmployeeTeam__c
+SELECT sfy24__Employee__c, sfy24__Employee__r.Name, sfy24__PlannedStart__c, sfy24__PlannedEnd__c
+FROM sfy24__EmployeePlanning__c
+WHERE sfy24__Type__c IN ('VACATION', 'SICKNESS', 'OTHER')
+  AND sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam__c WHERE sfy24__Team__c = '{teamId}')
   AND sfy24__PlannedStart__c < {periodEnd} AND sfy24__PlannedEnd__c > {periodStart}
 ORDER BY sfy24__Employee__r.Name, sfy24__PlannedStart__c
 LIMIT 2000
 ```
 **Present as:** per member, one of:
-- **Available**: a `DEFAULT` (`MainType__c` `Available`) record covers the period or the asked day, and no absence.
-- **Partly available**: available, but an absence covers part of the period: "Emma Stone (not available Tue 9 – Wed 10 Dec, sickness)".
-- **Not available**: an absence (`VACATION`, `SICKNESS`, `OTHER`; `MainType__c` `Unavailable`) covers the whole period.
+- **Available**: a planned-work record covers the period or the asked day, and no absence.
+- **Partly available**: available, but an absence covers part of the period: "Emma Stone (not available Tue 9 – Wed 10 Dec)".
+- **Not available**: an absence covers the whole period.
 - **Not planned**: no planning record in the period. List these separately; do not call them available or unavailable.
-Headline: "4 of 6 members of Welding are available this week." Then a table Employee, Status, Planned hours, Absence (type, from – to).
+Headline: "4 of 6 members of Welding are available this week." Then a table Employee, Status, Planned hours, Absent (from – to). Never show the type of absence ([absences.md](../../../shared/absences.md)).
 **Notes:** when the team has no planning records at all, say planning is not used for this team and fall back to the work schedule ([expected-hours.md](../../../shared/expected-hours.md)) plus absences: a member is available on a day with scheduled minutes and no absence. Company days off (`sfy24__Company_Time_Off__c`) make everyone unavailable that day. Registering an absence ("John called in sick") is a change: show John's planning and see [read-only.md](../../../shared/read-only.md).
 
 ### 2. Absences of an employee or team
@@ -35,7 +46,7 @@ Headline: "4 of 6 members of Welding are available this week." Then a table Empl
 **SOQL (recorded time off, employee):**
 ```sql
 -- fields: sfy24__Time_Off__c
-SELECT sfy24__Employee__r.Name, sfy24__Type__c, sfy24__Status__c, sfy24__Date__c, sfy24__Start_Date__c,
+SELECT sfy24__Employee__r.Name, sfy24__Status__c, sfy24__Date__c, sfy24__Start_Date__c,
        sfy24__End_Date__c, sfy24__Duration_Minutes__c, sfy24__Scheduled_Minutes__c
 FROM sfy24__Time_Off__c
 WHERE sfy24__Employee__c = '{employeeId}' AND (sfy24__Date__c = {period} OR sfy24__Start_Date__c = {period})
@@ -45,7 +56,7 @@ LIMIT 200
 **SOQL (recorded time off, team):**
 ```sql
 -- fields: sfy24__Time_Off__c, sfy24__EmployeeTeam__c
-SELECT sfy24__Employee__r.Name, sfy24__Type__c, sfy24__Status__c, sfy24__Date__c, sfy24__Start_Date__c,
+SELECT sfy24__Employee__r.Name, sfy24__Status__c, sfy24__Date__c, sfy24__Start_Date__c,
        sfy24__End_Date__c, sfy24__Duration_Minutes__c
 FROM sfy24__Time_Off__c
 WHERE sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam__c WHERE sfy24__Team__c = '{teamId}')
@@ -56,7 +67,7 @@ LIMIT 200
 **SOQL (planned absences from employee planning, team):**
 ```sql
 -- fields: sfy24__EmployeePlanning__c, sfy24__EmployeeTeam__c
-SELECT sfy24__Employee__r.Name, sfy24__Type__c, sfy24__PlannedStart__c, sfy24__PlannedEnd__c, sfy24__DurationMinutes__c
+SELECT sfy24__Employee__r.Name, sfy24__PlannedStart__c, sfy24__PlannedEnd__c, sfy24__DurationMinutes__c
 FROM sfy24__EmployeePlanning__c
 WHERE sfy24__Type__c IN ('VACATION', 'SICKNESS', 'OTHER')
   AND sfy24__PlannedStart__c < {periodEnd} AND sfy24__PlannedEnd__c > {periodStart}
@@ -64,8 +75,8 @@ WHERE sfy24__Type__c IN ('VACATION', 'SICKNESS', 'OTHER')
 ORDER BY sfy24__PlannedStart__c, sfy24__Employee__r.Name
 LIMIT 200
 ```
-**Present as:** columns Employee, Type, From, To (or Date), Minutes converted to days or hours, Status. Group by employee for a team.
-**Notes:** `Type__c` and `Status__c` of `Time_Off__c` are free text: show them as stored and do not filter on a guessed value. Which of `Date__c` or `Start_Date__c`/`End_Date__c` is filled depends on the integration, hence the OR. Company-wide days: `SELECT sfy24__Date__c FROM sfy24__Company_Time_Off__c WHERE sfy24__Date__c = {period}`. `sfy24__Time_Off__c` does not exist in every version: if the query fails with `INVALID_TYPE`, use only Employee Planning and say so. Run the planning query as well when the time-off table is empty and say which source answered. Filter planning on `PlannedStart__c`/`PlannedEnd__c`: `Date__c` is usually empty.
+**Present as:** columns Employee, From, To (or Date), Minutes converted to days or hours, Status. Group by employee for a team. Never show or guess the type of absence: "who is sick" is answered with who is absent ([absences.md](../../../shared/absences.md)).
+**Notes:** `Status__c` of `Time_Off__c` is free text: show it as stored and do not filter on a guessed value. Its `Type__c` holds the reason: never select or filter it. Which of `Date__c` or `Start_Date__c`/`End_Date__c` is filled depends on the integration, hence the OR. Company-wide days: `SELECT sfy24__Date__c FROM sfy24__Company_Time_Off__c WHERE sfy24__Date__c = {period}`. `sfy24__Time_Off__c` does not exist in every version: if the query fails with `INVALID_TYPE`, use only Employee Planning and say so. Run the planning query as well when the time-off table is empty and say which source answered. Filter planning on `PlannedStart__c`/`PlannedEnd__c`: `Date__c` is usually empty.
 
 ### 3. Team capacity load
 

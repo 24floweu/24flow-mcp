@@ -3,11 +3,16 @@
   "displayName": "24Flow",
   "version": "0.1.0",
   "description": "Ask questions about 24Flow on Salesforce: production orders, operations, teams, time registrations, planning and checklists. Read-only for now, via the Salesforce SObject Reads connector. Works with whichever 24Flow apps are installed in your org.",
+  "icon": "./icon.png",
   "author": {
     "name": "24Flow",
     "url": "https://24flow.eu"
   },
   "homepage": "https://docs.24flow.eu/claude-integration",
+  "repository": "https://github.com/24floweu/24flow-mcp",
+  "documentationUrl": "https://github.com/24floweu/24flow-mcp/blob/main/docs/claude-mcp-setup.md",
+  "supportUrl": "https://24flow.eu/contact/",
+  "privacyPolicyUrl": "https://github.com/24floweu/24flow-mcp/blob/main/plugins/24flow/PRIVACY.md",
   "license": "MIT",
   "keywords": [
     "salesforce",
