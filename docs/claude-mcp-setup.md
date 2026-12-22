@@ -147,7 +147,7 @@ When there is no data for a question, Claude should say so plainly, with the fil
 | Timesheets | What were my hours last week? | Name the employee linked to your user, and give the total and the hours per day for last week. Leave out time entries that are still running. |
 | Capacity and absences | Who of my team is absent this week? | List who of your team is absent this week, with the dates. Claude never says why someone is absent (sickness, vacation or other). |
 | Incidents and machines | Which incidents are open? | List the incidents that are not finished, with status, machine and team. Point out escalated incidents. |
-| Teams and skills | What are the skill gaps of my team? | Compare the skills and levels your team requires with those of its members. Name the skills nobody covers and the members below the required level. |
+| Teams and skills | What are the skill gaps of my team? | Compare the skills and levels your team requires with those of its members. Name the skills nobody covers and where training is needed. |
 | Planning | Which planner views exist, and who can see them? | List the planner views with their default zoom, and who can see each one (everyone, or the public groups named on the view). |
 | Checklists | Which checklists are still open? | List the checklists that are not completed, with the record they belong to and the checks still to do. |
 | Reports | How many hours did each team register last month? | Give one table with the hours per team, and state the period. |
@@ -207,6 +207,9 @@ Check the permissions and sharing of your Salesforce user. Claude sees only what
 
 **Claude gives no answer for "my hours" or "my team".**
 Your Salesforce user is not linked to a 24Flow employee. An administrator can link it on the employee record.
+
+**Why doesn't Claude say who is the most productive?**
+Claude does not score, rank or compare named colleagues, because such figures can affect someone's job and pay without them having a say. It gives productivity, utilisation and other figures per team, order or machine, raw hours per person sorted by name, and your own figures when you ask about yourself.
 
 **Why doesn't Claude say who is sick?**
 Whether someone is sick or on vacation is personal data, and sickness is health data. The plugin reads only the dates of an absence, never the reason, so Claude says who is absent and when. The reason stays visible in 24Flow to people who may see it.

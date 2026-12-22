@@ -212,7 +212,7 @@ FROM sfy24__Time_Entry__c
 WHERE (sfy24__ProductionOrder__r.Name = '{poName}' OR sfy24__Operation__r.sfy24__Production_Order__r.Name = '{poName}')
   AND sfy24__Stop__c != NULL
 GROUP BY sfy24__Employee__r.Name
-ORDER BY SUM(sfy24__DurationMinutes__c) DESC
+ORDER BY sfy24__Employee__r.Name
 ```
 **SOQL (planned assignments):**
 ```sql
@@ -224,7 +224,7 @@ WHERE sfy24__Operation__r.sfy24__Production_Order__r.Name = '{poName}'
 ORDER BY sfy24__Planned_Start_Date__c
 LIMIT 200
 ```
-**Present as:** two tables, "Worked (actual hours)" with Total row and "Planned" with dates. Say which is empty.
+**Present as:** two tables, "Worked (actual hours)" with Total row and "Planned" with dates, people in name order. Say which is empty. These are raw hours on the order, not a measure of the person: no ranking or comparison ([people.md](../../../shared/people.md)).
 **Notes:** the same actual query with period and details is `timesheets` recipe 15. Running entries are excluded from the hours; add them via `sfy24__Stop__c = NULL`.
 
 ### 11. My assigned operations

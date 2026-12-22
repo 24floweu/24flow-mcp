@@ -131,7 +131,7 @@ To pick up first
 - <one line per urgent item: escalated incident, red machine, late order in process, entry still running>
 
 People      <n> worked, <n> absent (<names>), <n> still clocked in (<names>)
-Hours       <total> h registered (<per person in the table below>)
+Hours       <total> h registered (<per person, in name order, in the table below>)
 In process  <n> orders · Waiting in buffer <n> orders
 Late        <n> orders past delivery date
 Incidents   <n> open (<n> escalated), <n> new this shift

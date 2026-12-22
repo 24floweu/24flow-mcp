@@ -93,7 +93,7 @@ ORDER BY DAY_ONLY(convertTimezone(sfy24__Start__c))
 
 ### 5. Week grid of a team (hours per employee per day)
 
-**Ask like:** "hours per person per day for team Assembly" · "team timesheet this week" · "who worked how much last week in Welding"
+**Ask like:** "hours per person per day for team Assembly" · "team timesheet this week" · "hours per person last week in Welding"
 **Inputs:** `{teamId}`, `{period}`
 **SOQL:**
 ```sql
@@ -105,7 +105,7 @@ WHERE sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam_
 GROUP BY sfy24__Employee__r.Name, DAY_ONLY(convertTimezone(sfy24__Start__c))
 ORDER BY sfy24__Employee__r.Name, DAY_ONLY(convertTimezone(sfy24__Start__c))
 ```
-**Present as:** pivot: rows employees, columns days, cell hours, row total and column total.
+**Present as:** pivot: rows employees in name order, columns days, cell hours, row total and column total. Raw hours only: no ranking or comparison of people ([people.md](../../../shared/people.md)).
 **Notes:** home-team definition. Up to 2,000 aggregate rows; for a month and a large team split by week.
 
 ### 6. Hours per production order
@@ -287,9 +287,9 @@ FROM sfy24__Time_Entry__c
 WHERE (sfy24__ProductionOrder__r.Name = '{poName}' OR sfy24__Operation__r.sfy24__Production_Order__r.Name = '{poName}')
   AND sfy24__Stop__c != NULL
 GROUP BY sfy24__Employee__r.Name
-ORDER BY SUM(sfy24__DurationMinutes__c) DESC
+ORDER BY sfy24__Employee__r.Name
 ```
-**Present as:** columns Employee, Hours, First day, Last day, Entries; Total row. Add "still clocked in" names from `sfy24__Stop__c = NULL` with the same WHERE.
+**Present as:** columns Employee, Hours, First day, Last day, Entries; Total row; people in name order, no ranking ([people.md](../../../shared/people.md)). Add "still clocked in" names from `sfy24__Stop__c = NULL` with the same WHERE.
 **Notes:** lifetime of the order, no period. Planned (not actual) assignments are in `sfy24__Operation_Employee__c`, see `production-orders`.
 
 ### 16. Operations I completed (confirmed stops)

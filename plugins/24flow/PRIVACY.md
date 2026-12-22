@@ -17,6 +17,7 @@ The plugin is a set of instructions (skills) that teach Claude how 24Flow stores
 - **Your own access only.** Claude signs in as you, with your own Salesforce login. It sees only what your Salesforce user may see: object permissions, field-level security and sharing all apply.
 - **Read-only.** The connection can search and read records. It cannot create, change or delete them.
 - **Personal data.** Answers can contain names of employees, registered hours, planning, skills, trainings and checklist results from your org, depending on the question.
+- **No scores or rankings of people.** The plugin tells Claude never to rate, rank or compare named employees, for example on productivity or utilisation. Figures like these are given per team, order or machine, or to users about themselves.
 - **Absences without a reason.** The plugin tells Claude to ask Salesforce only for the dates of an absence, never its type (such as sickness or vacation), and not to show the type, even when asked.
 
 ## Who is responsible

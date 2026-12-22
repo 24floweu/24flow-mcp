@@ -106,12 +106,12 @@ Optional, only when asked or clearly relevant: entries without operation and pro
 ## 5. Answer
 
 1. Headline: scope, period, number of problems and of days ready. "Team Welding, 8–14 Dec: 5 problems for 3 people, 28 days ready to approve."
-2. Problems, one line each, grouped per employee, in this form:
+2. Problems, one line each, grouped per employee in name order, in this form:
    - `Emma Stone · Tue 9 Dec · no timesheet (8h planned)`
    - `Tom Peeters · Wed 10 Dec · 6.5h instead of 8h`
    - `Jan Peeters · Sat 13 Dec · 4h without planning`
    - `Maria Rodriguez · Thu 11 Dec · still clocked in since 07:58`
-3. A table per employee: Employee, Expected h, Logged h, Difference, Problem days, Ready days, Expected from (planning / work schedule / capacity).
+3. A table per employee in name order, never sorted by the difference: Employee, Expected h, Logged h, Difference, Problem days, Ready days, Expected from (planning / work schedule / capacity). The check is about the registrations, not the person: no scores, rankings or remarks on who works more or less ([people.md](../../../shared/people.md)).
 4. What was not checked: for example "no planning for 2 people, used the work schedule", "absences from `Time_Off__c` not available in this org", "approval status is not stored in 24Flow".
 5. If the data looks like demo data (all entries created by one user on one day, comments such as "demo"), say so.
 

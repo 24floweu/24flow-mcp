@@ -13,7 +13,7 @@ Ask a question only when a name matches several records or none (see [identity.m
 
 - Markdown tables. Units in the column headers (`Hours`, `Qty`, `%`).
 - Names, not Ids: traverse relationships (`sfy24__Employee__r.Name`). Show the operation's `sfy24__Subject__c` with the production order name; operation and routing `Name` values are not meaningful to users.
-- Sort most relevant first: newest first for lists, largest first for totals, chronological for trends.
+- Sort most relevant first: newest first for lists, largest first for totals, chronological for trends. Rows that are people are always sorted by name, never by an amount ([people.md](people.md)).
 - A Total row for sums, a count in the headline for lists.
 - Business terms in table headers ("Delivery date", "Status"), not field API names.
 
