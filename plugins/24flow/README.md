@@ -58,13 +58,14 @@ This version is **read-only**. Claude can look up 24Flow data and cannot create,
 
 Later versions may support writable Salesforce MCP servers (SObject Mutations, SObject All, or Headless 360). Until those skills exist, keep using SObject Reads.
 
-- **Sends**: your Salesforce sign-in and the queries Claude writes to answer your question
+- **Sends**: your Salesforce sign-in token and the queries Claude writes to answer your question
 - **Fetches**: the matching records and field descriptions, which Claude uses in your conversation
 - **Read-only for now**: cannot create, change or delete records
 - **Your own access**: you only see what your Salesforce user is allowed to see
 - **Personal data**: answers can contain employee names, hours, absences and skills from your org. They are shown only in your conversation; the plugin stores nothing
+- **Absences without a reason**: Claude reads only the dates of an absence, never whether it is sickness, vacation or something else
 
-The plugin runs no scripts and sends nothing to 24Flow or any other service. All data goes between Claude and your Salesforce org only.
+The plugin runs no scripts and sends nothing to 24Flow or any other service. All data goes between Claude and your Salesforce org only. See [PRIVACY.md](PRIVACY.md) for the full privacy policy.
 
 If an app is not installed in your org, or you have no access to it, Claude says so instead of guessing.
 
@@ -155,4 +156,4 @@ Salesforce counts each request through its MCP servers as an Agent Action and ma
 
 ## Help
 
-[support@24flow.eu](mailto:support@24flow.eu) · [Privacy policy](https://24flow.eu/privacy-policy/)
+[support@24flow.eu](mailto:support@24flow.eu) · [Privacy policy for this plugin](PRIVACY.md) · [24Flow privacy policy](https://24flow.eu/privacy-policy/)

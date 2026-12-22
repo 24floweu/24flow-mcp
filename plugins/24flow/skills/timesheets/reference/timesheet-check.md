@@ -30,11 +30,23 @@ ORDER BY sfy24__Employee__r.Name
 
 ```sql
 -- fields: sfy24__EmployeePlanning__c, sfy24__EmployeeTeam__c
--- planned shifts and absences that touch the period
-SELECT sfy24__Employee__c, sfy24__Employee__r.Name, sfy24__Type__c, sfy24__MainType__c,
-       sfy24__PlannedStart__c, sfy24__PlannedEnd__c, sfy24__DurationMinutes__c
+-- planned shifts that touch the period
+SELECT sfy24__Employee__c, sfy24__Employee__r.Name, sfy24__PlannedStart__c, sfy24__PlannedEnd__c, sfy24__DurationMinutes__c
 FROM sfy24__EmployeePlanning__c
-WHERE sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam__c WHERE sfy24__Team__c = '{teamId}')
+WHERE sfy24__Type__c = 'DEFAULT'
+  AND sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam__c WHERE sfy24__Team__c = '{teamId}')
+  AND sfy24__PlannedStart__c < {periodEnd} AND sfy24__PlannedEnd__c > {periodStart}
+ORDER BY sfy24__Employee__r.Name, sfy24__PlannedStart__c
+LIMIT 2000
+```
+
+```sql
+-- fields: sfy24__EmployeePlanning__c, sfy24__EmployeeTeam__c
+-- absences that touch the period (dates only, never the type: see absences.md)
+SELECT sfy24__Employee__c, sfy24__Employee__r.Name, sfy24__PlannedStart__c, sfy24__PlannedEnd__c
+FROM sfy24__EmployeePlanning__c
+WHERE sfy24__Type__c IN ('VACATION', 'SICKNESS', 'OTHER')
+  AND sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam__c WHERE sfy24__Team__c = '{teamId}')
   AND sfy24__PlannedStart__c < {periodEnd} AND sfy24__PlannedEnd__c > {periodStart}
 ORDER BY sfy24__Employee__r.Name, sfy24__PlannedStart__c
 LIMIT 2000
@@ -68,10 +80,10 @@ For one employee replace the team semi-join by `= '{employeeId}'`. If the entry 
 Bucket everything per employee per calendar day (user's time zone). With more than a handful of rows, compute with a script rather than by reading the rows.
 
 - **Expected minutes** of the day, as in [expected-hours.md](../../../shared/expected-hours.md) (say which source was used per employee):
-  1. Sum of `DurationMinutes__c` of `DEFAULT` planning records starting that day.
+  1. Sum of `DurationMinutes__c` of planned shifts (`DEFAULT`) starting that day.
   2. Else the employee's `Workschedule<Weekday>Min__c`.
   3. Else daily capacity (`EmployeeTeam__c`, then `Employee__c` `CapacityRenewableDaily__c`) on Monday to Friday.
-  4. Zero on a company day off and on days covered by a `VACATION`, `SICKNESS` or `OTHER` planning record.
+  4. Zero on a company day off and on days covered by an absence. Call such a day "absent", never sickness or vacation ([absences.md](../../../shared/absences.md)).
 - **Logged minutes:** sum of `DurationMinutes__c` of closed entries (`Stop__c` filled) that start that day. All entries of the day are added up before comparing.
 - **Tolerance:** 15 minutes. Mention it; the user can ask for another.
 

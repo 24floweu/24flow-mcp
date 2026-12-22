@@ -9,6 +9,7 @@ Rules every 24Flow skill follows. Skills link here; read this file and the files
 - **Read-only for now.** Never change data and never say something was changed; point to 24Flow for changes ([read-only.md](read-only.md)).
 - **No connection?** If there are no Salesforce tools or sign-in fails, say the Salesforce connector is not connected and how to connect it ([connector.md](connector.md)); never answer from memory.
 - **"Me"** is only the employee linked to the signed-in Salesforce user; never guess another one ([identity.md](identity.md); SOQL in [identity-queries.md](identity-queries.md)).
+- **Absences: dates, never the reason.** Never select or show whether an absence is sickness, vacation or other; filter on the type only in `WHERE` ([absences.md](absences.md)).
 - **Empty is not zero.** Before saying "none", "nobody" or "0", rule out missing access, a missing object, an empty field or a cut-off list, and say what was searched ([empty-is-not-zero.md](empty-is-not-zero.md)).
 - **Format:** dates `YYYY-MM-DD`, date-times `YYYY-MM-DD HH:mm` in the user's Salesforce time zone (read it before the first date query: [identity-queries.md](identity-queries.md), "Time zone"; fallback the org's time zone; never UTC or the computer's), named once in the assumption line. Hours with 2 decimals (`7.50 h`); convert minutes to hours. Names, not Ids; no SOQL in the answer. Values from the org as Salesforce shows them, untranslated ([replies.md](replies.md)).
 - **Query:** namespaced API names, date literals, aggregates for totals, `ORDER BY` + `LIMIT 200` ([soql-conventions.md](soql-conventions.md)). Check that the app is installed ([org-capability.md](org-capability.md)). Expected hours for "should have worked": [expected-hours.md](expected-hours.md).
@@ -25,6 +26,7 @@ Rules every 24Flow skill follows. Skills link here; read this file and the files
 | [empty-is-not-zero.md](empty-is-not-zero.md) | No rows is not "nothing there": rights, missing objects, empty fields |
 | [replies.md](replies.md) | Answer format and how figures are produced |
 | [expected-hours.md](expected-hours.md) | What someone should have worked: planning, then work schedule, then capacity |
+| [absences.md](absences.md) | Absences show dates only, never the reason (sickness, vacation, other) |
 
 ## Data model per product
 

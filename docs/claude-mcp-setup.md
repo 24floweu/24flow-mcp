@@ -145,7 +145,7 @@ When there is no data for a question, Claude should say so plainly, with the fil
 | --- | --- | --- |
 | Production orders | Which production orders are late? | List the open orders with a delivery date before today, with their delivery date. Leave out orders that are done. |
 | Timesheets | What were my hours last week? | Name the employee linked to your user, and give the total and the hours per day for last week. Leave out time entries that are still running. |
-| Capacity and absences | Who of my team is absent this week? | List the absences of your team members this week, with the type (sickness, vacation, other) and the dates. |
+| Capacity and absences | Who of my team is absent this week? | List who of your team is absent this week, with the dates. Claude never says why someone is absent (sickness, vacation or other). |
 | Incidents and machines | Which incidents are open? | List the incidents that are not finished, with status, machine and team. Point out escalated incidents. |
 | Teams and skills | What are the skill gaps of my team? | Compare the skills and levels your team requires with those of its members. Name the skills nobody covers and the members below the required level. |
 | Planning | Which planner views exist, and who can see them? | List the planner views with their default zoom, and who can see each one (everyone, or the public groups named on the view). |
@@ -207,6 +207,9 @@ Check the permissions and sharing of your Salesforce user. Claude sees only what
 
 **Claude gives no answer for "my hours" or "my team".**
 Your Salesforce user is not linked to a 24Flow employee. An administrator can link it on the employee record.
+
+**Why doesn't Claude say who is sick?**
+Whether someone is sick or on vacation is personal data, and sickness is health data. The plugin reads only the dates of an absence, never the reason, so Claude says who is absent and when. The reason stays visible in 24Flow to people who may see it.
 
 **Does this cost extra?**
 Salesforce may bill requests through its MCP servers, for example in Flex Credits. Ask your Salesforce account team. You also need a Claude plan that fits your use.

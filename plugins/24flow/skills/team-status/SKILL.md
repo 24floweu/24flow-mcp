@@ -1,6 +1,6 @@
 ---
 name: team-status
-description: Gives the status of a 24Factory team or the whole shop floor across all topics at once - late orders, work in process and buffer, hours registered and who is clocked in, absences, capacity load, open incidents and machines with a problem - as a short status overview or as a shift handover report. Use when a question does not name one topic, e.g. "how is team Assembly doing", "status of Welding", "anything I should worry about today", "are we on track this week", "what's going on on the shop floor", and for handovers: "make a handover for Welding", "my shift is ending, what do I hand over", "summary of the early shift". For a question about one topic use that topic's skill.
+description: 'Gives the status of a 24Factory team or the whole shop floor across all topics at once - late orders, work in process and buffer, hours registered and who is clocked in, absences, capacity load, open incidents and machines with a problem - as a short status overview or as a shift handover report. Use when a question does not name one topic, e.g. "how is team Assembly doing", "status of Welding", "anything I should worry about today", "are we on track this week", "what''s going on on the shop floor", and for handovers: "make a handover for Welding", "my shift is ending, what do I hand over", "summary of the early shift". For a question about one topic use that topic''s skill.'
 ---
 
 # Team status
@@ -61,7 +61,7 @@ WHERE sfy24__Stop__c != NULL AND sfy24__Start__c >= {dayStart} AND sfy24__Start_
 ```sql
 -- fields: sfy24__EmployeePlanning__c, sfy24__EmployeeTeam__c
 -- 4 absent today (names needed, so rows)
-SELECT sfy24__Employee__r.Name, sfy24__Type__c FROM sfy24__EmployeePlanning__c
+SELECT sfy24__Employee__r.Name, sfy24__PlannedStart__c, sfy24__PlannedEnd__c FROM sfy24__EmployeePlanning__c
 WHERE sfy24__Type__c IN ('VACATION','SICKNESS','OTHER') AND sfy24__PlannedStart__c < {dayEnd} AND sfy24__PlannedEnd__c > {dayStart}
   AND sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam__c WHERE sfy24__Team__c = '{teamId}')
 ```
