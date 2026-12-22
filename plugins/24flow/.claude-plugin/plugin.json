@@ -8,7 +8,7 @@
     "name": "24Flow",
     "url": "https://24flow.eu"
   },
-  "homepage": "https://docs.24flow.eu/claude-integration",
+  "homepage": "https://24flow.eu",
   "repository": "https://github.com/24floweu/24flow-mcp",
   "documentationUrl": "https://github.com/24floweu/24flow-mcp/blob/main/docs/claude-mcp-setup.md",
   "supportUrl": "https://24flow.eu/contact/",

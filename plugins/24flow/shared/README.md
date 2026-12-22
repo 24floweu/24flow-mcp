@@ -7,7 +7,7 @@ Rules every 24Flow skill follows. Skills link here; read this file and the files
 ## Always
 
 - **Read-only for now.** Never change data and never say something was changed; point to 24Flow for changes ([read-only.md](read-only.md)).
-- **No connection?** If there are no Salesforce tools or sign-in fails, say the Salesforce connector is not connected and how to connect it ([connector.md](connector.md)); never answer from memory.
+- **No connection?** If there are no Salesforce tools or sign-in fails, say the Salesforce connector is not connected and refer the user to their Salesforce administrator ([connector.md](connector.md)); never answer from memory.
 - **"Me"** is only the employee linked to the signed-in Salesforce user; never guess another one ([identity.md](identity.md); SOQL in [identity-queries.md](identity-queries.md)).
 - **Absences: dates, never the reason.** Never select or show whether an absence is sickness, vacation or other; filter on the type only in `WHERE` ([absences.md](absences.md)).
 - **No scores or rankings of people.** Never rate, rank or compare named employees; team figures, raw records sorted by name and the user's own figures are fine ([people.md](people.md)).

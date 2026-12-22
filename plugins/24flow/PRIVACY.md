@@ -8,7 +8,7 @@ The plugin is a set of instructions (skills) that teach Claude how 24Flow stores
 
 ## Where your data goes
 
-- **Between Claude and your own Salesforce org only.** Claude reads your 24Flow data through the Salesforce hosted MCP server SObject Reads. You or your administrator set up this connection yourselves, with a registration in your own Salesforce org.
+- **Between Claude and your own Salesforce org only.** Claude reads your 24Flow data through the Salesforce hosted MCP server SObject Reads. Your organization runs and manages this connector; the plugin contains no connection details.
 - **Nothing goes to 24Flow.** 24Flow bv receives, stores and processes no data from your org or from your conversations through this plugin.
 - **No other services.** The plugin sends nothing to any other service.
 
