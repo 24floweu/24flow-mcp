@@ -41,7 +41,7 @@ Skills are jobs. Product notes (objects, fields, statuses) live in `shared/produ
 | **production-orders** | open and late orders, operations, team buffer and work in process, how many orders can be released, material, POLCA |
 | **timesheets** | hours, who is clocked in, missing registrations, timesheet check against planning |
 | **incidents-equipment** | machines with problems, open incidents, recurring problems |
-| **reports** | KPIs: utilisation, throughput, lead time, on-time delivery, scrap, OEE |
+| **reports** | KPIs per team, order or machine: utilisation, throughput, lead time, on-time delivery, scrap, OEE |
 | **teams-skills** | team members, skills, skill gaps, open trainings |
 | **capacity** | who is available, absences, team capacity load |
 | **planned-work** | what is planned for a team, person or resource; planner views |
@@ -140,6 +140,7 @@ Salesforce counts each request through its MCP servers as an Agent Action and ma
 - No period given? Time questions use **this week**. The answer states the period.
 - For now it cannot release orders, approve timesheets, start/stop time, or change settings. It can show the data for those actions.
 - "My hours" / "my team" need the Salesforce user linked to a 24Flow employee.
+- No scores or rankings of people: Claude does not rate, rank or compare named colleagues (for example "who is the most productive"). It gives figures per team, order or machine, raw hours per person sorted by name, and your own figures.
 
 ## Troubleshooting
 

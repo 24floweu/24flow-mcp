@@ -2,11 +2,11 @@
 
 Conventions: `{period}` is a SOQL date literal (`THIS_WEEK`, `LAST_MONTH`, `LAST_N_MONTHS:3`, `THIS_QUARTER`, `THIS_YEAR`), `{teamId}` / `{employeeId}` come from [identity.md](../../../shared/identity.md). All objects and fields carry the `sfy24__` prefix. Remove the `-- fields` comment line before running. Minutes are converted to hours (/ 60) in the presentation. Every sum of time entries excludes running entries with `sfy24__Stop__c != NULL`.
 
-Index: 1 hours per employee per week · 2 hours per team per month · 3 hours per production order versus estimated · 4 utilisation versus capacity · 5 throughput: operations finished per team per week · 6 output quantity per team per week · 7 production order lead time · 8 on-time delivery rate · 9 scrap by reason and by operation · 10 scrap rate from output traces · 11 oEE per equipment · 12 activity mix per month · 13 open backlog hours per team · 14 productivity per employee (quantity per hour).
+Index: 1 hours per employee per week · 2 hours per team per month · 3 hours per production order versus estimated · 4 utilisation of a team (or my own) versus capacity · 5 throughput: operations finished per team per week · 6 output quantity per team per week · 7 production order lead time · 8 on-time delivery rate · 9 scrap by reason and by operation · 10 scrap rate from output traces · 11 oEE per equipment · 12 activity mix per month · 13 open backlog hours per team · 14 productivity of a team or my own (quantity per hour). No recipe scores or ranks named employees ([people.md](../../../shared/people.md)).
 
 ### 1. Hours per employee per week
 
-**Ask like:** "hours per employee per week last month" · "weekly hours of my team" · "who worked most hours this quarter"
+**Ask like:** "hours per employee per week last month" · "weekly hours of my team" · "my hours per week this quarter"
 **Inputs:** `{period}` (default `LAST_N_WEEKS:4`); optional `{teamId}` (home team)
 **SOQL:**
 ```sql
@@ -19,7 +19,7 @@ WHERE sfy24__Start__c = {period} AND sfy24__Stop__c != NULL
 GROUP BY sfy24__Employee__r.Name, CALENDAR_YEAR(convertTimezone(sfy24__Start__c)), WEEK_IN_YEAR(convertTimezone(sfy24__Start__c))
 ORDER BY sfy24__Employee__r.Name, CALENDAR_YEAR(convertTimezone(sfy24__Start__c)), WEEK_IN_YEAR(convertTimezone(sfy24__Start__c))
 ```
-**Present as:** pivot rows employees, columns weeks ("wk 47"), cells hours, row and column totals; chart: stacked or grouped bar per week.
+**Present as:** pivot rows employees in name order, columns weeks ("wk 47"), cells hours, row and column totals. Raw hours only: no ranking, no utilisation per person, no remarks on who worked more or less ([people.md](../../../shared/people.md)). Chart: team total per week only, never one bar or line per person.
 **Notes:** drop the team clause for everyone (watch the 2,000-group limit: split the period). `WEEK_IN_YEAR` counts from 1 January, not ISO weeks. `LAST_N_WEEKS:4` is a valid literal.
 
 ### 2. Hours per team per month
@@ -64,10 +64,10 @@ ORDER BY sfy24__Production_Order__r.Name
 **Present as:** columns PO, Estimated h, Actual h, Variance h, Variance %; sort by variance descending; flag over +10 %. Total row. Chart: grouped bar estimated vs actual.
 **Notes:** add `AND sfy24__Production_Order__r.Name = '{poName}'` (estimated) and the same on the actual path for one order. Convert `unit` Minutes to hours before adding. For orders still in progress the comparison is partial: label them. Operations without estimate (null) count as 0 estimated. `sfy24__Duration__c` on the operation is a stored effective duration that may be filled by an integration: do not use it instead of the time entries.
 
-### 4. Utilisation versus capacity
+### 4. Utilisation of a team (or my own) versus capacity
 
-**Ask like:** "utilisation of team Assembly this month" · "how busy was Jan Peeters last week" · "are we using our capacity"
-**Inputs:** `{teamId}`, `{period}` (default `LAST_MONTH`)
+**Ask like:** "utilisation of team Assembly this month" · "my utilisation last week" · "are we using our capacity"
+**Inputs:** `{teamId}` (or `{employeeId}` of the signed-in user for "my utilisation"), `{period}` (default `LAST_MONTH`)
 **SOQL (logged minutes per member):**
 ```sql
 -- fields: sfy24__Time_Entry__c, sfy24__EmployeeTeam__c
@@ -91,8 +91,8 @@ ORDER BY sfy24__Employee__r.Name
 -- fields: sfy24__Company_Time_Off__c
 SELECT sfy24__Date__c FROM sfy24__Company_Time_Off__c WHERE sfy24__Date__c = {period} ORDER BY sfy24__Date__c
 ```
-**Present as:** columns Employee, Capacity h (daily capacity x working days), Logged h, Utilisation %; team total row (sum logged / sum capacity). Chart: bar with a 100 % line.
-**Notes:** capacity per employee and day follows [expected-hours.md](../../../shared/expected-hours.md): Employee Planning, then the work schedule, then `CapacityRenewableDaily__c` (`EmployeeTeam__c`, else `Employee__c`). `CapacityRenewableDaily__c` is often empty, so run the planning and work schedule queries from that file before falling back to the capacity query above. Subtract absences (`capacity` recipe 2) and company days. State which source was used per employee. Employees without any source are shown as "no capacity set", not as 0. Parallel entries can push utilisation above 100 %.
+**Present as:** the team total only: Capacity h (daily capacity x working days, summed over the members), Logged h, Utilisation %, plus a row per week for a trend. The per-member queries only feed the team total: never show utilisation per named colleague ([people.md](../../../shared/people.md)). For "my utilisation" show the user's own row only. Chart: bar per week with a 100 % line.
+**Notes:** capacity per employee and day follows [expected-hours.md](../../../shared/expected-hours.md): Employee Planning, then the work schedule, then `CapacityRenewableDaily__c` (`EmployeeTeam__c`, else `Employee__c`). `CapacityRenewableDaily__c` is often empty, so run the planning and work schedule queries from that file before falling back to the capacity query above. Subtract absences (`capacity` recipe 2) and company days. State which sources were used. Members without any source are left out of the total: say how many, without naming them as a problem. Parallel entries can push utilisation above 100 %.
 
 ### 5. Throughput: operations finished per team per week
 
@@ -269,20 +269,22 @@ ORDER BY sfy24__Team__r.Name
 **Present as:** columns Team, Open operations, Estimated hours (Minutes divided by 60 plus Hours), Daily capacity (`sfy24__Team__c.sfy24__CapacityRenewableDaily__c` in hours), Days of work = hours / daily capacity. Chart: bar of estimated hours.
 **Notes:** estimates are totals, not remaining work; mention that partly done operations are counted fully. Operations without team appear as "(no team)".
 
-### 14. Productivity per employee (quantity per hour)
+### 14. Productivity of a team or my own (quantity per hour)
 
-**Ask like:** "output per hour per employee" · "who produces the most pieces per hour" · "my productivity this month"
-**Inputs:** `{period}` (default `LAST_MONTH`); optional `{employeeId}`
-**SOQL:**
+**Ask like:** "output per hour of team Assembly" · "pieces per hour per week in Welding" · "my productivity this month"
+**Inputs:** `{period}` (default `LAST_MONTH`); `{teamId}`, or `{employeeId}` of the signed-in user only
+**SOQL (team, per week):**
 ```sql
--- fields: sfy24__Time_Entry__c, sfy24__Employee__c
-SELECT sfy24__Employee__r.Name emp, SUM(sfy24__Quantity_Completed__c) qty, SUM(sfy24__DurationMinutes__c) mins
+-- fields: sfy24__Time_Entry__c, sfy24__EmployeeTeam__c
+SELECT CALENDAR_YEAR(convertTimezone(sfy24__Start__c)) yr, WEEK_IN_YEAR(convertTimezone(sfy24__Start__c)) wk,
+       SUM(sfy24__Quantity_Completed__c) qty, SUM(sfy24__DurationMinutes__c) mins
 FROM sfy24__Time_Entry__c
 WHERE sfy24__Start__c = {period} AND sfy24__Stop__c != NULL AND sfy24__Quantity_Completed__c > 0
-GROUP BY sfy24__Employee__r.Name
+  AND sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam__c WHERE sfy24__Team__c = '{teamId}')
+GROUP BY CALENDAR_YEAR(convertTimezone(sfy24__Start__c)), WEEK_IN_YEAR(convertTimezone(sfy24__Start__c))
 HAVING SUM(sfy24__DurationMinutes__c) > 0
-ORDER BY SUM(sfy24__Quantity_Completed__c) DESC
-LIMIT 100
+ORDER BY CALENDAR_YEAR(convertTimezone(sfy24__Start__c)), WEEK_IN_YEAR(convertTimezone(sfy24__Start__c))
 ```
-**Present as:** columns Employee, Quantity, Hours (on entries with quantity), Qty per hour; Total row. Chart: bar of qty per hour.
-**Notes:** only entries that carry a quantity are counted, in both numerator and denominator, so employees on setup or indirect work are not penalised. Different operations and products are not comparable: use it for trend per person, not ranking, and say so. Add `AND sfy24__Employee__c = '{employeeId}'` for one person.
+**SOQL (my own):** the same query with `AND sfy24__Employee__c = '{employeeId}'` in place of the team semi-join, where `{employeeId}` is the employee linked to the signed-in user ([identity.md](../../../shared/identity.md)).
+**Present as:** columns Week, Quantity, Hours (on entries with quantity), Qty per hour; Total row. Chart: line of qty per hour per week.
+**Notes:** only entries that carry a quantity are counted, in both numerator and denominator, so setup and indirect work do not lower the figure. Different operations and products are not comparable: use it as a trend and say so. There is no version per named colleague: asked for "who produces the most" or productivity of another person, say the plugin does not score or rank colleagues and offer the team figure ([people.md](../../../shared/people.md)).

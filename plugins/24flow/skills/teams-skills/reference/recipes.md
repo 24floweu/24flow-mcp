@@ -38,10 +38,10 @@ ORDER BY sfy24__Team__r.Name
 SELECT sfy24__Employee__r.Name, sfy24__Skill__r.Name, sfy24__Skill_Level__c
 FROM sfy24__Employee_Skill_Assignment__c
 WHERE sfy24__Skill__r.Name LIKE '%{skillName}%' AND sfy24__Skill_Level__c IN ({levels})
-ORDER BY sfy24__Skill__r.Name, sfy24__Skill_Level__c DESC, sfy24__Employee__r.Name
+ORDER BY sfy24__Skill__r.Name, sfy24__Employee__r.Name
 LIMIT 200
 ```
-**Present as:** columns Skill, Employee, Level; group by skill if several match. Count in headline.
+**Present as:** columns Skill, Employee, Level; people in name order, grouped by skill if several match. Count in headline. Show levels as recorded; do not rank people by level ([people.md](../../../shared/people.md)).
 **Notes:** levels are `Level 1` to `Level 4` (Level 4 highest). If the user gives no level, remove the `IN` line. If several skills match the pattern, list them and keep the grouping. To restrict to a team: `AND sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam__c WHERE sfy24__Team__c = '{teamId}')`.
 
 ### 3. Skills required by a team and who covers them
@@ -65,7 +65,7 @@ WHERE sfy24__Employee__c IN (SELECT sfy24__Employee__c FROM sfy24__EmployeeTeam_
 ORDER BY sfy24__Skill__r.Name, sfy24__Employee__r.Name
 LIMIT 200
 ```
-**Present as:** matrix skills (rows) by employees (columns) with levels; mark required level per skill and flag skills where nobody reaches it.
+**Present as:** matrix skills (rows) by employees (columns, in name order) with levels; mark required level per skill and flag skills where nobody reaches it. Describe gaps as training needs of the team ("Assembly L2: 1 member below the required level"), not as a judgement or ranking of people ([people.md](../../../shared/people.md)).
 **Notes:** `SkillLevel__c` on `TeamSkill__c` is the level needed to be part of the team. Compare level strings by number (Level 3 > Level 2).
 
 ### 4. Open trainings
