@@ -1,10 +1,22 @@
 # Connecting Claude to 24Flow
 
-This page explains how to connect Claude to your 24Flow data in Salesforce with the 24Flow plugin, and how to check that it works. Set it up in a sandbox first, and switch it on in production once you are happy with the results.
+You can ask Claude questions about your 24Flow data in plain language, and let it look things up for you. This page explains what your Salesforce administrator and your Claude owner set up once, how each user connects, and how to check that it works.
 
-## Why this setup
+## Why connect 24Flow with Claude
 
-The 24Flow plugin teaches Claude the 24Flow data model: which objects and fields hold production orders, time registrations, planning and checklists, and how to answer questions about them. The data itself comes from Salesforce through a hosted MCP server, with each user's own login. You need both: the plugin in Claude, and the connection to your org.
+24Flow runs on Salesforce. Salesforce offers a secure way for AI assistants such as Claude to reach your data, called MCP (Model Context Protocol). The 24Flow plugin teaches Claude how 24Flow works: where production orders, time registrations, planning and checklists are stored, and how to answer questions about them.
+
+- **Nothing for users to install.** Salesforce hosts the connection. Once it is set up, it works in Claude on the web, in the desktop app and on your phone.
+- **Your own login.** Every user connects with their own Salesforce login. Claude sees what that user is allowed to see in 24Flow, and nothing more.
+- **Claude can only read.** The plugin uses a read-only connection: Claude looks things up, but cannot change anything.
+
+Examples of what you can ask once you are connected:
+
+- "Which production orders are late?"
+- "What is planned for team Assembly next week?"
+- "How many hours did each team register last month?"
+
+What Claude can answer depends on the data in your org and on your own permissions.
 
 ## Words you will come across
 
@@ -17,13 +29,14 @@ The 24Flow plugin teaches Claude the 24Flow data model: which objects and fields
 | Connector        | The entry you add in Claude so that it can use the MCP server.                                                                             |
 | Server URL       | The web address of the MCP server. Production and each sandbox have their own.                                                             |
 | Consumer Key     | The identifier of the agent. You give it to Claude as the OAuth client ID. It is not a password.                                           |
+| Permission set   | A way to give a group of users access to something in Salesforce. Here it decides who may use Claude with 24Flow.                          |
 | Consumer Secret  | The password of the agent. You give it to Claude as the OAuth client secret. Share it only with the person who adds the connector.         |
 
 ## Who does what
 
 | Who                                | What                                                                 | How often     |
 | ---------------------------------- | -------------------------------------------------------------------- | ------------- |
-| Salesforce administrator           | Switches on SObject Reads and registers Claude in the Headless Toolkit | Once per org  |
+| Salesforce administrator           | Switches on SObject Reads, registers Claude and chooses who may connect | Once per org  |
 | Owner of your Claude organization  | Adds the 24Flow plugin and the Salesforce connector                  | Once          |
 | Each user                          | Connects with their own Salesforce login                             | Once per user |
 
@@ -33,13 +46,26 @@ The 24Flow plugin teaches Claude the 24Flow data model: which objects and fields
 - **24Flow:** at least one 24Flow app installed, and users who have its permission sets, so that they can see the 24Flow objects and fields.
 - **Claude:** a Team or Enterprise plan, with an owner who adds the plugin and the connector for the organization. Each user needs their own Claude account.
 
+## Which MCP server to use
+
+Salesforce offers several MCP servers. This version of the 24Flow plugin supports **SObject Reads** only: Claude can search and read, and cannot change anything. Support for servers that can change data may follow in a later version, once the plugin can do that safely.
+
+| Server | What Claude can do | Supported by the plugin |
+| --- | --- | --- |
+| SObject Reads | Search and read records | Yes |
+| SObject Mutations | Read, create and update records | Not yet |
+| SObject All | Read, create, update and delete records | Not yet |
+| Headless360 (H360) | Read and change data, and change the setup of your org (beta) | Not yet |
+
+Switch on only SObject Reads for now.
+
 ## Points to know before you start
 
-**The plugin is read-only.** Use only the SObject Reads server. Do not activate Headless360 (H360) or the SObject All, Mutations or Deletes servers with this plugin version.
+**Test in a sandbox first.** Set everything up in a sandbox and try it there before you switch it on in production.
 
 **Claude sees what the user sees.** Every user connects with their own Salesforce login. Object permissions, field-level security and sharing apply, so Claude never sees more than that user.
 
-**You can no longer create the External Client App yourself.** Since 8 December 2026, a manually created External Client App cannot get the `mcp_api` scope for new connections. Register Claude as an agent in the Headless Toolkit instead (Salesforce setup, step 4). Existing apps keep working until 8 December 2027.
+**You can no longer create the External Client App yourself.** Since 8 December 2026, a manually created External Client App cannot get the `mcp_api` scope for new connections. Register Claude as an agent in the Headless Toolkit instead (Salesforce setup, step 5). Existing apps keep working until 8 December 2027.
 
 **Every request is logged and may be billed.** Each request runs as the logged-in user, shows that user in the audit trail and appears as `SALESFORCE_HOSTED_MCP` in the API logs. It counts towards the org's API limits, and Salesforce may bill it as an Agent Action, for example in Flex Credits. Check with your Salesforce account team. The plugin keeps the number of requests low: it lets Salesforce calculate totals and limits the number of rows it fetches.
 
@@ -47,15 +73,17 @@ The 24Flow plugin teaches Claude the 24Flow data model: which objects and fields
 
 ## Setting it up in Salesforce (for your administrator)
 
-Log in to the org as a System Administrator.
+Log in to the org as a System Administrator. Follow the steps in this order: users must have the permission set (step 2) before you restrict the agent to it (step 5).
 
 1. **Give yourself access to the Headless Toolkit.** In Setup, search for **Permission Sets** in the Quick Find box and open **Manage Headless Toolkit**. Click **Manage Assignments**, then **Add Assignment**, select your user and click **Assign**.
 
-2. **Switch on the SObject Reads server.** In Setup, search for **MCP Servers** in the Quick Find box. If the page shows **Enable MCP Service**, switch it on. Open **SObject Reads** and click **Activate**. Activation can take about 2 minutes.
+2. **Create a permission set for Claude users.** In Setup, open **Permission Sets** and click **New**. Label it `Claude MCP User`, leave **License** on **None** and save. Click **Manage Assignments**, then **Add Assignment**, and select the users who may use Claude with 24Flow. The permission set gives no extra rights in 24Flow. It only decides who may connect.
 
-3. **Copy the Server URL.** On the SObject Reads page, copy the Server URL. It is different for production and for each sandbox, so always copy it from the org you are connecting.
+3. **Switch on the SObject Reads server.** In Setup, search for **MCP Servers** in the Quick Find box. If the page shows **Enable MCP Service**, switch it on. Open **SObject Reads** and click **Activate**. Activation can take about 2 minutes.
 
-4. **Register Claude as an agent.** Open the App Launcher and start **Headless Toolkit**. On **Register an agent**, click **Start Registration** and fill in:
+4. **Copy the Server URL.** On the SObject Reads page, copy the Server URL. It is different for production and for each sandbox, so always copy it from the org you are connecting.
+
+5. **Register Claude as an agent.** Open the App Launcher and start **Headless Toolkit**. On **Register an agent**, click **Start Registration** and fill in:
 
    | Field          | Value                                                                                   |
    | -------------- | --------------------------------------------------------------------------------------- |
@@ -63,18 +91,20 @@ Log in to the org as a System Administrator.
    | Where it runs  | On the provider's server                                                                |
    | Authentication | With Salesforce (OAuth)                                                                 |
    | Redirect URL   | `https://claude.ai/api/mcp/auth_callback`                                               |
-   | Permission set | Optional: only users with this permission set may connect. Leave empty to allow everyone. |
+   | Permission set | `Claude MCP User` (step 2). Only users with this permission set may connect.             |
    | Scope          | Leave empty, so Claude can read all objects, including the 24Flow (`sfy24__`) objects   |
 
    This Redirect URL is the same for Claude on the web and the desktop app.
 
-5. **Copy the Consumer Key and Consumer Secret.** In the Headless Toolkit app, open **Agent Identity** and select `Claude 24Flow`. Under **Authentication**, click **View in Setup** next to **Consumer Key & Secret** and copy both. Salesforce may ask you to confirm your identity first. Treat the secret like a password: give it only to the person who adds the connector in Claude.
+6. **Copy the Consumer Key and Consumer Secret.** In the Headless Toolkit app, open **Agent Identity** and select `Claude 24Flow`. Under **Authentication**, click **View in Setup** next to **Consumer Key & Secret** and copy both. Salesforce may ask you to confirm your identity first. Treat the secret like a password: give it only to the person who adds the connector in Claude.
+
+Test with one user before you roll out: connect as described below and check that Claude names the right user and the right org.
 
 ## Setting it up in Claude (for the owner of your Claude organization)
 
 These steps work the same in Claude on the web (in your browser) and in the Claude desktop app. Both use the same Claude account: what you add in one also shows up in the other, and in the Claude mobile app.
 
-You need the Server URL, the Consumer Key and the Consumer Secret from your Salesforce administrator (Salesforce setup, steps 3 and 5).
+You need the Server URL, the Consumer Key and the Consumer Secret from your Salesforce administrator (Salesforce setup, steps 4 and 6).
 
 1. **Add the 24Flow plugin.** Go to **Organization settings**, then **Plugins & skills**, click **Add** and add the 24Flow plugin. Set it to **Installed by default** so that every member has it.
 
@@ -82,12 +112,12 @@ You need the Server URL, the Consumer Key and the Consumer Secret from your Sale
 
    | Field          | Value                                                 |
    | -------------- | ----------------------------------------------------- |
-   | Server URL     | the Server URL (Salesforce setup, step 3)            |
+   | Server URL     | the Server URL (Salesforce setup, step 4)            |
    | Name           | `24Flow Salesforce`                                   |
    | Sign-in method | OAuth (Claude detects it)                             |
    | OAuth client   | your own client, **not** Automatic registration (DCR) |
-   | Client ID      | the Consumer Key (Salesforce setup, step 5)          |
-   | Client secret  | the Consumer Secret (Salesforce setup, step 5)       |
+   | Client ID      | the Consumer Key (Salesforce setup, step 6)          |
+   | Client secret  | the Consumer Secret (Salesforce setup, step 6)       |
 
    Salesforce does not support automatic registration: with DCR, logging in fails. The authentication settings cannot be changed later. To fix a wrong value, remove the connector and add it again.
 
@@ -127,11 +157,26 @@ When there is no data for a question, Claude should say so plainly, with the fil
 
 ## Frequently asked questions
 
+**Do I need to install anything?**
+No. The owner of your Claude organization adds the plugin and the connector. You only click Connect and log in. It then works on the web, in the desktop app and on your phone.
+
+**Can Claude see more than I can?**
+No. Claude works with your own Salesforce login and has the same permissions as you.
+
+**Can Claude change or delete our data?**
+No. The plugin uses the SObject Reads server, which can only search and read.
+
+**Claude asks me to log in again. Is something wrong?**
+No. Your connection to Salesforce has expired. Click Connect, log in again and continue.
+
+**Claude says the server cannot be found.**
+The SObject Reads server is not switched on, or the Server URL is incomplete. Ask your administrator to check that the server is active and to send the Server URL again.
+
 **I get "redirect_uri_mismatch" when I log in.**
-The Redirect URL of the agent does not match `https://claude.ai/api/mcp/auth_callback` exactly (Salesforce setup, step 4), or the agent was registered less than 30 minutes ago.
+The Redirect URL of the agent does not match `https://claude.ai/api/mcp/auth_callback` exactly (Salesforce setup, step 5), or the agent was registered less than 30 minutes ago.
 
 **Logging in fails, and the agent was registered to run "On the user's local machine".**
-That setting and the Redirect URL `http://localhost:53280/callback` are for Claude Code only. For Claude on the web or desktop, register an agent that runs on the provider's server, with the Redirect URL from the Salesforce setup, step 4, and use its Consumer Key and Consumer Secret.
+That setting and the Redirect URL `http://localhost:53280/callback` are for Claude Code only. For Claude on the web or desktop, register an agent that runs on the provider's server, with the Redirect URL from the Salesforce setup, step 5, and use its Consumer Key and Consumer Secret.
 
 **I don't see Organization settings in Claude.**
 Only owners of your Claude organization can add plugins and connectors for everyone. Ask an owner to do the steps under "Setting it up in Claude".
@@ -152,7 +197,7 @@ The connector has no Consumer Key, or the wrong one. Remove the connector and ad
 The SObject Reads server is not active, or the Server URL is wrong. Check the server in Setup, then **MCP Servers**, and copy the Server URL again.
 
 **I see "You can't add the MCP OAuth scope to this external client app".**
-You are creating an External Client App yourself. Register an agent in the Headless Toolkit instead (Salesforce setup, step 4).
+You are creating an External Client App yourself. Register an agent in the Headless Toolkit instead (Salesforce setup, step 5).
 
 **I am not allowed to connect.**
 The agent has a permission set, and your user does not have it. Ask your Salesforce administrator.
@@ -167,10 +212,18 @@ Your Salesforce user is not linked to a 24Flow employee. An administrator can li
 Salesforce may bill requests through its MCP servers, for example in Flex Credits. Ask your Salesforce account team. You also need a Claude plan that fits your use.
 
 **Claude names a different org than I expected.**
-The connector uses the Server URL of another org, for example production instead of a sandbox. Copy the Server URL again from the org you want (Salesforce setup, step 3), then remove the connector and add it again.
+The connector uses the Server URL of another org, for example production instead of a sandbox. Copy the Server URL again from the org you want (Salesforce setup, step 4), then remove the connector and add it again.
 
 **How do we take access away?**
-For one user, remove the permission set from that user (if the agent has one). For everyone, deactivate the SObject Reads server in Salesforce or remove the connector in Claude.
+For one user, remove the `Claude MCP User` permission set from that user. For everyone, deactivate the SObject Reads server in Salesforce or remove the connector in Claude.
+
+## More information
+
+- https://24flow.atlassian.net/wiki/spaces/2CD/pages/5343117324
+- https://24flow.atlassian.net/wiki/spaces/2CD/pages/3836575745
+- https://24flow.atlassian.net/wiki/spaces/2CD/pages/3836051464
+
+Questions? Contact 24Flow support at [support@24flow.eu](mailto:support@24flow.eu).
 
 ## Claude Code (for developers)
 
@@ -178,7 +231,7 @@ This section is not needed for Claude on the web or desktop.
 
 Claude Code connects from your own computer, so it needs its own agent with a local Redirect URL.
 
-1. **Register an agent for Claude Code.** In the Headless Toolkit app, register a second agent as in the Salesforce setup, step 4, with these differences:
+1. **Register an agent for Claude Code.** In the Headless Toolkit app, register a second agent as in the Salesforce setup, step 5, with these differences:
 
    | Field         | Value                             |
    | ------------- | --------------------------------- |
@@ -186,11 +239,11 @@ Claude Code connects from your own computer, so it needs its own agent with a lo
    | Where it runs | On the user's local machine       |
    | Redirect URL  | `http://localhost:53280/callback` |
 
-   Copy its Consumer Key and Consumer Secret as in the Salesforce setup, step 5.
+   Copy its Consumer Key and Consumer Secret as in the Salesforce setup, step 6.
 
 2. **Install the 24Flow plugin** in Claude Code with `/plugin`.
 
-3. **Add the connector**, with the Server URL (Salesforce setup, step 3) and the Consumer Key of the Claude Code agent:
+3. **Add the connector**, with the Server URL (Salesforce setup, step 4) and the Consumer Key of the Claude Code agent:
 
    ```
    claude mcp add --transport http salesforce <SERVER_URL> --client-id <CONSUMER_KEY> --client-secret --callback-port 53280
