@@ -98,7 +98,7 @@ One headline sentence with the verdict and the one or two things that need atten
 | Area | Now |
 |---|---|
 | Orders | <n> late (oldest delivery <date>) · <n> in process · <n> waiting in buffer |
-| People | <n> clocked in · <n> absent (<names, type>) |
+| People | <n> clocked in · <n> absent (<names>) |
 | Hours | <total> h registered today |
 | Capacity | days above 80 % (<date> <n> %), or "below 80 % all days" |
 | Incidents | <n> open (<n> escalated) |
@@ -130,7 +130,7 @@ Shift handover: <from team> → <next team or "next shift">
 To pick up first
 - <one line per urgent item: escalated incident, red machine, late order in process, entry still running>
 
-People      <n> worked, <n> absent (<names, type>), <n> still clocked in (<names>)
+People      <n> worked, <n> absent (<names>), <n> still clocked in (<names>)
 Hours       <total> h registered (<per person in the table below>)
 In process  <n> orders · Waiting in buffer <n> orders
 Late        <n> orders past delivery date
