@@ -43,8 +43,16 @@ WHERE sfy24__Delivery_Date__c < TODAY AND sfy24__ProductionOrder_Status__c != 'D
 ORDER BY sfy24__Delivery_Date__c
 LIMIT 200
 ```
-**Present as:** columns PO, Customer, Product, Status, Delivery date, Days late (today minus delivery date), Capacity problem. Headline count and oldest.
-**Notes:** "at risk" = `sfy24__Delivery_Date__c = NEXT_N_DAYS:7` with the same status filter. To see why an order is late, run recipe 3. For one team: orders with open operations of the team need `Id IN (SELECT sfy24__Production_Order__c FROM sfy24__Operation__c WHERE sfy24__Team__c = '{teamId}' AND sfy24__Is_Finished__c = FALSE)` (one semi-join on another object, allowed).
+**SOQL (open orders without a delivery date, always run this too):**
+```sql
+-- fields: sfy24__ProductionOrder__c
+SELECT sfy24__ProductionOrder_Status__c status, COUNT(Id) n
+FROM sfy24__ProductionOrder__c
+WHERE sfy24__Delivery_Date__c = NULL AND sfy24__ProductionOrder_Status__c != 'Done' AND sfy24__IsFinished__c = FALSE
+GROUP BY sfy24__ProductionOrder_Status__c
+```
+**Present as:** columns PO, Customer, Product, Status, Delivery date, Days late (today minus delivery date), Capacity problem. Headline count and oldest. When the second query returns rows, say directly under the headline: "61 open orders have no delivery date (60 In Progress, 1 Released), so I cannot tell whether they are late." Never call them late or on time.
+**Notes:** "at risk" = `sfy24__Delivery_Date__c = NEXT_N_DAYS:7` with the same status filter; report the orders without a delivery date there too. To see why an order is late, run recipe 3. For one team: orders with open operations of the team need `Id IN (SELECT sfy24__Production_Order__c FROM sfy24__Operation__c WHERE sfy24__Team__c = '{teamId}' AND sfy24__Is_Finished__c = FALSE)` (one semi-join on another object, allowed).
 
 ### 3. Production order detail with operations
 
@@ -242,7 +250,7 @@ ORDER BY sfy24__Planned_Start_Date__c
 LIMIT 200
 ```
 **Present as:** columns Planned start, PO, Operation, Team, Status, Planned end.
-**Notes:** assignments come from planning; employees can also work on operations without assignment (see time entries). For today only add `AND sfy24__Planned_Start_Date__c = TODAY`.
+**Notes:** assignments come from planning; employees can also work on operations without assignment (see time entries). For one day add `AND sfy24__Planned_Start_Date__c < {periodEnd} AND sfy24__Planned_End_Date__c > {periodStart}`, so work that is already running is included.
 
 ### 12. Material shortages
 
@@ -309,7 +317,7 @@ ORDER BY sfy24__End_Date__c
 LIMIT 200
 ```
 **Present as:** columns PO, Team, Operation, Planned end, Days late, % done, Status.
-**Notes:** `End_Date__c` is the planned end (DateTime), filled by planning; operations without planned dates are not covered. Remove the team filter for the plant.
+**Notes:** `End_Date__c` is the planned end (DateTime), filled by planning; operations without a planned end are not covered: count them (`sfy24__End_Date__c = NULL`) and report the number. Remove the team filter for the plant.
 
 ### 15. Production orders with capacity problems
 

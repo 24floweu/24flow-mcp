@@ -13,7 +13,7 @@ When the user-info tool returns a username instead of an Id, use `WHERE sfy24__U
 
 ### Time zone
 
-Read it once per conversation, before the first query that uses today, this week or a time of day. With "me": the `Me` query above returns it. Without an employee (or when "me" is not needed): `SELECT TimeZoneSidKey FROM User WHERE Id = '<userId>'` (or `Username = '<username>'`); if that fails, `SELECT TimeZoneSidKey FROM Organization`.
+Read it once per conversation, before the first query that uses today, this week or a time of day. With "me": the `Me` query above returns it. Without an employee (or when "me" is not needed): `SELECT TimeZoneSidKey FROM User WHERE Id = '<userId>'` (or `Username = '<username>'`), for the user signed in to the connection. Always run it before showing or filtering on a time; use `SELECT TimeZoneSidKey FROM Organization` only when it returns nothing, and say so.
 
 `<userId>` comes from the user-info tool. Multiple rows should not happen; if they do, list them and ask. Zero rows: user not linked to an employee (see SKILL.md).
 

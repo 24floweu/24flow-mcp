@@ -12,7 +12,7 @@
 Use literals on DateTime fields (`sfy24__Start__c`), not computed strings:
 `TODAY`, `YESTERDAY`, `THIS_WEEK`, `LAST_WEEK`, `THIS_MONTH`, `LAST_MONTH`, `LAST_N_DAYS:n`, `THIS_YEAR`, `LAST_YEAR`.
 
-- `THIS_WEEK` starts on the day set by the user's locale (Sunday or Monday).
+- **Weeks run Monday to Sunday, with explicit boundaries.** Never put `THIS_WEEK`, `LAST_WEEK` or `NEXT_WEEK` in a query, also when a skill or recipe names them: they start on Sunday for some users, so the figures would not match the dates in the answer. Write `{field} >= {periodStart} AND {field} < {periodEnd}` instead.
 - Date-only fields (`sfy24__Date__c`) use the same literals.
 - A range: `sfy24__Start__c >= 2026-12-01T00:00:00Z AND sfy24__Start__c < 2026-12-08T00:00:00Z`. DateTime literals are UTC; day boundaries can differ from the user's time zone. Prefer literals when possible.
 - Default period for time questions: `THIS_WEEK`; state it.

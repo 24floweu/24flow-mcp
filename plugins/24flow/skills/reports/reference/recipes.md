@@ -171,7 +171,7 @@ FROM sfy24__ProductionOrder__c
 WHERE sfy24__Delivery_Date__c = {period} AND sfy24__Delivery_Date__c < TODAY AND sfy24__ProductionOrder_Status__c != 'Done'
 ```
 **Present as:** headline "On time: 41 of 48 (85 %), plus 3 still open and late". On time = date of `lastStop` on or before `due`. Table of late orders: PO, due, finished, days late.
-**Notes:** approximation: last production time registered stands in for delivery (shipping is not in the model). Say so. Rate = on time / (finished + still open and late).
+**Notes:** approximation: last production time registered stands in for delivery (shipping is not in the model). Say so. Rate = on time / (finished + still open and late). Orders without a delivery date are in no period: count them (`sfy24__Delivery_Date__c = NULL`) and say how many are not in the rate.
 
 ### 9. Scrap by reason and by operation
 
