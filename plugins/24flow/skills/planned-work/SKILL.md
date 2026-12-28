@@ -46,15 +46,15 @@ Template (event object `{obj}`, fields from the mapping):
 ```sql
 SELECT Id, {title}, {start}, {stop}, {resource}, {resource}.Name
 FROM {obj}
-WHERE {start} <= {periodEnd} AND {stop} >= {periodStart}
+WHERE {start} < {periodEnd} AND ({stop} > {periodStart} OR {stop} = NULL)
   AND {resourceFilter} AND {datasourceFilter}
 ORDER BY {resource}, {start}
 LIMIT 200
 ```
 
 Rules:
-- **Overlap, not containment**: an event belongs to the period when it starts before the period ends and ends after it starts. Use date literals (`TODAY`, `TOMORROW`, `NEXT_WEEK`, `THIS_WEEK`, `NEXT_N_DAYS:7`) for both bounds, for example `{start} <= NEXT_WEEK AND {stop} >= NEXT_WEEK`; for DateTime fields these literals cover the whole day or week in the user's time zone. For a single day: `{start} <= TOMORROW AND {stop} >= TOMORROW`.
-- Duration scheduling: no stop field. Filter only on start (`{start} >= {periodStart} AND {start} <= {periodEnd}`) and say events starting before the period are not caught.
+- **Overlap, never start only**: work belongs to the period when it starts before the period ends and ends after it starts, so work that is already running counts. Use explicit boundaries in the user's time zone, written in UTC ([soql-conventions.md](../../shared/soql-conventions.md)); for Date fields use `{start} <= {lastDay} AND {stop} >= {firstDay}`. Work without an end: show it with end "not set" when it starts in the period; when it started earlier, only say how many there are and that you cannot tell whether they still run.
+- **Duration scheduling** (no stop field): SOQL cannot add a duration to a start, so select `{start}`, `{duration}` (minutes) and, when the object has one, its end field (`sfy24__End_Date__c` on `sfy24__Operation__c`) with `{start} < {periodEnd} AND {start} >= {periodStart minus 90 days}`, `ORDER BY {start} DESC`. End = start + duration, or the end field when the duration is empty. Keep the rows that end after `{periodStart}`, count the rows without any end, and say that the end is calculated and that work started more than 90 days earlier was not checked.
 - Resource name: relationship name of `{resource}` is the field name with `__c` replaced by `__r` (`sfy24__Team__c` becomes `sfy24__Team__r.Name`; standard `OwnerId` becomes `Owner.Name`). If the display name field is not `Name`, use `ResourceDisplayNameReference__c` on the relationship.
 - Filter to one resource: `{resource} = '{resourceId}'` after resolving the name with [identity.md](../../shared/identity.md) or a name lookup on `ResourceObjectName__c`.
 - Include closed/done work only if the user asks. The planner shows what its filter returns, so apply the DataSource filter and do not add status filters of your own, but mention the status column.
@@ -92,7 +92,7 @@ SELECT Name, sfy24__Subject__c, sfy24__Start_Date__c, sfy24__End_Date__c, sfy24_
        sfy24__Team__r.Name, sfy24__Production_Order__r.Name
 FROM sfy24__Operation__c
 WHERE sfy24__Team__c = '{teamId}'
-  AND sfy24__Start_Date__c <= NEXT_WEEK AND sfy24__End_Date__c >= NEXT_WEEK
+  AND sfy24__Start_Date__c < {periodEnd} AND (sfy24__End_Date__c > {periodStart} OR sfy24__End_Date__c = NULL)
 ORDER BY sfy24__Start_Date__c
 LIMIT 200
 ```
@@ -111,7 +111,7 @@ SELECT Name, sfy24__EventName__c, sfy24__Planned_Start_Date__c, sfy24__Planned_E
        sfy24__Team__r.Name
 FROM sfy24__Operation_Employee__c
 WHERE sfy24__Employee__c = '{employeeId}'
-  AND sfy24__Planned_Start_Date__c <= TOMORROW AND sfy24__Planned_End_Date__c >= TOMORROW
+  AND sfy24__Planned_Start_Date__c < {periodEnd} AND (sfy24__Planned_End_Date__c > {periodStart} OR sfy24__Planned_End_Date__c = NULL)
 ORDER BY sfy24__Planned_Start_Date__c
 LIMIT 200
 ```

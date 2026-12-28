@@ -87,6 +87,8 @@ SELECT Name, sfy24__ANDON_Status__c FROM sfy24__Equipment__c
 WHERE sfy24__ANDON_Status__c IN ('Red','Orange','Blue') AND Id IN (SELECT sfy24__Equipment__c FROM sfy24__TeamEquipment__c WHERE sfy24__Team__c = '{teamId}')
 ```
 
+Also run query 1 with `sfy24__Delivery_Date__c = NULL` instead of `< TODAY` (without the `MIN`). When it returns rows, add "<n> without a delivery date, lateness unknown" to the orders line, also in a handover.
+
 For the escalated incidents in "Needs attention", list them with one more query (`Name`, `sfy24__Subject__c`, `sfy24__Equipment__r.Name`, `sfy24__Status__c = 'Escalated'`). Do not run the full recipes of the other skills for a status overview.
 
 **Every number in the answer comes from these query results**, added up from the grouped rows where needed (incidents per machine: add the statuses of that machine). Open is not total ([replies.md](../../shared/replies.md)). Do not reuse a number from another part of the answer or from memory.

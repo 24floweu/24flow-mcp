@@ -109,7 +109,7 @@ LIMIT 200
 
 ### 7. Planned events for resource or team X in a period (dynamic)
 **Ask like:** "What is planned for team X next week?", "What does Y have tomorrow?"
-**Inputs:** `{dataSourceName}` or event/resource object, `{resourceId}` (from [identity.md](../../../shared/identity.md)), period literal `{period}` (`TODAY`, `TOMORROW`, `NEXT_WEEK`, `THIS_WEEK`)
+**Inputs:** `{dataSourceName}` or event/resource object, `{resourceId}` (from [identity.md](../../../shared/identity.md)), `{periodStart}` / `{periodEnd}` (explicit boundaries, see [soql-conventions.md](../../../shared/soql-conventions.md))
 **SOQL:** two steps. First read the mapping:
 ```sql
 -- fields: sfy24__DataSource__c
@@ -126,7 +126,7 @@ Then query the event object with the mapped names (single-resource template):
 -- fields: sfy24__DataSource__c
 SELECT Id, {title}, {start}, {stop}, {resourceField}
 FROM {eventObject}
-WHERE {resourceField} = '{resourceId}' AND {start} <= {period} AND {stop} >= {period}
+WHERE {resourceField} = '{resourceId}' AND {start} < {periodEnd} AND ({stop} > {periodStart} OR {stop} = NULL)
 ORDER BY {start}
 LIMIT 200
 ```
